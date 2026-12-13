@@ -43,49 +43,26 @@ public class Main extends SimpleApplication {
 //public CameraNode camNode;
 //public CurrencySurface surface;
     
-    // Fields in Main
-    public CurrencySurface analogHubRed;
-    public CurrencySurface analogHubGreen;
-    public CurrencySurface analogHubBlue;
-
-    public CurrencySurface analogStickRed;
-    public CurrencySurface analogStickGreen;
-    public CurrencySurface analogStickBlue;
-
-// Camera-relative positions near bottom of screen (X = right, Y = up, Z = forward in jME3)
-    private final Vector3f hubRedLocalPos = new Vector3f(-0.45f, -0.42f, 1.8f);
-    private final Vector3f hubGreenLocalPos = new Vector3f(0.00f, -0.42f, 1.8f);
-    private final Vector3f hubBlueLocalPos = new Vector3f(0.45f, -0.42f, 1.8f);
-
-    private final float hubSize = 0.28f;
-    private final float stickSize = 0.11f;
-    private final float cameraMoveSpeed = 4.0f;
-
-    private CurrencySurface activeStick = null;
-    
     // Offset in camera-local space: right +0.4, down -0.3, forward +1.5
     private final Vector3f localOffset = new Vector3f(0.4f, -0.3f, 1.5f);
  
     public CurrencySurface surface;
     
-//    public CurrencySurface blueHub;
-//    public CurrencySurface blueAnalog;
+    public GameShopDoc doc;
+//    public GameShopDoc selector;
+//    public GameShopDoc buttons;
     
-//    public GameShopDoc doc;
-////    public GameShopDoc selector;
-////    public GameShopDoc buttons;
-//    
-//    public GameShopDoc create;
-//    public GameShopDoc mesh;
-//    public GameShopDoc atmsMode;
-//    public GameShopDoc animate;
-//    public GameShopDoc save;
-//    
-//    public GameShopDoc createUI;
-//    public GameShopDoc meshUI;
-//    public GameShopDoc atmsUI;
-//    public GameShopDoc animateUI;
-//    public GameShopDoc saveUI;
+    public GameShopDoc create;
+    public GameShopDoc mesh;
+    public GameShopDoc atmsMode;
+    public GameShopDoc animate;
+    public GameShopDoc save;
+    
+    public GameShopDoc createUI;
+    public GameShopDoc meshUI;
+    public GameShopDoc atmsUI;
+    public GameShopDoc animateUI;
+    public GameShopDoc saveUI;
     
     public CurrencyMesh superCube;
     
@@ -106,16 +83,10 @@ public class Main extends SimpleApplication {
     private final ActionListener clickActionListener = new ActionListener() {
         @Override
         public void onAction(String name, boolean isPressed, float tpf) {
-            if (name.equals("ClickMesh") && !isPressed && activeStick != null) {
-                activeStick.resetStick();
-                activeStick = null;
-            }
-            else if (name.equals("ClickMesh") && isPressed) {
+            if (name.equals("ClickMesh") && isPressed) {
                 pickMeshAtCursor(true);
             }
-            
         }
-        
     };
     
     private final AnalogListener clickAnalogListener = new AnalogListener() {
@@ -128,20 +99,9 @@ public class Main extends SimpleApplication {
 
         @Override
         public void onAnalog(String name, float f, float f1) {
-//        //    throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-//            if (name.equals("ClickMesh") && activeStick != null) {
-//                activeStick.resetStick();
-//                activeStick = null;
-//            }
-//            else if (name.equals("ClickMesh")) {
-//                pickMeshAtCursor(false);
-//            }
-   if (name.equals("ClickMesh")) {
-                if (activeStick != null) {
-                    updateActiveStickFromCursor();
-                } else {
-                    pickMeshAtCursor(false);
-                }
+        //    throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        if (name.equals("ClickMesh")) {
+                pickMeshAtCursor(false);
             }
         }
     };
@@ -809,7 +769,7 @@ public class Main extends SimpleApplication {
 //        surface1.geom.setLocalTranslation(0, 0, 0);
 //        surface1.geom.move(0, 0, 5);
 
-    initAnalogSticks();
+
         // rootNode.attachChild(geom);
        //System.out.println(geom.getLocalTranslation());
        //System.out.println(surface.geom.getLocalTranslation());
@@ -908,7 +868,6 @@ public class Main extends SimpleApplication {
     @Override
     public void simpleUpdate(float tpf) {
         
-        updateAnalogSticksAndCamera(tpf);
 //        doc.geom.setLocalTranslation(cam.getLocation().add(cam.getDirection().mult(4)));
 //        doc.geom.setLocalRotation(cam.getRotation());
 //        doc.geom.rotate(0, FastMath.DEG_TO_RAD * 180, 0);
@@ -958,165 +917,6 @@ public class Main extends SimpleApplication {
 
     return new Vector3f(u, v, w);
 }
-    
-    private void initAnalogSticks() {
-        Vector3f[] hubQuad = CurrencySurface.genSurfaceVectors(
-                new Vector3f(-hubSize * 0.5f, -hubSize * 0.5f, 0f),
-                new Vector3f(hubSize * 0.5f, hubSize * 0.5f, 0f)
-        );
-        Vector3f[] stickQuad = CurrencySurface.genSurfaceVectors(
-                new Vector3f(-stickSize * 0.5f, -stickSize * 0.5f, 0f),
-                new Vector3f(stickSize * 0.5f, stickSize * 0.5f, 0f)
-        );
-
-        // 1. Three white hubs
-        analogHubRed = new CurrencySurface(hubQuad, null, "analogHubRed");
-        analogHubRed.setCircleATMS((byte) 255, (byte) 255, (byte) 255, (byte) 140, 110);
-        analogHubRed.bake();
-
-        analogHubGreen = new CurrencySurface(hubQuad, null, "analogHubGreen");
-        analogHubGreen.setCircleATMS((byte) 255, (byte) 255, (byte) 255, (byte) 140, 110);
-        analogHubGreen.bake();
-
-        analogHubBlue = new CurrencySurface(hubQuad, null, "analogHubBlue");
-        analogHubBlue.setCircleATMS((byte) 255, (byte) 255, (byte) 255, (byte) 140, 110);
-        analogHubBlue.bake();
-
-        // 2. Three colored sticks (Red, Green, Blue)
-        analogStickRed = new CurrencySurface(stickQuad, null, "analogStickRed") {
-            @Override
-            public void onClick(Vector2f uv) {
-                activeStick = this;
-                updateStickOffset(uv, hubSize * 0.35f);
-            }
-
-            @Override
-            public void onDrag(Vector2f uv) {
-                if (activeStick == this) {
-                    updateStickOffset(uv, hubSize * 0.35f);
-                }
-            }
-        };
-        analogStickRed.setCircleATMS((byte) 255, (byte) 30, (byte) 30, (byte) 255, 85);
-        analogStickRed.bake();
-
-        analogStickGreen = new CurrencySurface(stickQuad, null, "analogStickGreen") {
-            @Override
-            public void onClick(Vector2f uv) {
-                activeStick = this;
-                updateStickOffset(uv, hubSize * 0.35f);
-            }
-
-            @Override
-            public void onDrag(Vector2f uv) {
-                if (activeStick == this) {
-                    updateStickOffset(uv, hubSize * 0.35f);
-                }
-            }
-        };
-        analogStickGreen.setCircleATMS((byte) 30, (byte) 255, (byte) 30, (byte) 255, 85);
-        analogStickGreen.bake();
-
-        analogStickBlue = new CurrencySurface(stickQuad, null, "analogStickBlue") {
-            @Override
-            public void onClick(Vector2f uv) {
-                activeStick = this;
-                updateStickOffset(uv, hubSize * 0.35f);
-            }
-
-            @Override
-            public void onDrag(Vector2f uv) {
-                if (activeStick == this) {
-                    updateStickOffset(uv, hubSize * 0.35f);
-                }
-            }
-        };
-        analogStickBlue.setCircleATMS((byte) 30, (byte) 80, (byte) 255, (byte) 255, 85);
-        analogStickBlue.bake();
-    }
-    
-    private void updateAnalogSticksAndCamera(float tpf) {
-        Vector3f camPos = cam.getLocation();
-        Quaternion camRot = cam.getRotation();
-
-        // Apply omnidirectional stick offsets to camera axes
-        Vector3f delta = new Vector3f();
-
-        // Red stick -> XZ axis
-        delta.x += analogStickRed.analogInput.x;
-        delta.z += analogStickRed.analogInput.y;
-
-        // Green stick -> YZ axis
-        delta.y += analogStickGreen.analogInput.y;
-        delta.z += analogStickGreen.analogInput.x;
-
-        // Blue stick -> XY axis
-        delta.x += analogStickBlue.analogInput.x;
-        delta.y += analogStickBlue.analogInput.y;
-
-        if (delta.lengthSquared() > 0.0001f) {
-            cam.setLocation(camPos.addLocal(delta.mult(cameraMoveSpeed * tpf)));
-            camPos = cam.getLocation();
-        }
-
-        // Position hubs with camera
-        Vector3f redHubWorld = camPos.add(camRot.mult(hubRedLocalPos));
-        Vector3f greenHubWorld = camPos.add(camRot.mult(hubGreenLocalPos));
-        Vector3f blueHubWorld = camPos.add(camRot.mult(hubBlueLocalPos));
-
-        placeWithCamera(analogHubRed, redHubWorld, camRot, new Vector3f(0, 0, 0));
-        placeWithCamera(analogHubGreen, greenHubWorld, camRot, new Vector3f(0, 0, 0));
-        placeWithCamera(analogHubBlue, blueHubWorld, camRot, new Vector3f(0, 0, 0));
-
-        // Position sticks slightly in front of their hubs (+0.02f along local Z) with stick displacement
-        float maxOffset = hubSize * 0.35f;
-        placeWithCamera(analogStickRed, redHubWorld, camRot,
-                new Vector3f(analogStickRed.analogInput.x * maxOffset, analogStickRed.analogInput.y * maxOffset, 0.02f));
-        placeWithCamera(analogStickGreen, greenHubWorld, camRot,
-                new Vector3f(analogStickGreen.analogInput.x * maxOffset, analogStickGreen.analogInput.y * maxOffset, 0.02f));
-        placeWithCamera(analogStickBlue, blueHubWorld, camRot,
-                new Vector3f(analogStickBlue.analogInput.x * maxOffset, analogStickBlue.analogInput.y * maxOffset, 0.02f));
-    }
-
-    private void placeWithCamera(CurrencySurface surface, Vector3f hubWorldPos, Quaternion camRot, Vector3f localStickOffset) {
-        if (surface == null || surface.geom == null) {
-            return;
-        }
-        surface.geom.setLocalTranslation(hubWorldPos.add(camRot.mult(localStickOffset)));
-        surface.geom.setLocalRotation(camRot);
-    }
-    
-    private void updateActiveStickFromCursor() {
-        if (activeStick == null || activeStick.geom == null) {
-            return;
-        }
-
-        Vector2f cursor2d = inputManager.getCursorPosition();
-        Vector3f rayOrigin = cam.getWorldCoordinates(cursor2d, 0f);
-        Vector3f farPoint = cam.getWorldCoordinates(cursor2d, 1f);
-        Vector3f rayDir = farPoint.subtract(rayOrigin).normalizeLocal();
-
-        // Plane facing the camera passing through the active stick's center
-        Vector3f stickCenter = activeStick.geom.getWorldTranslation();
-        Vector3f planeNormal = cam.getDirection().negate().normalizeLocal();
-        float denom = rayDir.dot(planeNormal);
-        if (Math.abs(denom) < 1e-5f) {
-            return;
-        }
-
-        float t = stickCenter.subtract(rayOrigin).dot(planeNormal) / denom;
-        if (t < 0f) {
-            return;
-        }
-
-        Vector3f worldHit = rayOrigin.add(rayDir.mult(t));
-        // Convert hit point into local space of the stick quad (-stickSize/2 .. +stickSize/2 -> UV 0..1)
-        Vector3f localHit = activeStick.geom.worldToLocal(worldHit, null);
-        float u = (localHit.x / stickSize) + 0.5f;
-        float v = (localHit.y / stickSize) + 0.5f;
-
-        activeStick.onDrag(new Vector2f(u, v));
-    }
 
 }
 
