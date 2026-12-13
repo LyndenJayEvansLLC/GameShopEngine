@@ -25,6 +25,7 @@ import com.jme3.scene.VertexBuffer;
 import com.jme3.scene.control.CameraControl;
 import com.jme3.scene.mesh.IndexBuffer;
 import com.jme3.scene.shape.Box;
+import com.jme3.system.AppSettings;
 import com.jme3.util.BufferUtils;
 import java.nio.FloatBuffer;
 import java.util.HashMap;
@@ -68,7 +69,14 @@ public class Main extends SimpleApplication {
     
     
     public static void main(String[] args) {
+        AppSettings settings = new AppSettings(true);
+        settings.setResolution(700, 400);
+        settings.setFullscreen(false); // false = windowed (default), true = fullscreen
+        settings.setTitle("My Game");
+
         Main app = new Main();
+        app.setSettings(settings);
+        app.setShowSettings(false); // skip the startup settings dialog if desired
         app.start();
     }
     
