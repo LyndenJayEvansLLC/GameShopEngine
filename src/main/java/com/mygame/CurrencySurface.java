@@ -1461,6 +1461,42 @@ public class CurrencySurface {
         return new Vector3f[]{a, b, c, d, e};
          
     }
+    
+    // Add these fields & helper methods inside CurrencySurface (com.mygame)
+    public Vector2f analogInput = new Vector2f(0f, 0f); // Normalized (-1..1) omnidirectional offset
+    public Vector2f homeOffset = new Vector2f(); // Optional: set if needed
+
+    public void setCircleATMS(byte r, byte g, byte b, byte a, int radius) {
+        this.atms = new ATMS(256, 256);
+        this.atms.clear((byte) 0, (byte) 0, (byte) 0, (byte) 0);
+        this.atms.drawCircle(128, 128, radius, r, g, b, a);
+        this.atms.update();
+    }
+
+    public void updateStickOffset(Vector2f uv, float hubRadius) {
+        // Convert UV [0..1] to centered [-1..1]
+        float nx = (uv.x - 0.5f) * 2f;
+        float ny = (uv.y - 0.5f) * 2f;
+
+        Vector2f dir = new Vector2f(nx, ny);
+        float maxReach = 0.65f; // Keeps stick inside the hub circle
+        if (dir.length() > maxReach) {
+            dir.normalizeLocal().multLocal(maxReach);
+        }
+
+        analogInput.set(dir.x / maxReach, dir.y / maxReach);
+
+        if (geom != null) {
+            geom.setLocalTranslation(dir.x * hubRadius, dir.y * hubRadius, geom.getLocalTranslation().z);
+        }
+    }
+
+    public void resetStick() {
+        analogInput.set(0f, 0f);
+        if (geom != null) {
+            geom.setLocalTranslation(0f, 0f, geom.getLocalTranslation().z);
+        }
+    }
 }
 
 
