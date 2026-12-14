@@ -714,7 +714,7 @@ public class CurrencySurface {
         
         App.app.getRootNode().attachChild(geom);
         
-        if (!address.equals("Red Analog Stick") && !address.equals("Green Analog Stick")){
+        if (!address.equals("Red Analog Stick") && !address.equals("Green Analog Stick") && !address.equals("Blue Analog Stick")){
         App.surfaceCollisions.put(geom, this);
         }
         

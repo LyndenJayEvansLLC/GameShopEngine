@@ -750,50 +750,43 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
         };
        greenAnalogHub.bake();
        blueAnalogHub = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(2f, -4f, -1), new Vector3f(4f, -2f, -1)), whiteCircle, "Blue Analog Hub"){
-            @Override
-            public void onDrag(Vector2f uv) {
+           @Override
+           public void onDrag(Vector2f uv) {
 //            //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
-                System.out.println("Dragged Red Analog" + uv);
+                System.out.println("Dragged Blue Analog" + uv);
 //                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
-                //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
-                float speed = 0.01f;
-                float strafeInput = uv.x - 0.5f;   // right (+), left (-)
-                float forwardInput = (uv.y - 0.5f); // up on stick -> forward (+)
+               //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
+               float speed = 0.01f;
+               float strafeInput = uv.x - 0.5f;   // right (+), left (-)
+               float forwardInput = (uv.y - 0.5f); // up on stick -> forward (+)
 
-                // Flatten camera forward onto XZ plane so pitch doesn't push movement into the ground/sky
-                Vector3f forward = cam.getDirection().clone();
-                forward.y = 0f;
-                if (forward.lengthSquared() > FastMath.FLT_EPSILON) {
-                    forward.normalizeLocal();
-                } else {
-                    forward.set(0f, 0f, -1f);
-                }
-                // Camera right vector in a right-handed Y-up space
-                Vector3f right = forward.cross(Vector3f.UNIT_Y).normalizeLocal();
-                Vector3f up = forward.cross(Vector3f.UNIT_X).normalizeLocal();
-                Vector3f moveDelta = right.mult(strafeInput * speed)
-                        .addLocal(forward.mult(forwardInput * speed));
+               // Flatten camera forward onto XZ plane so pitch doesn't push movement into the ground/sky
+               Vector3f forward = cam.getDirection().clone();
+               forward.y = 0f;
+               if (forward.lengthSquared() > FastMath.FLT_EPSILON) {
+                   forward.normalizeLocal();
+               } else {
+                   forward.set(0f, 0f, -1f);
+               }
 
-                //crossHairNode.move(moveDelta.mult(-1));
-//                Vector3f finalMoveDelta = moveDelta.mult(FastMath.DEG_TO_RAD);
-//                crossHairNode.rotate(finalMoveDelta.x, finalMoveDelta.y, finalMoveDelta.z);
+               // Camera right vector in a right-handed Y-up space
+               Vector3f right = forward.cross(Vector3f.UNIT_Y).normalizeLocal();
 
-                // Camera right vector in a right-handed Y-up space
-//                Vector3f right = forward.cross(Vector3f.UNIT_Y).normalizeLocal();
-//
-//                Vector3f moveDelta = right.mult(strafeInput * speed)
-//                        .addLocal(forward.mult(forwardInput * speed));
-//
-                crossHairNode.move(moveDelta);
-                redAnalogStick.geom.setLocalTranslation(redAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
+               Vector3f up = forward.cross(Vector3f.UNIT_X).normalizeLocal();
 
-            }
+               Vector3f moveDelta = right.mult(strafeInput * speed)
+                       .addLocal(up.mult(forwardInput * -speed));
+
+               crossHairNode.move(moveDelta);
+               blueAnalogStick.geom.setLocalTranslation(blueAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
+
+           }
 
             @Override
             public void onClick(Vector2f uv) {
-                //  super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+              //  super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
                 //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
-                System.out.println("Clicked Red Analog" + uv);
+                System.out.println("Clicked Blue Analog" + uv);
 //                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
                 //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
                 float speed = 0.01f;
@@ -811,16 +804,18 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
 
                 // Camera right vector in a right-handed Y-up space
                 Vector3f right = forward.cross(Vector3f.UNIT_Y).normalizeLocal();
+                Vector3f up = forward.cross(Vector3f.UNIT_X).normalizeLocal();
 
                 Vector3f moveDelta = right.mult(strafeInput * speed)
-                        .addLocal(forward.mult(forwardInput * speed));
+                        .addLocal(up.mult(forwardInput * -speed));
 
                 crossHairNode.move(moveDelta);
-                redAnalogStick.geom.setLocalTranslation(redAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
+                blueAnalogStick.geom.setLocalTranslation(blueAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
             }
-
-        };
+           
+           
+       };
        blueAnalogHub.bake();
        
         
@@ -836,7 +831,7 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
         blueCircle.drawCircle(128, 128, 128, (byte) 0, (byte) 0, (byte) 255, (byte) 128);
         blueCircle.update();
         
-        blueAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(2.5f, -3.5f, -1), new Vector3f(3.5f, -2.5f, -1)), blueCircle, "Blue Analog Hub");
+        blueAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(2.5f, -3.5f, -1), new Vector3f(3.5f, -2.5f, -1)), blueCircle, "Blue Analog Stick");
         blueAnalogStick.bake();
         
         float[] eulerAngles = new float[3];
@@ -914,6 +909,10 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
        // System.out.println(results.size());
         if (results.size() > 0) {
         CollisionResult closest = includeClosestGeometry(results); //results.getClosestCollision();
+        if (closest == null){
+        
+            return;
+        }
         Geometry hitGeom = closest.getGeometry();
         
        // System.out.println();
