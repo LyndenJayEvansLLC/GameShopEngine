@@ -153,6 +153,19 @@ public class Main extends SimpleApplication {
                 };
                 superCube.bake();
  
+                Box crossHair = new Box(1, 1, 1);
+        Geometry geom = new Geometry("CrossHair", crossHair);
+        Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
+        mat.setColor("Color", ColorRGBA.Cyan);
+        geom.setMaterial(mat);
+        Node crossHairNode = new Node("CrossHairNode");
+        crossHairNode.attachChild(geom);
+        rootNode.attachChild(crossHairNode);
+        
+        CameraNode camNode = new CameraNode("Aim", cam);
+
+        camNode.setControlDir(ControlDirection.SpatialToCamera);
+
  
 
         App.docs.put("doc", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Doc"));
@@ -554,14 +567,7 @@ public class Main extends SimpleApplication {
         
         App.selectMode(Mode.CREATE);
    
-        Box crossHair = new Box(2,2,2);
-        Geometry geom = new Geometry("CrossHair", crossHair);
-        Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
-       mat.setColor("Color", ColorRGBA.Cyan);
-       geom.setMaterial(mat);
-       Node crossHairNode = new Node("CrossHairNode");
-       crossHairNode.attachChild(geom);
-       rootNode.attachChild(crossHairNode);
+        
        ATMS whiteCircle = new ATMS(256,256);
        whiteCircle.drawCircle(128, 128, 128, (byte)255, (byte)255, (byte)255, (byte)128);
        whiteCircle.update();
@@ -581,7 +587,9 @@ public class Main extends SimpleApplication {
             @Override
             public void onDrag(Vector2f uv) {
             //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
-                System.out.println("Dragged Red Analog");
+                System.out.println("Dragged Red Analog" + uv);
+                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
+                //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
             }
         
             
@@ -615,10 +623,15 @@ public class Main extends SimpleApplication {
         
         App.surfaceCollisions.put(redAnalogStick.geom, redAnalogStick);
          
-        CameraNode camNode = new CameraNode("Aim", cam);
+       crossHairNode.attachChild(camNode);
         
-        camNode.setControlDir(ControlDirection.SpatialToCamera);
-        crossHairNode.attachChild(camNode);
+       crossHairNode.attachChild(redAnalogStick.geom);
+       crossHairNode.attachChild(greenAnalogStick.geom);
+       crossHairNode.attachChild(blueAnalogStick.geom);
+       
+        crossHairNode.attachChild(redAnalogHub.geom);
+        crossHairNode.attachChild(greenAnalogHub.geom);
+        crossHairNode.attachChild(blueAnalogHub.geom);
 
 // Offset behind and above the player, then aim toward the player
         camNode.setLocalTranslation(new Vector3f(0f, 0f, 10f));
