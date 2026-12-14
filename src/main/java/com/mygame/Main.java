@@ -621,7 +621,7 @@ public class Main extends SimpleApplication {
                //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
                float speed = 0.01f;
                float strafeInput = uv.x - 0.5f;   // right (+), left (-)
-               float forwardInput = -(uv.y - 0.5f); // up on stick -> forward (+)
+               float forwardInput = (uv.y - 0.5f); // up on stick -> forward (+)
 
                // Flatten camera forward onto XZ plane so pitch doesn't push movement into the ground/sky
                Vector3f forward = cam.getDirection().clone();
@@ -652,7 +652,7 @@ public class Main extends SimpleApplication {
                 //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
                 float speed = 0.01f;
                 float strafeInput = uv.x - 0.5f;   // right (+), left (-)
-                float forwardInput = -(uv.y - 0.5f); // up on stick -> forward (+)
+                float forwardInput = (uv.y - 0.5f); // up on stick -> forward (+)
 
                 // Flatten camera forward onto XZ plane so pitch doesn't push movement into the ground/sky
                 Vector3f forward = cam.getDirection().clone();
@@ -670,7 +670,7 @@ public class Main extends SimpleApplication {
                         .addLocal(forward.mult(forwardInput * speed));
 
                 crossHairNode.move(moveDelta);
-                redAnalogStick.geom.setLocalTranslation(redAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * -1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
+                redAnalogStick.geom.setLocalTranslation(redAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
             }
            
