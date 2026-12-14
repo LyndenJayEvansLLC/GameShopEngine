@@ -58,21 +58,6 @@ public class Main extends SimpleApplication {
     public CurrencySurface greenAnalogStick;
     public CurrencySurface blueAnalogStick;
     
-//    public GameShopDoc selector;
-//    public GameShopDoc buttons;
-    
-//    public GameShopDoc create;
-//    public GameShopDoc mesh;
-//    public GameShopDoc atmsMode;
-//    public GameShopDoc animate;
-//    public GameShopDoc save;
-//    
-//    public GameShopDoc createUI;
-//    public GameShopDoc meshUI;
-//    public GameShopDoc atmsUI;
-//    public GameShopDoc animateUI;
-//    public GameShopDoc saveUI;
-    
     public CurrencyMesh superCube;
     
     
@@ -166,31 +151,11 @@ public class Main extends SimpleApplication {
                 };
                 superCube.bake();
  
-//        Box b = new Box(1, 1, 1);
-//        Geometry geom = new Geometry("Box", b);
-//
-//        Material mat = new Material(assetManager, "Common/MatDefs/Misc/Unshaded.j3md");
-//        mat.setColor("Color", ColorRGBA.White);
-//        mat.setTexture("ColorMap", atms.getTexture());
-//        geom.setMaterial(mat);
-        
-/*
-        surface = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(1,1,0)), atms, "CurrencySurface");
  
-//        surface.controlPoints[6] = surface.controlPoints[6].add(new Vector3f(0,0,1));
-//        surface.controlPoints[7] = surface.controlPoints[7].add(new Vector3f(0,0,1));
-//        surface.controlPoints[8] = surface.controlPoints[8].add(new Vector3f(0,0,1));
-        
-        surface.bake();
-        */
 
         App.docs.put("doc", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Doc"));
  
-//        surface.controlPoints[6] = surface.controlPoints[6].add(new Vector3f(0,0,1));
-//        surface.controlPoints[7] = surface.controlPoints[7].add(new Vector3f(0,0,1));
-//        surface.controlPoints[8] = surface.controlPoints[8].add(new Vector3f(0,0,1));
-        //doc.words.add(new GameShopWord(word, cursorIndex, position));
-      
+ 
         App.docs.get("doc").words.add(new GameShopWord("CREATE", App.docs.get("doc").cursorIndex, new Vector3f(-7f, 3.75f, 0f)){
         
             @Override
@@ -245,21 +210,9 @@ public class Main extends SimpleApplication {
             }
         });
         App.docs.get("doc").registerWord("SAVE");
-//        doc.registerWord("WAS", new Vector3f(-3f, 3f, 0f));
-//        doc.registerWord("HERE", new Vector3f(-2f, 2f, 0f));
-//        doc.registerWord("COSIGNED", new Vector3f(-1f, 1f, 0f));
-//        doc.registerWord("RUNE", new Vector3f(0f, 0, 0f));
-//        doc.registerWord("AND", new Vector3f(1f, -1f, 0f));
-//        doc.registerWord("LYNDENJAYEVANS", new Vector3f(2f, -2f, 0f));
-       
+      
         App.docs.get("doc").drawAllWords();
-      //  doc.moveCharOffsetToWordPosition();
-//        for (GameShopChar c: doc.charPool){
-//        System.out.println(c.character);
-//        }
-//        for (Vector4f v: doc.characterTexCoordMap.values()){
-//        System.out.println(v);
-//        }
+   
  
         App.docs.get("doc").bake();
         
@@ -272,10 +225,7 @@ public class Main extends SimpleApplication {
             
                 System.out.println("Create New SuperCube");
                 
-
-//                CurrencySurface currencySurface = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "NewSurface");
-//                
-//                currencySurface.bake();
+ 
             }
         });
         
@@ -336,20 +286,10 @@ public class Main extends SimpleApplication {
      
         
          App.docs.get("create").drawAllWords();
-      //  doc.moveCharOffsetToWordPosition();
-//        for (GameShopChar c: doc.charPool){
-//        System.out.println(c.character);
-//        }
-//        for (Vector4f v: doc.characterTexCoordMap.values()){
-//        System.out.println(v);
-//        }
+   
  
         App.docs.get("create").bake();
-        
-          
-        //
-        
-        
+ 
         App.docs.put("mesh", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Mesh"));
  
         App.docs.get("mesh").words.add(new GameShopWord("ROW", App.docs.get("mesh").cursorIndex, new Vector3f(-7f, 3.0f, 0f)){
@@ -543,13 +483,7 @@ public class Main extends SimpleApplication {
         //
         
          App.docs.get("mesh").drawAllWords();
-      //  doc.moveCharOffsetToWordPosition();
-//        for (GameShopChar c: doc.charPool){
-//        System.out.println(c.character);
-//        }
-//        for (Vector4f v: doc.characterTexCoordMap.values()){
-//        System.out.println(v);
-//        }
+ 
  
         App.docs.get("mesh").bake();
         
@@ -568,14 +502,7 @@ public class Main extends SimpleApplication {
         
         
          App.docs.get("atms").drawAllWords();
-      //  doc.moveCharOffsetToWordPosition();
-//        for (GameShopChar c: doc.charPool){
-//        System.out.println(c.character);
-//        }
-//        for (Vector4f v: doc.characterTexCoordMap.values()){
-//        System.out.println(v);
-//        }
- 
+   
         App.docs.get("atms").bake();
         
           App.docs.put("animate", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Animate"));
@@ -593,13 +520,7 @@ public class Main extends SimpleApplication {
         
         
          App.docs.get("animate").drawAllWords();
-      //  doc.moveCharOffsetToWordPosition();
-//        for (GameShopChar c: doc.charPool){
-//        System.out.println(c.character);
-//        }
-//        for (Vector4f v: doc.characterTexCoordMap.values()){
-//        System.out.println(v);
-//        }
+  
  
         App.docs.get("animate").bake();
         
@@ -618,88 +539,10 @@ public class Main extends SimpleApplication {
         
         
          App.docs.get("save").drawAllWords();
-      //  doc.moveCharOffsetToWordPosition();
-//        for (GameShopChar c: doc.charPool){
-//        System.out.println(c.character);
-//        }
-//        for (Vector4f v: doc.characterTexCoordMap.values()){
-//        System.out.println(v);
-//        }
+ 
  
         App.docs.get("save").bake();
-        
-        
-//          create = new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Create");
-// 
-//        create.words.add(new GameShopWord("CREATESTUFFHERE", doc.cursorIndex, new Vector3f(-7f, 3.0f, 0f)){
-//        
-//            @Override
-//            public void onClick(Vector2f uv){
-//            
-//                System.out.println("Create Things");
-//            }
-//        });
-//        create.registerWord("CREATESTUFFHERE");
-//        
-//        
-//         create.drawAllWords();
-//      //  doc.moveCharOffsetToWordPosition();
-////        for (GameShopChar c: doc.charPool){
-////        System.out.println(c.character);
-////        }
-////        for (Vector4f v: doc.characterTexCoordMap.values()){
-////        System.out.println(v);
-////        }
-// 
-//        create.bake();
-//        
-//          create = new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Create");
-// 
-//        create.words.add(new GameShopWord("CREATESTUFFHERE", doc.cursorIndex, new Vector3f(-7f, 3.0f, 0f)){
-//        
-//            @Override
-//            public void onClick(Vector2f uv){
-//            
-//                System.out.println("Create Things");
-//            }
-//        });
-//        create.registerWord("CREATESTUFFHERE");
-//        
-//        
-//         create.drawAllWords();
-//      //  doc.moveCharOffsetToWordPosition();
-////        for (GameShopChar c: doc.charPool){
-////        System.out.println(c.character);
-////        }
-////        for (Vector4f v: doc.characterTexCoordMap.values()){
-////        System.out.println(v);
-////        }
-// 
-//        create.bake();
-//        
-//          create = new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Create");
-// 
-//        create.words.add(new GameShopWord("CREATESTUFFHERE", doc.cursorIndex, new Vector3f(-7f, 3.0f, 0f)){
-//        
-//            @Override
-//            public void onClick(Vector2f uv){
-//            
-//                System.out.println("Create Things");
-//            }
-//        });
-//        create.registerWord("CREATESTUFFHERE");
-//        
-//        
-//         create.drawAllWords();
-//      //  doc.moveCharOffsetToWordPosition();
-////        for (GameShopChar c: doc.charPool){
-////        System.out.println(c.character);
-////        }
-////        for (Vector4f v: doc.characterTexCoordMap.values()){
-////        System.out.println(v);
-////        }
-// 
-       //create.bake();
+   
         
         App.selectors.put(Mode.CREATE, App.docs.get("create"));
         App.selectors.put(Mode.ATMS, App.docs.get("atms"));
@@ -708,81 +551,13 @@ public class Main extends SimpleApplication {
         App.selectors.put(Mode.SAVE, App.docs.get("save"));
         
         App.selectMode(Mode.CREATE);
-        
-        //App.app.getRootNode().detachAllChildren();
-        //App.selectors.put("Save", save);
-        //doc.geom.scale(1.1f);
-        //doc.geom.scale(10);
-        
-        
-//        CurrencySurface surface1 = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(3, 0, 0), new Vector3f(4, 1, 0)), atms, "CurrencySurface1");
-
-       // surface1.bake();
-        //rootNode.attachChild(surface.geom);
-        
-       // App.fontGeom = doc.geom;
-        
-        //surface.geom.setLocalScale(100);
-        
-        //surface.geom.setLocalTranslation(100, 100, 0);
-        
-       // guiNode.attachChild(surface.geom);
-        
-        
-//        ATMS atmsForward = new ATMS(256,256);
-//        
-//        atmsForward.clear((byte)0, (byte)255, (byte)0, (byte)255);
-//        //atms.drawCircle(128, 128, 64, (byte)255, (byte)255, (byte)255, (byte)255);
-//        atmsForward.update();
-//        
-//        ATMS atmsBackward = new ATMS(256,256);
-//        atmsBackward.clear((byte)255, (byte)0, (byte)0, (byte)255);
-//        //atms.drawCircle(128, 128, 64, (byte)255, (byte)255, (byte)255, (byte)255);
-//        atmsBackward.update();
-        
-        
-//        CurrencySurface forward = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(1,1,0)), atmsForward, "Forward");
-// 
-//        forward.bake();
-//        
-//        CurrencySurface backward = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(0, 0, 0), new Vector3f(1, 1, 0)), atmsBackward, "Backward");
-//
-//        backward.bake();
-        
-//        rootNode.attachChild(forward.geom);
-//        rootNode.attachChild(backward.geom);
-//        
-//        forward.geom.move(1, -1, 0);
-//        backward.geom.move(-1,-1, 0);
-        
-        
-//        GameShopDoc doc = new GameShopDoc("Document");
-//        doc.bake();
-//
-//        CameraNode camNode = new CameraNode("CamNode", cam);
-//        camNode.setControlDir(CameraControl.ControlDirection.SpatialToCamera);
-//        rootNode.attachChild(camNode);
-//        camNode.attachChild(doc.geom);
-////        camNode.attachChild(surface.geom);
-//        doc.geom.setLocalTranslation(0, 0, 0);
-//        doc.geom.move(0, 0, 5);
-//        doc.geom.rotate(0, FastMath.DEG_TO_RAD * 180, 0);
-//        doc.geom.move(0, 0, 0);
-//        //camNode.setLocalTranslation(0, 0, -10);
-//       //camNode.lookAt(new Vector3f(0, 0, -10), Vector3f.UNIT_Y);
-//        camNode.lookAt(new Vector3f(0,0,5), Vector3f.UNIT_Y);
-
-        
-        
-//        camNode.attachChild(surface1.geom);
-//        surface1.geom.setLocalTranslation(0, 0, 0);
-//        surface1.geom.move(0, 0, 5);
-
-
-        // rootNode.attachChild(geom);
-       //System.out.println(geom.getLocalTranslation());
-       //System.out.println(surface.geom.getLocalTranslation());
-    
+   
+        Box crossHair = new Box(2,2,2);
+        Geometry geom = new Geometry("CrossHair", crossHair);
+        Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
+       mat.setColor("Color", ColorRGBA.Cyan);
+       geom.setMaterial(mat);
+       rootNode.attachChild(geom);
        ATMS whiteCircle = new ATMS(256,256);
        whiteCircle.drawCircle(128, 128, 128, (byte)255, (byte)255, (byte)255, (byte)128);
        whiteCircle.update();
@@ -814,6 +589,19 @@ public class Main extends SimpleApplication {
         
         blueAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(2.5f, -3.5f, -1), new Vector3f(3.5f, -2.5f, -1)), blueCircle, "Blue Analog Hub");
         blueAnalogStick.bake();
+        
+        float[] eulerAngles = new float[3];
+        cam.getRotation().toAngles(eulerAngles);
+        
+        float[] analogEulerAngles = new float[3];
+        greenAnalogStick.geom.getLocalRotation().toAngles(analogEulerAngles);
+        System.out.println("Cam Location " + cam.getLocation());
+        System.out.println("Cam Direction " + cam.getDirection());
+        System.out.println("Cam Rotation x:" +  eulerAngles[0] * FastMath.RAD_TO_DEG + "degrees y:" + eulerAngles[1] * FastMath.RAD_TO_DEG + "degrees z:" + eulerAngles[2] * FastMath.RAD_TO_DEG);
+        System.out.println("CurrencySurface Location " + greenAnalogStick.geom.getLocalTranslation());
+        System.out.println("CurrencySurface Rotation x:" + analogEulerAngles[0] * FastMath.RAD_TO_DEG + "degrees y:" + analogEulerAngles[1] * FastMath.RAD_TO_DEG + "degrees z:" + analogEulerAngles[2] * FastMath.RAD_TO_DEG);
+        
+   
     }
     
     private void pickMeshAtCursor(boolean click) {
@@ -887,21 +675,7 @@ public class Main extends SimpleApplication {
         }
     }
 
-        // 4. Inspect the closest hit
-//        if (results.size() > 0) {
-//            CollisionResult closest = results.getClosestCollision();
-//            Geometry hitGeometry = closest.getGeometry();
-//            Vector3f worldHitPoint = closest.getContactPoint();
-//            Vector3f hitNormal = closest.getContactNormal();
-//            float distance = closest.getDistance();
-//            
-//            System.out.println("UV Surface Collision: " + App.surfaceCollisions.get(hitGeometry).getSurfacePoint(worldHitPoint, closest.getTriangle(new Triangle())));
-//
-//            System.out.println("Hit mesh: " + hitGeometry.getName());
-//            System.out.println("World hit point: " + worldHitPoint);
-////            System.out.println("Surface normal: " + hitNormal);
-////            System.out.println("Distance from ray origin: " + distance);
-//        }
+   
     }
 
     
