@@ -48,6 +48,7 @@ public class CurrencySurface {
         this.atms.clear((byte)0, (byte)0, (byte)255, (byte)255);
         //this.characterTexCoordMap = new HashMap<>();
         
+        this.address = address;
         //charPool = new GameShopChar[15 * 15];
         //words = new ArrayList<>();
         
@@ -713,7 +714,9 @@ public class CurrencySurface {
         
         App.app.getRootNode().attachChild(geom);
         
+        if (!address.equals("Red Analog Stick")){
         App.surfaceCollisions.put(geom, this);
+        }
         
         //System.out.println("Done");
         atms.update();

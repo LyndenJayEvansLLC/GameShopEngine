@@ -31,6 +31,7 @@ import com.jme3.system.AppSettings;
 import com.jme3.util.BufferUtils;
 import java.nio.FloatBuffer;
 import java.util.HashMap;
+import java.util.HashSet;
 
 /**
  * This is the Main Class of your Game. You should only do initialization here.
@@ -62,6 +63,10 @@ public class Main extends SimpleApplication {
     
     public CurrencyMesh superCube;
     
+    public boolean isHoldingClick;
+    
+    public HashSet<String> clickNames;
+    
     
     
     public static void main(String[] args) {
@@ -79,8 +84,24 @@ public class Main extends SimpleApplication {
     private final ActionListener clickActionListener = new ActionListener() {
         @Override
         public void onAction(String name, boolean isPressed, float tpf) {
-            if (name.equals("ClickMesh") && isPressed) {
-                pickMeshAtCursor(true);
+            if (isPressed){
+            
+                isHoldingClick = true;
+                System.out.println("Down");
+                clickNames.add(name);
+            }
+//            if (name.equals("ClickMesh") && isPressed) {
+//                pickMeshAtCursor(true);
+//                isHoldingClick = true;
+//            } else 
+                if (!isPressed){
+            
+                    isHoldingClick = false;
+                   System.out.println("Up");
+                   if (clickNames.contains(name)){
+                   
+                       clickNames.remove(name);
+                   }
             }
         }
     };
@@ -109,6 +130,7 @@ public class Main extends SimpleApplication {
         
         assetManager.registerLoader(BinaryLoader.class, "atms");
         
+        clickNames = new HashSet<>();
          
         
         flyCam.setEnabled(false);
@@ -567,34 +589,100 @@ public class Main extends SimpleApplication {
         
         App.selectMode(Mode.CREATE);
    
+        ATMS redCircle = new ATMS(256, 256);
+        redCircle.drawCircle(128, 128, 128, (byte) 255, (byte) 0, (byte) 0, (byte) 128);
+        redCircle.update();
+
+        redAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-3.5f, -3.5f, -1), new Vector3f(-2.5f, -2.5f, -1)), redCircle, "Red Analog Stick"){
+            @Override
+            public void onDrag(Vector2f uv) {
+               // super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+            }
+
+            @Override
+            public void onClick(Vector2f uv) {
+                //super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+            }
+        
+            
+        };
+        redAnalogStick.bake();
         
        ATMS whiteCircle = new ATMS(256,256);
        whiteCircle.drawCircle(128, 128, 128, (byte)255, (byte)255, (byte)255, (byte)128);
        whiteCircle.update();
        
-       redAnalogHub = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-4f,-4f,-1), new Vector3f(-2f, -2f,-1)), whiteCircle, "Red Analog Hub");
+       redAnalogHub = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-4f,-4f,-1), new Vector3f(-2f, -2f,-1)), whiteCircle, "Red Analog Hub"){
+           @Override
+           public void onDrag(Vector2f uv) {
+//            //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Dragged Red Analog" + uv);
+//                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
+               //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
+               float speed = 0.01f;
+               float strafeInput = uv.x - 0.5f;   // right (+), left (-)
+               float forwardInput = -(uv.y - 0.5f); // up on stick -> forward (+)
+
+               // Flatten camera forward onto XZ plane so pitch doesn't push movement into the ground/sky
+               Vector3f forward = cam.getDirection().clone();
+               forward.y = 0f;
+               if (forward.lengthSquared() > FastMath.FLT_EPSILON) {
+                   forward.normalizeLocal();
+               } else {
+                   forward.set(0f, 0f, -1f);
+               }
+
+               // Camera right vector in a right-handed Y-up space
+               Vector3f right = forward.cross(Vector3f.UNIT_Y).normalizeLocal();
+
+               Vector3f moveDelta = right.mult(strafeInput * speed)
+                       .addLocal(forward.mult(forwardInput * speed));
+
+               crossHairNode.move(moveDelta);
+               redAnalogStick.geom.setLocalTranslation(redAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * -1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
+
+           }
+
+            @Override
+            public void onClick(Vector2f uv) {
+              //  super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Clicked Red Analog" + uv);
+//                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
+                //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
+                float speed = 0.01f;
+                float strafeInput = uv.x - 0.5f;   // right (+), left (-)
+                float forwardInput = -(uv.y - 0.5f); // up on stick -> forward (+)
+
+                // Flatten camera forward onto XZ plane so pitch doesn't push movement into the ground/sky
+                Vector3f forward = cam.getDirection().clone();
+                forward.y = 0f;
+                if (forward.lengthSquared() > FastMath.FLT_EPSILON) {
+                    forward.normalizeLocal();
+                } else {
+                    forward.set(0f, 0f, -1f);
+                }
+
+                // Camera right vector in a right-handed Y-up space
+                Vector3f right = forward.cross(Vector3f.UNIT_Y).normalizeLocal();
+
+                Vector3f moveDelta = right.mult(strafeInput * speed)
+                        .addLocal(forward.mult(forwardInput * speed));
+
+                crossHairNode.move(moveDelta);
+                redAnalogStick.geom.setLocalTranslation(redAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * -1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
+
+            }
+           
+           
+       };
        redAnalogHub.bake();
        greenAnalogHub = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-1f, -4f, -1), new Vector3f(1f, -2f, -1)), whiteCircle, "Green Analog Hub");
        greenAnalogHub.bake();
        blueAnalogHub = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(2f, -4f, -1), new Vector3f(4f, -2f, -1)), whiteCircle, "Blue Analog Hub");
        blueAnalogHub.bake();
        
-        ATMS redCircle = new ATMS(256, 256);
-        redCircle.drawCircle(128, 128, 128, (byte) 255, (byte) 0, (byte) 0, (byte) 128);
-        redCircle.update();
         
-        redAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-3.5f, -3.5f, -1), new Vector3f(-2.5f, -2.5f, -1)), redCircle, "Red Analog Hub"){
-            @Override
-            public void onDrag(Vector2f uv) {
-            //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
-                System.out.println("Dragged Red Analog" + uv);
-                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
-                //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
-            }
-        
-            
-        };
-        redAnalogStick.bake();
         
         ATMS greenCircle = new ATMS(256, 256);
         greenCircle.drawCircle(128, 128, 128, (byte) 0, (byte) 255, (byte) 0, (byte) 128);
@@ -621,7 +709,7 @@ public class Main extends SimpleApplication {
         System.out.println("CurrencySurface Location " + greenAnalogStick.geom.getLocalTranslation());
         System.out.println("CurrencySurface Rotation x:" + analogEulerAngles[0] * FastMath.RAD_TO_DEG + "degrees y:" + analogEulerAngles[1] * FastMath.RAD_TO_DEG + "degrees z:" + analogEulerAngles[2] * FastMath.RAD_TO_DEG);
         
-        App.surfaceCollisions.put(redAnalogStick.geom, redAnalogStick);
+       // App.surfaceCollisions.put(redAnalogHub.geom, redAnalogHub);
          
        crossHairNode.attachChild(camNode);
         
@@ -639,7 +727,36 @@ public class Main extends SimpleApplication {
    
     }
     
+    public CollisionResult includeClosestGeometry(CollisionResults results){
+   
+        CollisionResults tempResults = new CollisionResults();
+        int tempIndex = 0;
+         System.out.println("Results " + results.size());
+       
+        if (results.size() > 0){
+            for (int i = 0; i < results.size(); i++){
+            
+                if (App.surfaceCollisions.containsKey(results.getCollision(i).getGeometry())){
+                
+                    //tempResults.
+                    //CollisionResult result = new CollisionResult(results.getCollision(i).getContactPoint(),results.getCollision(i).getDistance());
+                    tempResults.addCollision(results.getCollision(i));
+                } 
+            }
+//        CollisionResult closest = results.getClosestCollision();
+//        Geometry hitGeom = closest.getGeometry();
+//        if (!App.surfaceCollisions.containsKey(hitGeom)){
+//        
+//            results.
+//        }
+        }
+        
+        System.out.println("TempResults " + tempResults.size());
+        return tempResults.getClosestCollision();
+    }
+    
     private void pickMeshAtCursor(boolean click) {
+      //  System.out.println("Clicking");
         // 1. Get current 2D mouse position in screen pixels
         Vector2f click2d = inputManager.getCursorPosition();
 
@@ -653,9 +770,12 @@ public class Main extends SimpleApplication {
         CollisionResults results = new CollisionResults();
         rootNode.collideWith(ray, results);
 
+       // System.out.println(results.size());
         if (results.size() > 0) {
-        CollisionResult closest = results.getClosestCollision();
+        CollisionResult closest = includeClosestGeometry(results); //results.getClosestCollision();
         Geometry hitGeom = closest.getGeometry();
+        
+       // System.out.println();
         Mesh hitMesh = hitGeom.getMesh();
         int triIndex = closest.getTriangleIndex();
 
@@ -699,7 +819,7 @@ public class Main extends SimpleApplication {
         
         if (click){
         
-            superCube.onClick(new Vector2f(u,v));
+            //superCube.onClick(new Vector2f(u,v));
             App.surfaceCollisions.get(hitGeom).onClick(new Vector2f(u, v));
         
         } else {
@@ -718,6 +838,10 @@ public class Main extends SimpleApplication {
     @Override
     public void simpleUpdate(float tpf) {
         
+        if (isHoldingClick){
+        
+            holdClick();
+        }
 //        doc.geom.setLocalTranslation(cam.getLocation().add(cam.getDirection().mult(4)));
 //        doc.geom.setLocalRotation(cam.getRotation());
 //        doc.geom.rotate(0, FastMath.DEG_TO_RAD * 180, 0);
@@ -738,6 +862,15 @@ public class Main extends SimpleApplication {
 //
 //    // 2. Match the cameraNode's orientation
     //surface.geom.setLocalRotation(cam.get.getWorldRotation());
+    }
+    
+    public void holdClick(){
+    
+        if (clickNames.contains("ClickMesh")){
+        
+        //System.out.println(isHoldingClick);
+            pickMeshAtCursor(true);
+        }
     }
 
     @Override
