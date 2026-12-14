@@ -573,7 +573,15 @@ public class Main extends SimpleApplication {
         redCircle.drawCircle(128, 128, 128, (byte) 255, (byte) 0, (byte) 0, (byte) 128);
         redCircle.update();
         
-        redAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-3.5f, -3.5f, -1), new Vector3f(-2.5f, -2.5f, -1)), redCircle, "Red Analog Hub");
+        redAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-3.5f, -3.5f, -1), new Vector3f(-2.5f, -2.5f, -1)), redCircle, "Red Analog Hub"){
+            @Override
+            public void onDrag(Vector2f uv) {
+            //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Dragged Red Analog");
+            }
+        
+            
+        };
         redAnalogStick.bake();
         
         ATMS greenCircle = new ATMS(256, 256);
@@ -601,6 +609,7 @@ public class Main extends SimpleApplication {
         System.out.println("CurrencySurface Location " + greenAnalogStick.geom.getLocalTranslation());
         System.out.println("CurrencySurface Rotation x:" + analogEulerAngles[0] * FastMath.RAD_TO_DEG + "degrees y:" + analogEulerAngles[1] * FastMath.RAD_TO_DEG + "degrees z:" + analogEulerAngles[2] * FastMath.RAD_TO_DEG);
         
+        App.surfaceCollisions.put(redAnalogStick.geom, redAnalogStick);
    
     }
     
