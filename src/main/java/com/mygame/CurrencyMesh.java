@@ -99,13 +99,19 @@ public class CurrencyMesh {
             c.onClick(uv);
         }
     }
-    public void bake(){
     
+    public void bake(boolean publish){
+    
+        if (publish){
+        
+        } else {
         for (CurrencySurface s: surfaces){
         
-            s.bake();
+            s.bake(true);
+        }
         }
     }
+        
     
     
 }

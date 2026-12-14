@@ -479,7 +479,7 @@ if (i % 30 == 0 && i > 0) {
     }
     
     @Override
-    public void bake(){
+    public void bake(boolean publish){
         
         //vertices = new Vector3f[texCoords.length];
         
@@ -697,10 +697,11 @@ if (i % 30 == 0 && i > 0) {
         //geom.setMaterial(mat);
 
         
+        if (publish){
         App.app.getRootNode().attachChild(geom);
         
         App.surfaceCollisions.put(geom, this);
-        
+        }
         //System.out.println("Done");
         atms.update();
        // System.out.println(geom.getLocalTranslation());

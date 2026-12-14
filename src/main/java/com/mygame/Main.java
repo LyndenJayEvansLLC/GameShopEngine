@@ -173,7 +173,7 @@ public class Main extends SimpleApplication {
                         System.out.println("Click");
                     }
                 };
-                superCube.bake();
+                superCube.bake(false);
  
                 Box crossHair = new Box(1, 1, 1);
         Geometry geom = new Geometry("CrossHair", crossHair);
@@ -251,7 +251,7 @@ public class Main extends SimpleApplication {
         App.docs.get("doc").drawAllWords();
    
  
-        App.docs.get("doc").bake();
+        App.docs.get("doc").bake(true);
         
         App.docs.put("create", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Create"));
  
@@ -325,7 +325,7 @@ public class Main extends SimpleApplication {
          App.docs.get("create").drawAllWords();
    
  
-        App.docs.get("create").bake();
+        App.docs.get("create").bake(true);
  
         App.docs.put("mesh", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Mesh"));
  
@@ -522,7 +522,7 @@ public class Main extends SimpleApplication {
          App.docs.get("mesh").drawAllWords();
  
  
-        App.docs.get("mesh").bake();
+        App.docs.get("mesh").bake(true);
         
           App.docs.put("atms", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "ATMS"));
  
@@ -540,7 +540,7 @@ public class Main extends SimpleApplication {
         
          App.docs.get("atms").drawAllWords();
    
-        App.docs.get("atms").bake();
+        App.docs.get("atms").bake(true);
         
           App.docs.put("animate", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Animate"));
  
@@ -559,7 +559,7 @@ public class Main extends SimpleApplication {
          App.docs.get("animate").drawAllWords();
   
  
-        App.docs.get("animate").bake();
+        App.docs.get("animate").bake(true);
         
           App.docs.put("save", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Save"));
  
@@ -578,7 +578,7 @@ public class Main extends SimpleApplication {
          App.docs.get("save").drawAllWords();
  
  
-        App.docs.get("save").bake();
+        App.docs.get("save").bake(true);
    
         
         App.selectors.put(Mode.CREATE, App.docs.get("create"));
@@ -606,7 +606,7 @@ public class Main extends SimpleApplication {
         
             
         };
-        redAnalogStick.bake();
+        redAnalogStick.bake(true);
         
        ATMS whiteCircle = new ATMS(256,256);
        whiteCircle.drawCircle(128, 128, 128, (byte)255, (byte)255, (byte)255, (byte)128);
@@ -676,7 +676,7 @@ public class Main extends SimpleApplication {
            
            
        };
-       redAnalogHub.bake();
+       redAnalogHub.bake(true);
        greenAnalogHub = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-1f, -4f, -1), new Vector3f(1f, -2f, -1)), whiteCircle, "Green Analog Hub"){
             @Override
             public void onDrag(Vector2f uv) {
@@ -748,7 +748,7 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
             }
 
         };
-       greenAnalogHub.bake();
+       greenAnalogHub.bake(true);
        blueAnalogHub = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(2f, -4f, -1), new Vector3f(4f, -2f, -1)), whiteCircle, "Blue Analog Hub"){
            @Override
            public void onDrag(Vector2f uv) {
@@ -816,7 +816,7 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
            
            
        };
-       blueAnalogHub.bake();
+       blueAnalogHub.bake(true);
        
         
         
@@ -825,14 +825,14 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
         greenCircle.update();
         
         greenAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-0.5f, -3.5f, -1), new Vector3f(0.5f, -2.5f, -1)), greenCircle, "Green Analog Stick");
-        greenAnalogStick.bake();
+        greenAnalogStick.bake(true);
         
         ATMS blueCircle = new ATMS(256, 256);
         blueCircle.drawCircle(128, 128, 128, (byte) 0, (byte) 0, (byte) 255, (byte) 128);
         blueCircle.update();
         
         blueAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(2.5f, -3.5f, -1), new Vector3f(3.5f, -2.5f, -1)), blueCircle, "Blue Analog Stick");
-        blueAnalogStick.bake();
+        blueAnalogStick.bake(true);
         
         float[] eulerAngles = new float[3];
         cam.getRotation().toAngles(eulerAngles);

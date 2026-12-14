@@ -494,7 +494,7 @@ public class CurrencySurface {
     }
     
     
-    public void bake(){
+    public void bake(boolean publish){
         
         //vertices = new Vector3f[texCoords.length];
         
@@ -712,12 +712,13 @@ public class CurrencySurface {
         //geom.setMaterial(mat);
 
         
+        if (publish){
         App.app.getRootNode().attachChild(geom);
         
         if (!address.equals("Red Analog Stick") && !address.equals("Green Analog Stick") && !address.equals("Blue Analog Stick")){
         App.surfaceCollisions.put(geom, this);
         }
-        
+        }
         //System.out.println("Done");
         atms.update();
        // System.out.println(geom.getLocalTranslation());
