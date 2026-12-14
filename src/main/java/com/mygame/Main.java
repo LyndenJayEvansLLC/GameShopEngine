@@ -21,8 +21,10 @@ import com.jme3.renderer.RenderManager;
 import com.jme3.scene.CameraNode;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
+import com.jme3.scene.Node;
 import com.jme3.scene.VertexBuffer;
 import com.jme3.scene.control.CameraControl;
+import com.jme3.scene.control.CameraControl.ControlDirection;
 import com.jme3.scene.mesh.IndexBuffer;
 import com.jme3.scene.shape.Box;
 import com.jme3.system.AppSettings;
@@ -557,7 +559,9 @@ public class Main extends SimpleApplication {
         Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
        mat.setColor("Color", ColorRGBA.Cyan);
        geom.setMaterial(mat);
-       rootNode.attachChild(geom);
+       Node crossHairNode = new Node("CrossHairNode");
+       crossHairNode.attachChild(geom);
+       rootNode.attachChild(crossHairNode);
        ATMS whiteCircle = new ATMS(256,256);
        whiteCircle.drawCircle(128, 128, 128, (byte)255, (byte)255, (byte)255, (byte)128);
        whiteCircle.update();
@@ -610,6 +614,15 @@ public class Main extends SimpleApplication {
         System.out.println("CurrencySurface Rotation x:" + analogEulerAngles[0] * FastMath.RAD_TO_DEG + "degrees y:" + analogEulerAngles[1] * FastMath.RAD_TO_DEG + "degrees z:" + analogEulerAngles[2] * FastMath.RAD_TO_DEG);
         
         App.surfaceCollisions.put(redAnalogStick.geom, redAnalogStick);
+         
+        CameraNode camNode = new CameraNode("Aim", cam);
+        
+        camNode.setControlDir(ControlDirection.SpatialToCamera);
+        crossHairNode.attachChild(camNode);
+
+// Offset behind and above the player, then aim toward the player
+        camNode.setLocalTranslation(new Vector3f(0f, 0f, 10f));
+        camNode.lookAt(crossHairNode.getWorldTranslation(), Vector3f.UNIT_Y);
    
     }
     
