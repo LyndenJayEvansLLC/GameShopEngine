@@ -66,6 +66,12 @@ public class CurrencySurface {
             this.atms.data = loadAtms.data;
             this.atms.update();
             
+            if (atms != null){
+            
+                this.atms.data = atms.data;
+                this.atms.update();
+            }
+            
 //        for (char c: FontMaker.alphaNumerical.toCharArray()){
 //        
 //            if (xx >= 4096){

@@ -49,20 +49,29 @@ public class Main extends SimpleApplication {
     public CurrencySurface surface;
     
     public GameShopDoc doc;
+    
+    public CurrencySurface redAnalogHub;
+    public CurrencySurface greenAnalogHub;
+    public CurrencySurface blueAnalogHub;
+    
+    public CurrencySurface redAnalogStick;
+    public CurrencySurface greenAnalogStick;
+    public CurrencySurface blueAnalogStick;
+    
 //    public GameShopDoc selector;
 //    public GameShopDoc buttons;
     
-    public GameShopDoc create;
-    public GameShopDoc mesh;
-    public GameShopDoc atmsMode;
-    public GameShopDoc animate;
-    public GameShopDoc save;
-    
-    public GameShopDoc createUI;
-    public GameShopDoc meshUI;
-    public GameShopDoc atmsUI;
-    public GameShopDoc animateUI;
-    public GameShopDoc saveUI;
+//    public GameShopDoc create;
+//    public GameShopDoc mesh;
+//    public GameShopDoc atmsMode;
+//    public GameShopDoc animate;
+//    public GameShopDoc save;
+//    
+//    public GameShopDoc createUI;
+//    public GameShopDoc meshUI;
+//    public GameShopDoc atmsUI;
+//    public GameShopDoc animateUI;
+//    public GameShopDoc saveUI;
     
     public CurrencyMesh superCube;
     
@@ -773,6 +782,38 @@ public class Main extends SimpleApplication {
         // rootNode.attachChild(geom);
        //System.out.println(geom.getLocalTranslation());
        //System.out.println(surface.geom.getLocalTranslation());
+    
+       ATMS whiteCircle = new ATMS(256,256);
+       whiteCircle.drawCircle(128, 128, 128, (byte)255, (byte)255, (byte)255, (byte)128);
+       whiteCircle.update();
+       
+       redAnalogHub = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-4f,-4f,-1), new Vector3f(-2f, -2f,-1)), whiteCircle, "Red Analog Hub");
+       redAnalogHub.bake();
+       greenAnalogHub = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-1f, -4f, -1), new Vector3f(1f, -2f, -1)), whiteCircle, "Green Analog Hub");
+       greenAnalogHub.bake();
+       blueAnalogHub = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(2f, -4f, -1), new Vector3f(4f, -2f, -1)), whiteCircle, "Blue Analog Hub");
+       blueAnalogHub.bake();
+       
+        ATMS redCircle = new ATMS(256, 256);
+        redCircle.drawCircle(128, 128, 128, (byte) 255, (byte) 0, (byte) 0, (byte) 128);
+        redCircle.update();
+        
+        redAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-3.5f, -3.5f, -1), new Vector3f(-2.5f, -2.5f, -1)), redCircle, "Red Analog Hub");
+        redAnalogStick.bake();
+        
+        ATMS greenCircle = new ATMS(256, 256);
+        greenCircle.drawCircle(128, 128, 128, (byte) 0, (byte) 255, (byte) 0, (byte) 128);
+        greenCircle.update();
+        
+        greenAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-0.5f, -3.5f, -1), new Vector3f(0.5f, -2.5f, -1)), greenCircle, "Green Analog Hub");
+        greenAnalogStick.bake();
+        
+        ATMS blueCircle = new ATMS(256, 256);
+        blueCircle.drawCircle(128, 128, 128, (byte) 0, (byte) 0, (byte) 255, (byte) 128);
+        blueCircle.update();
+        
+        blueAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(2.5f, -3.5f, -1), new Vector3f(3.5f, -2.5f, -1)), blueCircle, "Blue Analog Hub");
+        blueAnalogStick.bake();
     }
     
     private void pickMeshAtCursor(boolean click) {
