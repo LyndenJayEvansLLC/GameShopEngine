@@ -6,6 +6,7 @@ package com.mygame;
 
 import com.jme3.app.SimpleApplication;
 import com.jme3.scene.Geometry;
+import com.jme3.scene.Node;
 import java.util.HashMap;
 
 /**
@@ -20,7 +21,8 @@ public class App {
     public static HashMap<String, GameShopDoc> docs;
     public static HashMap<Mode, GameShopDoc> selectors;
     public static HashMap<Mode, GameShopDoc> buttons;
-    
+    public static Node crossHairNode;
+    public static Node pivotNode;
     //public static HashMap<Geometry, GameShopDoc> docs;
     
     //public static FontMaker fontMaker;
@@ -33,6 +35,9 @@ public class App {
         App.selectors = new HashMap<>();
         App.buttons = new HashMap<>();
         App.docs = new HashMap<>();
+        App.crossHairNode = new Node("CrossHairNode");
+        App.pivotNode = new Node("PivotNode");
+        App.pivotNode.move(0, 0, 4);
 //        App.selectMode(Mode.CREATE);
        // App.docs = new HashMap<>();
       //  App.fontMaker = new FontMaker();
@@ -44,15 +49,15 @@ public class App {
             
            // System.out.println(s.geom.getParent().getName());
         
-            App.app.getRootNode().detachChild(s.geom);
+            App.crossHairNode.detachChild(s.geom);
         }
         
          for (GameShopDoc b: buttons.values()){
         
-            App.app.getRootNode().detachChild(b.geom);
+            App.crossHairNode.detachChild(b.geom);
         }
     
-         App.app.getRootNode().attachChild(selectors.get(mode).geom);
+         App.crossHairNode.attachChild(selectors.get(mode).geom);
 //         App.app.getRootNode().attachChild(buttons.get(mode).geom);
               
 //        if(null != mode)switch (mode) {

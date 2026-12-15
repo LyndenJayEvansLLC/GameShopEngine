@@ -46,6 +46,8 @@ public class Main extends SimpleApplication {
 //public CameraNode camNode;
 //public CurrencySurface surface;
     
+    
+    
     // Offset in camera-local space: right +0.4, down -0.3, forward +1.5
     private final Vector3f localOffset = new Vector3f(0.4f, -0.3f, 1.5f);
  
@@ -180,9 +182,10 @@ public class Main extends SimpleApplication {
         Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
         mat.setColor("Color", ColorRGBA.Cyan);
         geom.setMaterial(mat);
-        Node crossHairNode = new Node("CrossHairNode");
-        crossHairNode.attachChild(geom);
-        rootNode.attachChild(crossHairNode);
+       
+        App.crossHairNode.attachChild(geom);
+        App.pivotNode.attachChild(App.crossHairNode);
+        App.app.getRootNode().attachChild(App.pivotNode);
         
         CameraNode camNode = new CameraNode("Aim", cam);
 
@@ -587,7 +590,14 @@ public class Main extends SimpleApplication {
         App.selectors.put(Mode.ANIMATE, App.docs.get("animate"));
         App.selectors.put(Mode.SAVE, App.docs.get("save"));
         
-        App.selectMode(Mode.CREATE);
+        
+        App.crossHairNode.attachChild(App.docs.get("doc").geom);
+        for (GameShopDoc docs: App.selectors.values()){
+        
+            
+ 
+            App.crossHairNode.attachChild(docs.geom);
+        }
    
         ATMS redCircle = new ATMS(256, 256);
         redCircle.drawCircle(128, 128, 128, (byte) 255, (byte) 0, (byte) 0, (byte) 128);
@@ -617,7 +627,7 @@ public class Main extends SimpleApplication {
            public void onDrag(Vector2f uv) {
 //            //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
                 System.out.println("Dragged Red Analog" + uv);
-//                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
+//                App.crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
                //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
                float speed = 0.01f;
                float strafeInput = uv.x - 0.5f;   // right (+), left (-)
@@ -638,7 +648,8 @@ public class Main extends SimpleApplication {
                Vector3f moveDelta = right.mult(strafeInput * speed)
                        .addLocal(forward.mult(forwardInput * speed));
 
-               crossHairNode.move(moveDelta);
+               App.crossHairNode.move(moveDelta);
+               App.pivotNode.move(moveDelta);
                redAnalogStick.geom.setLocalTranslation(redAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
            }
@@ -648,7 +659,7 @@ public class Main extends SimpleApplication {
               //  super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
                 //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
                 System.out.println("Clicked Red Analog" + uv);
-//                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
+//                App.crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
                 //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
                 float speed = 0.01f;
                 float strafeInput = uv.x - 0.5f;   // right (+), left (-)
@@ -669,7 +680,8 @@ public class Main extends SimpleApplication {
                 Vector3f moveDelta = right.mult(strafeInput * speed)
                         .addLocal(forward.mult(forwardInput * speed));
 
-                crossHairNode.move(moveDelta);
+                App.crossHairNode.move(moveDelta);
+                App.pivotNode.move(moveDelta);
                 redAnalogStick.geom.setLocalTranslation(redAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
             }
@@ -682,7 +694,7 @@ public class Main extends SimpleApplication {
             public void onDrag(Vector2f uv) {
 //            //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
                 System.out.println("Dragged Green Analog" + uv);
-//                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
+//                App.crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
                 //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
                 float speed = 0.01f;
                 float strafeInput = uv.x - 0.5f;   // right (+), left (-)
@@ -706,9 +718,9 @@ public class Main extends SimpleApplication {
                // Vector3f finalMoveDelta = moveDelta.mult(-10f);
                 
                 Vector3f finalMoveDelta = new Vector3f().add(moveDelta.mult(10));
-                crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
+                App.pivotNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
 
-                //crossHairNode.rotate(finalMoveDelta.x, finalMoveDelta.y, finalMoveDelta.z);
+                //App.crossHairNode.rotate(finalMoveDelta.x, finalMoveDelta.y, finalMoveDelta.z);
                 greenAnalogStick.geom.setLocalTranslation(greenAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
             }
@@ -717,7 +729,7 @@ public class Main extends SimpleApplication {
             public void onClick(Vector2f uv) {
                 //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
                 System.out.println("Clicked Green Analog" + uv);
-//                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
+//                App.crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
                 //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
                 float speed = 0.01f;
                 float strafeInput = uv.x - 0.5f;   // right (+), left (-)
@@ -738,10 +750,10 @@ public class Main extends SimpleApplication {
                 Vector3f moveDelta = up.mult(strafeInput * speed)
                         .addLocal(forward.mult(forwardInput * speed));
 
-                //crossHairNode.move(moveDelta.mult(-1));
+                //App.crossHairNode.move(moveDelta.mult(-1));
                 Vector3f finalMoveDelta = new Vector3f().add(moveDelta.mult(10));
-                //crossHairNode.rotate(strafeInput * speed, forwardInput * speed, 0);
-crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
+                //App.crossHairNode.rotate(strafeInput * speed, forwardInput * speed, 0);
+                App.pivotNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
 
                 greenAnalogStick.geom.setLocalTranslation(greenAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
@@ -754,7 +766,7 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
            public void onDrag(Vector2f uv) {
 //            //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
                 System.out.println("Dragged Blue Analog" + uv);
-//                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
+//                App.crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
                //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
                float speed = 0.01f;
                float strafeInput = uv.x - 0.5f;   // right (+), left (-)
@@ -777,7 +789,8 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
                Vector3f moveDelta = right.mult(strafeInput * speed)
                        .addLocal(up.mult(forwardInput * -speed));
 
-               crossHairNode.move(moveDelta);
+               App.crossHairNode.move(moveDelta);
+               App.pivotNode.move(moveDelta);
                blueAnalogStick.geom.setLocalTranslation(blueAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
            }
@@ -787,7 +800,7 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
               //  super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
                 //    super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
                 System.out.println("Clicked Blue Analog" + uv);
-//                crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
+//                App.crossHairNode.move((uv.x - 0.5f) * 0.01f, 0, (uv.y - 0.5f) * 0.01f);
                 //redAnalogStick.geom.move(uv.x - 0.5f, 0, uv.y - 0.5f);
                 float speed = 0.01f;
                 float strafeInput = uv.x - 0.5f;   // right (+), left (-)
@@ -809,7 +822,8 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
                 Vector3f moveDelta = right.mult(strafeInput * speed)
                         .addLocal(up.mult(forwardInput * -speed));
 
-                crossHairNode.move(moveDelta);
+                App.crossHairNode.move(moveDelta);
+                App.pivotNode.move(moveDelta);
                 blueAnalogStick.geom.setLocalTranslation(blueAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
             }
@@ -839,28 +853,32 @@ crossHairNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
         
         float[] analogEulerAngles = new float[3];
         greenAnalogStick.geom.getLocalRotation().toAngles(analogEulerAngles);
-        System.out.println("Cam Location " + cam.getLocation());
-        System.out.println("Cam Direction " + cam.getDirection());
-        System.out.println("Cam Rotation x:" +  eulerAngles[0] * FastMath.RAD_TO_DEG + "degrees y:" + eulerAngles[1] * FastMath.RAD_TO_DEG + "degrees z:" + eulerAngles[2] * FastMath.RAD_TO_DEG);
-        System.out.println("CurrencySurface Location " + greenAnalogStick.geom.getLocalTranslation());
-        System.out.println("CurrencySurface Rotation x:" + analogEulerAngles[0] * FastMath.RAD_TO_DEG + "degrees y:" + analogEulerAngles[1] * FastMath.RAD_TO_DEG + "degrees z:" + analogEulerAngles[2] * FastMath.RAD_TO_DEG);
-        
+//        System.out.println("Cam Location " + cam.getLocation());
+//        System.out.println("Cam Direction " + cam.getDirection());
+//        System.out.println("Cam Rotation x:" +  eulerAngles[0] * FastMath.RAD_TO_DEG + "degrees y:" + eulerAngles[1] * FastMath.RAD_TO_DEG + "degrees z:" + eulerAngles[2] * FastMath.RAD_TO_DEG);
+//        System.out.println("CurrencySurface Location " + greenAnalogStick.geom.getLocalTranslation());
+//        System.out.println("CurrencySurface Rotation x:" + analogEulerAngles[0] * FastMath.RAD_TO_DEG + "degrees y:" + analogEulerAngles[1] * FastMath.RAD_TO_DEG + "degrees z:" + analogEulerAngles[2] * FastMath.RAD_TO_DEG);
+//        
+System.out.println("Pivot Node " + App.pivotNode.getLocalTranslation());
+System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
+
        // App.surfaceCollisions.put(redAnalogHub.geom, redAnalogHub);
          
-       crossHairNode.attachChild(camNode);
+       App.crossHairNode.attachChild(camNode);
         
-       crossHairNode.attachChild(redAnalogStick.geom);
-       crossHairNode.attachChild(greenAnalogStick.geom);
-       crossHairNode.attachChild(blueAnalogStick.geom);
+       App.crossHairNode.attachChild(redAnalogStick.geom);
+       App.crossHairNode.attachChild(greenAnalogStick.geom);
+       App.crossHairNode.attachChild(blueAnalogStick.geom);
        
-        crossHairNode.attachChild(redAnalogHub.geom);
-        crossHairNode.attachChild(greenAnalogHub.geom);
-        crossHairNode.attachChild(blueAnalogHub.geom);
+        App.crossHairNode.attachChild(redAnalogHub.geom);
+        App.crossHairNode.attachChild(greenAnalogHub.geom);
+        App.crossHairNode.attachChild(blueAnalogHub.geom);
 
 // Offset behind and above the player, then aim toward the player
         camNode.setLocalTranslation(new Vector3f(0f, 0f, 10f));
-        camNode.lookAt(crossHairNode.getWorldTranslation(), Vector3f.UNIT_Y);
+        camNode.lookAt(App.crossHairNode.getWorldTranslation(), Vector3f.UNIT_Y);
    
+        App.selectMode(Mode.CREATE);
     }
     
     public CollisionResult includeClosestGeometry(CollisionResults results){
