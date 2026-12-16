@@ -71,7 +71,9 @@ public class ATMS implements Savable {
     }
     
     public byte[] getPixel(int x, int y){
-    
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            return null;
+        }
         int index = (y * width + x) * 4;
 
         return new byte[]{data[index], data[index + 1], data[index + 2], data[index + 3]};
@@ -126,8 +128,10 @@ public class ATMS implements Savable {
             
                 byte[] pixel = atms.getPixel((int)(w - x),(int) (h - y));
                 //System.out.println("x " + w + " y " + h);
+                if (pixel != null){
                 
                 setPixel(w, h, (byte) ((byte)pixel[0]), (byte)((byte)pixel[1]), (byte)((byte)pixel[2]), (byte)((byte)pixel[3]));//, pixel[0]);
+                }
             }
             
         }

@@ -176,8 +176,10 @@ public class Main extends SimpleApplication {
                         System.out.println("Click");
                     }
                 };
-                superCube.bake(true, false);
+               // superCube.bake(true, false);
  
+               GameShopPlayer player = new GameShopPlayer(superCube, "SuperCube");
+               
                 Box crossHair = new Box(0.1f, 0.1f, 0.1f);
         Geometry geom = new Geometry("CrossHair", crossHair);
         Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");

@@ -1,4 +1,4 @@
-MaterialDef UI {
+MaterialDef Flex {
 
     MaterialParameters {
         Texture2D ColorMap
@@ -6,8 +6,8 @@ MaterialDef UI {
     }
 
     Technique {
-        VertexShader GLSL100 : Shaders/UI.vert
-        FragmentShader GLSL100 : Shaders/UI.frag
+        VertexShader GLSL100 : Shaders/Flex.vert
+        FragmentShader GLSL100 : Shaders/Flex.frag
 
         WorldParameters {
             WorldViewProjectionMatrix
