@@ -4,10 +4,16 @@
  */
 package com.mygame;
 
+import com.jme3.material.Material;
+import com.jme3.material.RenderState;
+import com.jme3.math.ColorRGBA;
 import com.jme3.math.Vector2f;
 import com.jme3.math.Vector3f;
+import com.jme3.renderer.queue.RenderQueue;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
+import com.jme3.scene.VertexBuffer;
+import com.jme3.util.BufferUtils;
 import java.util.Arrays;
 import java.util.HashMap;
 
@@ -61,7 +67,7 @@ public class CurrencyMesh {
         this.surfaces = surfaces;
         this.address = address;
         
-        this.atms = new ATMS(256, 256 * 6);
+        this.atms = new ATMS(256 * 6, 256);
         this.controlPoints = new Vector3f[surfaces[0].controlPoints.length * 6];
         this.vertices = new Vector3f[surfaces[0].vertices.length * 6];
         this.texCoords = new Vector2f[surfaces[0].texCoords.length * 6];
@@ -144,6 +150,7 @@ public class CurrencyMesh {
             cursor.put("TexCoords", 0);
             cursor.put("TexSlice", 1);
             cursor.put("Indexes", 0);
+            cursor.put("Total", 0);
             
             for (CurrencySurface s : surfaces) {
 
@@ -158,17 +165,21 @@ public class CurrencyMesh {
                      vertices[cursor.get("Vertices") + i] = new Vector3f(s.vertices[i]);
                     
                 }
-                cursor.put("Vertices", cursor.get("Vertices") + s.vertices.length);
-
-                atms.drawATMS(s.atms, cursor.get("ATMSx"), 0);
+              
+                atms.drawATMS(s.atms, cursor.get("ATMSx"), 0 );
                 cursor.put("ATMSx", cursor.get("ATMSx") + 256);
             
                 
                 for (int i = 0; i < s.texCoords.length; i++){
                 
-                    texCoords[cursor.get("TexCoords") + i] = new Vector2f(s.texCoords[i]);
-                    Vector2f tex =  texCoords[cursor.get("TexCoords") + i];
-                     texCoords[cursor.get("TexCoords") + i] = new Vector2f(tex.x * ((cursor.get("TexSlice"))/6), tex.y);
+                    float sliceWidth = 1.0f/6.0f;
+                    float uStart = cursor.get("Total") * sliceWidth;
+                    Vector2f srcUv = s.texCoords[i];
+                    float mappedU = uStart + (srcUv.x * sliceWidth);
+                    texCoords[cursor.get("TexCoords") + i] = new Vector2f(mappedU, srcUv.y);
+//                    texCoords[cursor.get("TexCoords") + i] = new Vector2f(s.texCoords[i]);
+//                    Vector2f tex =  texCoords[cursor.get("TexCoords") + i];
+//                     texCoords[cursor.get("TexCoords") + i] = new Vector2f(tex.x * ((cursor.get("TexSlice"))), tex.y );
                 }
                 cursor.put("TexSlice", cursor.get("TexSlice") + 1);
                                 
@@ -176,16 +187,57 @@ public class CurrencyMesh {
 
                 for (int i = 0; i < s.indexes.length; i++) {
 
-                    indexes[cursor.get("Indexes") + i] = (s.indexes[i] + cursor.get("Indexes"));
+                    indexes[cursor.get("Indexes") + i] = (s.indexes[i] + cursor.get("Vertices"));
 
                 }
                 cursor.put("Indexes", cursor.get("Indexes") + s.indexes.length);
-
+                cursor.put("Vertices", cursor.get("Vertices") + s.vertices.length);
+                cursor.put("Total", cursor.get("Total") + 1);
                 
             }
             
+            
+            System.out.println(Arrays.toString(controlPoints));
+            System.out.println(controlPoints.length);
+            System.out.println(Arrays.toString(vertices));
+            System.out.println(vertices.length);
+            System.out.println(Arrays.toString(texCoords));
+            System.out.println(texCoords.length);
             System.out.println(Arrays.toString(indexes));
             System.out.println(indexes.length);
+//            System.out.println(Arrays.toString(indexes));
+//            System.out.println(indexes.length);
+ mesh.setBuffer(VertexBuffer.Type.Position, 3, BufferUtils.createFloatBuffer(vertices));
+            mesh.setBuffer(VertexBuffer.Type.TexCoord, 2, BufferUtils.createFloatBuffer(texCoords));
+            mesh.setBuffer(VertexBuffer.Type.Index, 3, BufferUtils.createIntBuffer(indexes));
+            mesh.setBuffer(VertexBuffer.Type.TexCoord2, 2, BufferUtils.createFloatBuffer(texCoords));
+
+            mesh.updateBound();
+            
+            geom = new Geometry("Mesh", mesh);
+
+            Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
+            //Material mat = new Material(App.app.getAssetManager(), "/MatDefs/UI.j3md");
+
+            mat.setColor("Color", ColorRGBA.White);
+            mat.setTexture("ColorMap", this.atms.getTexture());
+
+            // 1. Render both front and back faces (disables back-face culling)
+            mat.getAdditionalRenderState().setFaceCullMode(RenderState.FaceCullMode.Off);
+
+// 2. Enable alpha transparency blending
+            mat.getAdditionalRenderState().setBlendMode(RenderState.BlendMode.Alpha);
+
+            geom.setMaterial(mat);
+
+// 3. Put semi-transparent objects in the Transparent bucket so depth sorting works properly
+            geom.setQueueBucket(RenderQueue.Bucket.Transparent);
+            //geom.setMaterial(mat);
+
+            App.app.getRootNode().attachChild(geom);
+
+            atms.update();
+            
         } else {
         for (CurrencySurface s: surfaces){
         

@@ -927,7 +927,9 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
 
         // 3. Build the ray and check collisions against rootNode (or a specific Node/Geometry)
         Ray ray = new Ray(click3d, direction);
+        
         CollisionResults results = new CollisionResults();
+       
         rootNode.collideWith(ray, results);
 
         System.out.println(results.size());
