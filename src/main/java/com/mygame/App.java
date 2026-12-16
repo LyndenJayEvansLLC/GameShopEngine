@@ -38,7 +38,7 @@ public class App {
         App.docs = new HashMap<>();
         App.crossHairNode = new Node("CrossHairNode");
         App.pivotNode = new Node("PivotNode");
-        App.pivotNode.move(0, 0, 2);
+        App.pivotNode.move(0, 0, 10);
         
         App.meshCollisions = new HashMap<>();
 //        App.selectMode(Mode.CREATE);
