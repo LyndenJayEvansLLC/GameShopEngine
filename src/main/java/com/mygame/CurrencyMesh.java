@@ -143,6 +143,7 @@ public class CurrencyMesh {
             cursor.put("ATMSx", 0);
             cursor.put("TexCoords", 0);
             cursor.put("TexSlice", 1);
+            cursor.put("Indexes", 0);
             
             for (CurrencySurface s : surfaces) {
 
@@ -167,12 +168,24 @@ public class CurrencyMesh {
                 
                     texCoords[cursor.get("TexCoords") + i] = new Vector2f(s.texCoords[i]);
                     Vector2f tex =  texCoords[cursor.get("TexCoords") + i];
-                     texCoords[cursor.get("TexCoords") + i] = new Vector2f(tex.x * ((i+1)/6), tex.y);
+                     texCoords[cursor.get("TexCoords") + i] = new Vector2f(tex.x * ((cursor.get("TexSlice"))/6), tex.y);
                 }
+                cursor.put("TexSlice", cursor.get("TexSlice") + 1);
+                                
+                cursor.put("TexCoords", cursor.get("TexCoords") + s.texCoords.length);
+
+                for (int i = 0; i < s.indexes.length; i++) {
+
+                    indexes[cursor.get("Indexes") + i] = (s.indexes[i] + cursor.get("Indexes"));
+
+                }
+                cursor.put("Indexes", cursor.get("Indexes") + s.indexes.length);
+
+                
             }
             
-            System.out.println(Arrays.toString(vertices));
-            System.out.println(vertices.length);
+            System.out.println(Arrays.toString(indexes));
+            System.out.println(indexes.length);
         } else {
         for (CurrencySurface s: surfaces){
         
