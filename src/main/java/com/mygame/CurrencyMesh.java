@@ -8,6 +8,8 @@ import com.jme3.math.Vector2f;
 import com.jme3.math.Vector3f;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
+import java.util.Arrays;
+import java.util.HashMap;
 
 /**
  *
@@ -55,7 +57,7 @@ public class CurrencyMesh {
     public Geometry geom;
     
     public CurrencyMesh(CurrencySurface[] surfaces, String address){
-        superb();
+        
         this.surfaces = surfaces;
         this.address = address;
         
@@ -64,30 +66,51 @@ public class CurrencyMesh {
         this.vertices = new Vector3f[surfaces[0].vertices.length * 6];
         this.texCoords = new Vector2f[surfaces[0].texCoords.length * 6];
         this.indexes = new int [surfaces[0].indexes.length * 6];
-        
+        this.mesh = new Mesh();
        // this.vertices = new Vector3f[6 * 6 * 6 * 4];
        // this.texCoords =
          
-        
-        hench();
+         
     }
     
-    public void superb(){
     
-        
-    }
-    
-    public void hench(){
-    
-    }
     //bottom right back to bottom left front to top right back to top left front
     
     public static CurrencySurface[] genSurfaces(Vector3f[] corners){
     
         CurrencySurface[] s = new CurrencySurface[6];
               
-        s[FRONT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTFRONT], corners[TOPRIGHTFRONT]), null, "Front");
-        s[BACK] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[TOPRIGHTBACK]), null, "Back");
+        s[FRONT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTFRONT], corners[TOPRIGHTFRONT]), null, "Front"){
+            @Override
+            public void onClick(Vector2f uv) {
+                super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Front SuperCube");
+            }
+
+            @Override
+            public void onDrag(Vector2f uv) {
+                super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Front SuperCube");
+                   
+            }
+        
+        };
+        s[BACK] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[TOPRIGHTBACK]), null, "Back"){
+            @Override
+            public void onClick(Vector2f uv) {
+                super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Back SuperCube");
+            }
+
+            @Override
+            public void onDrag(Vector2f uv) {
+                super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Back SuperCube");
+            }
+            
+            
+
+        };
         s[LEFT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[TOPLEFTFRONT]), null, "Left");
         s[RIGHT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMRIGHTFRONT], corners[TOPRIGHTBACK]), null, "Right");
         s[TOP] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[TOPLEFTFRONT], corners[TOPRIGHTBACK]), null, "Top");
@@ -100,20 +123,39 @@ public class CurrencyMesh {
     
     public void onClick(Vector2f uv){
     
-        for (CurrencySurface c: surfaces){
-        
-            c.onClick(uv);
-        }
+        System.out.println("SuperCube Clicked");
+//        for (CurrencySurface c: surfaces){
+//        
+//            c.onClick(uv);
+//        }
     }
     
     public void bake(boolean publish){
     
         if (publish){
-        
+            HashMap<String, Integer> cursor = new HashMap<>();
+            cursor.put("ControlPoints", 0);
+            for (CurrencySurface s : surfaces) {
+
+                for (int i = 0; i < s.controlPoints.length; i++){
+                
+                    controlPoints[cursor.get("ControlPoints") + i] = new Vector3f(s.controlPoints[i]);
+                }
+                cursor.put("ControlPoints", cursor.get("ControlPoints") + s.controlPoints.length);
+                
+                
+
+                //s.bake(true);
+            }
+            
+            System.out.println(Arrays.toString(controlPoints));
+            System.out.println(controlPoints.length);
         } else {
         for (CurrencySurface s: surfaces){
         
             s.bake(true);
+            this.surfaces[FRONT].geom.setName("Front Geom");
+
         }
         }
     }

@@ -176,9 +176,9 @@ public class Main extends SimpleApplication {
                         System.out.println("Click");
                     }
                 };
-                superCube.bake(false);
+                superCube.bake(true);
  
-                Box crossHair = new Box(1, 1, 1);
+                Box crossHair = new Box(0.1f, 0.1f, 0.1f);
         Geometry geom = new Geometry("CrossHair", crossHair);
         Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
         mat.setColor("Color", ColorRGBA.Cyan);
@@ -881,13 +881,17 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
    
         App.selectMode(Mode.CREATE);
         checkRAM();
+        for (Geometry g: App.surfaceCollisions.keySet()){
+        
+            System.out.println(g.getName());
+        }
     }
     
     public CollisionResult includeClosestGeometry(CollisionResults results){
    
         CollisionResults tempResults = new CollisionResults();
         int tempIndex = 0;
-         System.out.println("Results " + results.size());
+        // System.out.println("Results " + results.size());
        
         if (results.size() > 0){
             for (int i = 0; i < results.size(); i++){
@@ -907,12 +911,12 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
 //        }
         }
         
-        System.out.println("TempResults " + tempResults.size());
+       // System.out.println("TempResults " + tempResults.size());
         return tempResults.getClosestCollision();
     }
     
     private void pickMeshAtCursor(boolean click) {
-      //  System.out.println("Clicking");
+        System.out.println("Clicking");
         // 1. Get current 2D mouse position in screen pixels
         Vector2f click2d = inputManager.getCursorPosition();
 
@@ -926,7 +930,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         CollisionResults results = new CollisionResults();
         rootNode.collideWith(ray, results);
 
-       // System.out.println(results.size());
+        System.out.println(results.size());
         if (results.size() > 0) {
         CollisionResult closest = includeClosestGeometry(results); //results.getClosestCollision();
         if (closest == null){
@@ -935,7 +939,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         }
         Geometry hitGeom = closest.getGeometry();
         
-       // System.out.println();
+        System.out.println(hitGeom.getName());
         Mesh hitMesh = hitGeom.getMesh();
         int triIndex = closest.getTriangleIndex();
 
