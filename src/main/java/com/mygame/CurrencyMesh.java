@@ -133,8 +133,17 @@ public class CurrencyMesh {
     public void bake(boolean publish){
     
         if (publish){
+            for (CurrencySurface s : surfaces) {
+            
+                s.bake(false);
+            }
             HashMap<String, Integer> cursor = new HashMap<>();
             cursor.put("ControlPoints", 0);
+            cursor.put("Vertices", 0);
+            cursor.put("ATMSx", 0);
+            cursor.put("TexCoords", 0);
+            cursor.put("TexSlice", 1);
+            
             for (CurrencySurface s : surfaces) {
 
                 for (int i = 0; i < s.controlPoints.length; i++){
@@ -143,13 +152,27 @@ public class CurrencyMesh {
                 }
                 cursor.put("ControlPoints", cursor.get("ControlPoints") + s.controlPoints.length);
                 
-                
+                for (int i = 0; i < s.vertices.length; i++) {
 
-                //s.bake(true);
+                     vertices[cursor.get("Vertices") + i] = new Vector3f(s.vertices[i]);
+                    
+                }
+                cursor.put("Vertices", cursor.get("Vertices") + s.vertices.length);
+
+                atms.drawATMS(s.atms, cursor.get("ATMSx"), 0);
+                cursor.put("ATMSx", cursor.get("ATMSx") + 256);
+            
+                
+                for (int i = 0; i < s.texCoords.length; i++){
+                
+                    texCoords[cursor.get("TexCoords") + i] = new Vector2f(s.texCoords[i]);
+                    Vector2f tex =  texCoords[cursor.get("TexCoords") + i];
+                     texCoords[cursor.get("TexCoords") + i] = new Vector2f(tex.x * ((i+1)/6), tex.y);
+                }
             }
             
-            System.out.println(Arrays.toString(controlPoints));
-            System.out.println(controlPoints.length);
+            System.out.println(Arrays.toString(vertices));
+            System.out.println(vertices.length);
         } else {
         for (CurrencySurface s: surfaces){
         
