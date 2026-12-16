@@ -60,8 +60,14 @@ public class CurrencyMesh {
         this.address = address;
         
         this.atms = new ATMS(256, 256 * 6);
-        this.controlPoints = new Vector3f[96];
-        this.vertices = new Vector3f[6 * 6 * 6 * 4];
+        this.controlPoints = new Vector3f[surfaces[0].controlPoints.length * 6];
+        this.vertices = new Vector3f[surfaces[0].vertices.length * 6];
+        this.texCoords = new Vector2f[surfaces[0].texCoords.length * 6];
+        this.indexes = new int [surfaces[0].indexes.length * 6];
+        
+       // this.vertices = new Vector3f[6 * 6 * 6 * 4];
+       // this.texCoords =
+         
         
         hench();
     }

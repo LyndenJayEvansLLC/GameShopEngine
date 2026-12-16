@@ -129,6 +129,7 @@ public class Main extends SimpleApplication {
     public void simpleInitApp() {
         
         App app = new App(this);
+        checkRAM();
         
         assetManager.registerLoader(BinaryLoader.class, "atms");
         
@@ -879,6 +880,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         camNode.lookAt(App.crossHairNode.getWorldTranslation(), Vector3f.UNIT_Y);
    
         App.selectMode(Mode.CREATE);
+        checkRAM();
     }
     
     public CollisionResult includeClosestGeometry(CollisionResults results){
@@ -1065,5 +1067,14 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
     return new Vector3f(u, v, w);
 }
 
+    public static void checkRAM() {
+
+        Runtime rt = Runtime.getRuntime();
+        long usedMB = (rt.totalMemory() - rt.freeMemory()) / (1024 * 1024);
+        long allocMB = rt.totalMemory() / (1024 * 1024);
+        long maxMB = rt.maxMemory() / (1024 * 1024);
+        System.out.println("MemCheck" + " used=" + usedMB + " MB alloc=" + allocMB + " MB max=" + maxMB + "MB");
+
+    }
 }
 
