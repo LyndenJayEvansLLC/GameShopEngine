@@ -197,14 +197,14 @@ public class CurrencyMesh {
             }
             
             
-            System.out.println(Arrays.toString(controlPoints));
-            System.out.println(controlPoints.length);
-            System.out.println(Arrays.toString(vertices));
-            System.out.println(vertices.length);
-            System.out.println(Arrays.toString(texCoords));
-            System.out.println(texCoords.length);
-            System.out.println(Arrays.toString(indexes));
-            System.out.println(indexes.length);
+//            System.out.println(Arrays.toString(controlPoints));
+//            System.out.println(controlPoints.length);
+//            System.out.println(Arrays.toString(vertices));
+//            System.out.println(vertices.length);
+//            System.out.println(Arrays.toString(texCoords));
+//            System.out.println(texCoords.length);
+//            System.out.println(Arrays.toString(indexes));
+//            System.out.println(indexes.length);
 //            System.out.println(Arrays.toString(indexes));
 //            System.out.println(indexes.length);
  mesh.setBuffer(VertexBuffer.Type.Position, 3, BufferUtils.createFloatBuffer(vertices));
