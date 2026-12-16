@@ -902,6 +902,13 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
                     //CollisionResult result = new CollisionResult(results.getCollision(i).getContactPoint(),results.getCollision(i).getDistance());
                     tempResults.addCollision(results.getCollision(i));
                 } 
+                
+                if (App.meshCollisions.containsKey(results.getCollision(i).getGeometry())) {
+
+                    //tempResults.
+                    //CollisionResult result = new CollisionResult(results.getCollision(i).getContactPoint(),results.getCollision(i).getDistance());
+                    tempResults.addCollision(results.getCollision(i));
+                }
             }
 //        CollisionResult closest = results.getClosestCollision();
 //        Geometry hitGeom = closest.getGeometry();
@@ -916,7 +923,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
     }
     
     private void pickMeshAtCursor(boolean click) {
-        System.out.println("Clicking");
+        //System.out.println("Clicking");
         // 1. Get current 2D mouse position in screen pixels
         Vector2f click2d = inputManager.getCursorPosition();
 
@@ -932,7 +939,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
        
         rootNode.collideWith(ray, results);
 
-        System.out.println(results.size());
+       // System.out.println(results.size());
         if (results.size() > 0) {
         CollisionResult closest = includeClosestGeometry(results); //results.getClosestCollision();
         if (closest == null){
@@ -941,7 +948,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         }
         Geometry hitGeom = closest.getGeometry();
         
-        System.out.println(hitGeom.getName());
+        //System.out.println(hitGeom.getName());
         Mesh hitMesh = hitGeom.getMesh();
         int triIndex = closest.getTriangleIndex();
 
@@ -986,12 +993,19 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         if (click){
         
             //superCube.onClick(new Vector2f(u,v));
+            if (App.surfaceCollisions.containsKey(hitGeom)){
             App.surfaceCollisions.get(hitGeom).onClick(new Vector2f(u, v));
-        
+            } else if (App.meshCollisions.containsKey(hitGeom)){
+            App.meshCollisions.get(hitGeom).onClick(new Vector2f(u, v));
+
+            }
         } else {
-        
-            App.surfaceCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
-      
+            if (App.surfaceCollisions.containsKey(hitGeom)) {
+                App.surfaceCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
+            } else if (App.meshCollisions.containsKey(hitGeom)) {
+                App.meshCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
+
+            }
             
         }
     }

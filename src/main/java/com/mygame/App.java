@@ -17,6 +17,7 @@ public class App {
     
     public static SimpleApplication app;
     public static HashMap<Geometry, CurrencySurface> surfaceCollisions;
+    public static HashMap<Geometry, CurrencyMesh> meshCollisions;
     public static Geometry fontGeom;
     public static HashMap<String, GameShopDoc> docs;
     public static HashMap<Mode, GameShopDoc> selectors;
@@ -38,6 +39,8 @@ public class App {
         App.crossHairNode = new Node("CrossHairNode");
         App.pivotNode = new Node("PivotNode");
         App.pivotNode.move(0, 0, 4);
+        
+        App.meshCollisions = new HashMap<>();
 //        App.selectMode(Mode.CREATE);
        // App.docs = new HashMap<>();
       //  App.fontMaker = new FontMaker();

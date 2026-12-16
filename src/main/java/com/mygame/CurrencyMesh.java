@@ -96,7 +96,7 @@ public class CurrencyMesh {
             @Override
             public void onDrag(Vector2f uv) {
                 super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
-                System.out.println("Front SuperCube");
+                System.out.println("Front SuperCube " + uv);
                    
             }
         
@@ -111,16 +111,76 @@ public class CurrencyMesh {
             @Override
             public void onDrag(Vector2f uv) {
                 super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
-                System.out.println("Back SuperCube");
+                System.out.println("Back SuperCube " + uv);
             }
             
             
 
         };
-        s[LEFT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[TOPLEFTFRONT]), null, "Left");
-        s[RIGHT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMRIGHTFRONT], corners[TOPRIGHTBACK]), null, "Right");
-        s[TOP] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[TOPLEFTFRONT], corners[TOPRIGHTBACK]), null, "Top");
-        s[BOTTOM] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[BOTTOMRIGHTFRONT]), null, "Bottom");
+        s[LEFT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[TOPLEFTFRONT]), null, "Left"){
+            @Override
+            public void onClick(Vector2f uv) {
+                super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Left SuperCube");
+            }
+
+            @Override
+            public void onDrag(Vector2f uv) {
+                super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Left SuperCube " + uv);
+            }
+            
+            
+
+        };
+        s[RIGHT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMRIGHTFRONT], corners[TOPRIGHTBACK]), null, "Right"){
+            @Override
+            public void onClick(Vector2f uv) {
+                super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Right SuperCube");
+            }
+
+            @Override
+            public void onDrag(Vector2f uv) {
+                super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Right SuperCube " + uv);
+            }
+            
+            
+
+        };
+        s[TOP] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[TOPLEFTFRONT], corners[TOPRIGHTBACK]), null, "Top"){
+            @Override
+            public void onClick(Vector2f uv) {
+                super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Top SuperCube");
+            }
+
+            @Override
+            public void onDrag(Vector2f uv) {
+                super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Top SuperCube " + uv);
+            }
+            
+            
+
+        };
+        s[BOTTOM] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[BOTTOMRIGHTFRONT]), null, "Bottom"){
+            @Override
+            public void onClick(Vector2f uv) {
+                super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Bottom SuperCube");
+            }
+
+            @Override
+            public void onDrag(Vector2f uv) {
+                super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+                System.out.println("Bottom SuperCube " + uv);
+            }
+            
+            
+
+        };
                                                                 
         
         return s;
@@ -130,6 +190,40 @@ public class CurrencyMesh {
     public void onClick(Vector2f uv){
     
         System.out.println("SuperCube Clicked");
+//        for (CurrencySurface c: surfaces){
+//        
+//            c.onClick(uv);
+//        }
+    }
+    
+    public void onDrag(Vector2f uv) {
+
+        System.out.println("SuperCube Dragged " + uv);
+        if (uv.x >=0 && uv.x <= 1f/6f){
+        
+            surfaces[FRONT].onDrag(new Vector2f((uv.x - 0f/6f) * 6f, uv.y));
+            
+        } else if (uv.x >= 1f/6f && uv.x <= 2f/6f){
+        
+            surfaces[BACK].onDrag(new Vector2f((uv.x - 1f/6f) * 6f, uv.y));
+            
+        } else if (uv.x >= 2f / 6f && uv.x <= 3f / 6f) {
+
+            surfaces[LEFT].onDrag(new Vector2f((uv.x - 2f / 6f) * 6f, uv.y));
+
+        } else if (uv.x >= 3f / 6f && uv.x <= 4f / 6f) {
+
+            surfaces[RIGHT].onDrag(new Vector2f((uv.x - 3f / 6f) * 6f, uv.y));
+
+        } else if (uv.x >= 4f / 6f && uv.x <= 5f / 6f) {
+
+            surfaces[TOP].onDrag(new Vector2f((uv.x - 4f / 6f) * 6f, uv.y));
+
+        } else if (uv.x >= 5f / 6f && uv.x <= 6f / 6f) {
+
+            surfaces[BOTTOM].onDrag(new Vector2f((uv.x - 5f / 6f) * 6f, uv.y));
+
+        }
 //        for (CurrencySurface c: surfaces){
 //        
 //            c.onClick(uv);
@@ -235,7 +329,7 @@ public class CurrencyMesh {
             //geom.setMaterial(mat);
 
             App.app.getRootNode().attachChild(geom);
-
+            App.meshCollisions.put(geom, this);
             atms.update();
             
         } else {
