@@ -21,7 +21,7 @@ public class GameShopPlayer {
     public String address;
 
     //7x7 CurrencyVectors;
-    public Vector3f[] controlPoints;
+   //public Vector3f[] controlPoints;
 
     public Vector3f[] vertices;
 
@@ -34,6 +34,23 @@ public class GameShopPlayer {
     
     public GameShopPlayer(CurrencyMesh cMesh, String address){
     
+        meshes = new HashMap<>();
+        meshes.put("Start", cMesh);
+        
+        this.address = address;
+        
+        vertices = new Vector3f[cMesh.vertices.length];
+        
+        atms = new ATMS(cMesh.atms.width, cMesh.atms.height);
+        atms.drawATMS(cMesh.atms, 0, 0);
+        
+        mesh = new Mesh();
+        
+        texCoords = new Vector2f[cMesh.texCoords.length];
+        
+        
+        
+        
         
     }
 }
