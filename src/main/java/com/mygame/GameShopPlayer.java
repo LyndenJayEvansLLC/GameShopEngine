@@ -47,6 +47,7 @@ public class GameShopPlayer {
         mesh = new Mesh();
         
         texCoords = new Vector2f[cMesh.texCoords.length];
+        indexes = new int[indexes.length];
         
         
         
