@@ -67,7 +67,7 @@ public class CurrencyMesh {
         this.surfaces = surfaces;
         this.address = address;
         
-        this.atms = new ATMS(256 * 6, 256);
+        this.atms = new ATMS(32 * 6, 32);
         this.controlPoints = new Vector3f[surfaces[0].controlPoints.length * 6];
         this.vertices = new Vector3f[surfaces[0].vertices.length * 6];
         this.texCoords = new Vector2f[surfaces[0].texCoords.length * 6];
@@ -86,7 +86,11 @@ public class CurrencyMesh {
     
         CurrencySurface[] s = new CurrencySurface[6];
               
-        s[FRONT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTFRONT], corners[TOPRIGHTFRONT]), null, "Front"){
+        ATMS atms = new ATMS(32,32);
+        atms.clear((byte)0, (byte)0, (byte)0, (byte)20);
+        atms.drawCircle(16, 16, 16, (byte)255, (byte)255, (byte)255, (byte)255);
+        atms.update();
+        s[FRONT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTFRONT], corners[TOPRIGHTFRONT]), atms, "Front"){
             @Override
             public void onClick(Vector2f uv) {
                 super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
@@ -101,7 +105,7 @@ public class CurrencyMesh {
             }
         
         };
-        s[BACK] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[TOPRIGHTBACK]), null, "Back"){
+        s[BACK] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[TOPRIGHTBACK]), atms, "Back"){
             @Override
             public void onClick(Vector2f uv) {
                 super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
@@ -117,7 +121,7 @@ public class CurrencyMesh {
             
 
         };
-        s[LEFT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[TOPLEFTFRONT]), null, "Left"){
+        s[LEFT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[TOPLEFTFRONT]), atms, "Left"){
             @Override
             public void onClick(Vector2f uv) {
                 super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
@@ -133,7 +137,7 @@ public class CurrencyMesh {
             
 
         };
-        s[RIGHT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMRIGHTFRONT], corners[TOPRIGHTBACK]), null, "Right"){
+        s[RIGHT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMRIGHTFRONT], corners[TOPRIGHTBACK]), atms, "Right"){
             @Override
             public void onClick(Vector2f uv) {
                 super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
@@ -149,7 +153,7 @@ public class CurrencyMesh {
             
 
         };
-        s[TOP] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[TOPLEFTFRONT], corners[TOPRIGHTBACK]), null, "Top"){
+        s[TOP] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[TOPLEFTFRONT], corners[TOPRIGHTBACK]), atms, "Top"){
             @Override
             public void onClick(Vector2f uv) {
                 super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
@@ -165,7 +169,7 @@ public class CurrencyMesh {
             
 
         };
-        s[BOTTOM] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[BOTTOMRIGHTFRONT]), null, "Bottom"){
+        s[BOTTOM] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTBACK], corners[BOTTOMRIGHTFRONT]), atms, "Bottom"){
             @Override
             public void onClick(Vector2f uv) {
                 super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
@@ -261,8 +265,8 @@ public class CurrencyMesh {
                 }
               
                 atms.drawATMS(s.atms, cursor.get("ATMSx"), 0 );
-                cursor.put("ATMSx", cursor.get("ATMSx") + 256);
-            
+                cursor.put("ATMSx", cursor.get("ATMSx") + 32);
+                atms.update();
                 
                 for (int i = 0; i < s.texCoords.length; i++){
                 
@@ -301,6 +305,7 @@ public class CurrencyMesh {
 //            System.out.println(indexes.length);
 //            System.out.println(Arrays.toString(indexes));
 //            System.out.println(indexes.length);
+System.out.println(Arrays.toString(atms.data));
  mesh.setBuffer(VertexBuffer.Type.Position, 3, BufferUtils.createFloatBuffer(vertices));
             mesh.setBuffer(VertexBuffer.Type.TexCoord, 2, BufferUtils.createFloatBuffer(texCoords));
             mesh.setBuffer(VertexBuffer.Type.Index, 3, BufferUtils.createIntBuffer(indexes));

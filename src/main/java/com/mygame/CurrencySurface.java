@@ -44,8 +44,9 @@ public class CurrencySurface {
         //super(vectors, atms, address);
         
         this.controlPoints = controlPoints;
-        this.atms = new ATMS(256, 256);
-        this.atms.clear((byte)0, (byte)0, (byte)255, (byte)255);
+        this.atms = new ATMS(atms.width, atms.height);
+        this.atms.drawATMS(atms, 0, 0);
+        //this.atms.clear((byte)255, (byte)255, (byte)255, (byte)255);
         //this.characterTexCoordMap = new HashMap<>();
         
         this.address = address;
@@ -62,16 +63,16 @@ public class CurrencySurface {
         Vector3f unitX = distance.divide(6);
         Vector3f unitY = distance.divide(6);
         
-        ATMS loadAtms = (ATMS) App.app.getAssetManager().loadAsset("ATMS/Fonts/Default/" + "L" + ".font.atms");
-
-            this.atms.data = loadAtms.data;
-            this.atms.update();
-            
-            if (atms != null){
-            
-                this.atms.data = atms.data;
-                this.atms.update();
-            }
+//        ATMS loadAtms = (ATMS) App.app.getAssetManager().loadAsset("ATMS/Fonts/Default/" + "L" + ".font.atms");
+//
+//            this.atms.data = loadAtms.data;
+//            this.atms.update();
+//            
+//            if (atms != null){
+//            
+//                this.atms.data = atms.data;
+//                this.atms.update();
+//            }
             
 //        for (char c: FontMaker.alphaNumerical.toCharArray()){
 //        

@@ -150,9 +150,9 @@ public class Main extends SimpleApplication {
         
         ATMS atms = new ATMS(256,256);
         // Loads "assets/Data/level1.sav"
-        ATMS loadAtms = (ATMS) assetManager.loadAsset("ATMS/Fonts/Default/L.font.atms");
-
-        atms.data = loadAtms.data;
+//        ATMS loadAtms = (ATMS) assetManager.loadAsset("ATMS/Fonts/Default/L.font.atms");
+//
+//        atms.data = loadAtms.data;
         //atms.clear((byte)0, (byte)0, (byte)255, (byte)255);
         //atms.drawCircle(128, 128, 64, (byte)255, (byte)255, (byte)255, (byte)255);
        atms.update();
@@ -600,24 +600,7 @@ public class Main extends SimpleApplication {
             App.crossHairNode.attachChild(docs.geom);
         }
    
-        ATMS redCircle = new ATMS(256, 256);
-        redCircle.drawCircle(128, 128, 128, (byte) 255, (byte) 0, (byte) 0, (byte) 128);
-        redCircle.update();
-
-        redAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-3.5f, -3.5f, -1), new Vector3f(-2.5f, -2.5f, -1)), redCircle, "Red Analog Stick"){
-            @Override
-            public void onDrag(Vector2f uv) {
-               // super.onDrag(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
-            }
-
-            @Override
-            public void onClick(Vector2f uv) {
-                //super.onClick(uv); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
-            }
-        
-            
-        };
-        redAnalogStick.bake(true);
+       
         
        ATMS whiteCircle = new ATMS(256,256);
        whiteCircle.drawCircle(128, 128, 128, (byte)255, (byte)255, (byte)255, (byte)128);
@@ -649,7 +632,7 @@ public class Main extends SimpleApplication {
                Vector3f moveDelta = right.mult(strafeInput * speed)
                        .addLocal(forward.mult(forwardInput * speed));
 
-               App.crossHairNode.move(moveDelta);
+             //  App.crossHairNode.move(moveDelta);
                App.pivotNode.move(moveDelta);
                redAnalogStick.geom.setLocalTranslation(redAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
@@ -681,7 +664,7 @@ public class Main extends SimpleApplication {
                 Vector3f moveDelta = right.mult(strafeInput * speed)
                         .addLocal(forward.mult(forwardInput * speed));
 
-                App.crossHairNode.move(moveDelta);
+             //   App.crossHairNode.move(moveDelta);
                 App.pivotNode.move(moveDelta);
                 redAnalogStick.geom.setLocalTranslation(redAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
@@ -719,7 +702,7 @@ public class Main extends SimpleApplication {
                // Vector3f finalMoveDelta = moveDelta.mult(-10f);
                 
                 Vector3f finalMoveDelta = new Vector3f().add(moveDelta.mult(10));
-                App.pivotNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
+                App.pivotNode.rotate(forwardInput * speed, strafeInput * -speed, 0);
 
                 //App.crossHairNode.rotate(finalMoveDelta.x, finalMoveDelta.y, finalMoveDelta.z);
                 greenAnalogStick.geom.setLocalTranslation(greenAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
@@ -754,7 +737,7 @@ public class Main extends SimpleApplication {
                 //App.crossHairNode.move(moveDelta.mult(-1));
                 Vector3f finalMoveDelta = new Vector3f().add(moveDelta.mult(10));
                 //App.crossHairNode.rotate(strafeInput * speed, forwardInput * speed, 0);
-                App.pivotNode.rotate(forwardInput * -speed, strafeInput * speed, 0);
+                App.pivotNode.rotate(forwardInput * speed, strafeInput * -speed, 0);
 
                 greenAnalogStick.geom.setLocalTranslation(greenAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
@@ -790,7 +773,7 @@ public class Main extends SimpleApplication {
                Vector3f moveDelta = right.mult(strafeInput * speed)
                        .addLocal(up.mult(forwardInput * -speed));
 
-               App.crossHairNode.move(moveDelta);
+               //App.crossHairNode.move(moveDelta);
                App.pivotNode.move(moveDelta);
                blueAnalogStick.geom.setLocalTranslation(blueAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
@@ -823,7 +806,7 @@ public class Main extends SimpleApplication {
                 Vector3f moveDelta = right.mult(strafeInput * speed)
                         .addLocal(up.mult(forwardInput * -speed));
 
-                App.crossHairNode.move(moveDelta);
+               // App.crossHairNode.move(moveDelta);
                 App.pivotNode.move(moveDelta);
                 blueAnalogStick.geom.setLocalTranslation(blueAnalogHub.geom.getLocalTranslation().add(new Vector3f(strafeInput, forwardInput * 1, 0)));//.move(strafeInput * speed, forwardInput * -speed, 0);
 
@@ -833,7 +816,12 @@ public class Main extends SimpleApplication {
        };
        blueAnalogHub.bake(true);
        
-        
+         ATMS redCircle = new ATMS(256, 256);
+        redCircle.drawCircle(128, 128, 128, (byte) 255, (byte) 0, (byte) 0, (byte) 128);
+        redCircle.update();
+
+        redAnalogStick = new CurrencySurface(CurrencySurface.genSurfaceVectors(new Vector3f(-3.5f, -3.5f, -1), new Vector3f(-2.5f, -2.5f, -1)), redCircle, "Red Analog Stick");
+        redAnalogStick.bake(true);
         
         ATMS greenCircle = new ATMS(256, 256);
         greenCircle.drawCircle(128, 128, 128, (byte) 0, (byte) 255, (byte) 0, (byte) 128);
