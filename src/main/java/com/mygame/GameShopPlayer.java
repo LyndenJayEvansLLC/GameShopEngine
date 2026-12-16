@@ -40,6 +40,10 @@ public class GameShopPlayer {
         this.address = address;
         
         vertices = new Vector3f[cMesh.vertices.length];
+        for (int i = 0; i < vertices.length; i++){
+        
+            vertices[i] = new Vector3f(cMesh.vertices[i]);
+        }
         
         atms = new ATMS(cMesh.atms.width, cMesh.atms.height);
         atms.drawATMS(cMesh.atms, 0, 0);
@@ -47,11 +51,21 @@ public class GameShopPlayer {
         mesh = new Mesh();
         
         texCoords = new Vector2f[cMesh.texCoords.length];
+        for (int i = 0; i < texCoords.length; i++) {
+
+            texCoords[i] = new Vector2f(cMesh.texCoords[i]);
+        }
+        
         indexes = new int[indexes.length];
+        for (int i = 0; i < indexes.length; i++) {
+
+            indexes[i] = cMesh.indexes[i];
+        }
         
-        
-        
-        
+    }
+    
+    public void bake(){
+    
         
     }
 }

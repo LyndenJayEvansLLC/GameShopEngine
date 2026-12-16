@@ -234,7 +234,7 @@ public class CurrencyMesh {
 //        }
     }
     
-    public void bake(boolean publish){
+    public void bake(boolean publish, boolean isPlayer){
     
         if (publish){
             for (CurrencySurface s : surfaces) {
@@ -333,8 +333,10 @@ System.out.println(Arrays.toString(atms.data));
             geom.setQueueBucket(RenderQueue.Bucket.Transparent);
             //geom.setMaterial(mat);
 
+            if (!isPlayer){
             App.app.getRootNode().attachChild(geom);
             App.meshCollisions.put(geom, this);
+            }
             atms.update();
             
         } else {

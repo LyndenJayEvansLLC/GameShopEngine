@@ -176,7 +176,7 @@ public class Main extends SimpleApplication {
                         System.out.println("Click");
                     }
                 };
-                superCube.bake(true);
+                superCube.bake(true, false);
  
                 Box crossHair = new Box(0.1f, 0.1f, 0.1f);
         Geometry geom = new Geometry("CrossHair", crossHair);
