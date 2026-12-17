@@ -1,0 +1,21 @@
+MaterialDef Flex {
+
+    MaterialParameters {
+        Texture2D ColorMap
+         
+    }
+
+    Technique {
+        VertexShader GLSL100 : Shaders/Flex.vert
+        FragmentShader GLSL100 : Shaders/Flex.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+             
+        }
+
+        RenderState {
+            Blend Alpha
+        }
+    }
+}
