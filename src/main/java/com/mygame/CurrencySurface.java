@@ -185,7 +185,7 @@ public class CurrencySurface {
        // System.out.println("Index Length " + indexes.length);
         
         int in = 0;
-        for (int index = 0; index < indexes.length; index+=LENGTH){
+        for (int index = 0; index < indexes.length; index+=6){
         
             if (in % 14 == 0 && in > 0) {
             
