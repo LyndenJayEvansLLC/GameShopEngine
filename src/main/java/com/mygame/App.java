@@ -26,6 +26,8 @@ public class App {
     public static HashMap<Mode, GameShopDoc> buttons;
     public static Node crossHairNode;
     public static Node pivotNode;
+    public static CurrencyMesh selectedMesh;
+    public static CurrencySurface selectedSurface;
     //public static HashMap<Geometry, GameShopDoc> docs;
     
     //public static FontMaker fontMaker;
