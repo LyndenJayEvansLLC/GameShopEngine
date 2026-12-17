@@ -7,9 +7,17 @@ package com.mygame;
 import com.jme3.material.Material;
 import com.jme3.material.RenderState;
 import com.jme3.math.ColorRGBA;
+import com.jme3.math.Vector2f;
 import com.jme3.renderer.queue.RenderQueue;
 import com.jme3.scene.Geometry;
+import com.jme3.scene.Mesh;
+import com.jme3.scene.VertexBuffer;
+import com.jme3.scene.VertexBuffer.Type;
+import com.jme3.scene.mesh.IndexBuffer;
 import com.jme3.scene.shape.Box;
+import com.jme3.util.BufferUtils;
+import java.nio.FloatBuffer;
+import java.nio.IntBuffer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -35,7 +43,34 @@ public class MarkerGeometry {
         
         Box b = new Box(0.1f, 0.1f, 0.1f);
         
-        markerGeom = new Geometry("MarkerGeom", b);
+        
+        Mesh mesh = new Mesh();
+        
+//        mesh.setBuffer(VertexBuffer.Type.Position, 3, (b.getBuffer(Type.Position)));
+//        mesh.setBuffer(VertexBuffer.Type.TexCoord, 2, BufferUtils.createFloatBuffer(texCoords));
+//        mesh.setBuffer(VertexBuffer.Type.Index, 3, BufferUtils.createIntBuffer(indexes));
+//        mesh.setBuffer(VertexBuffer.Type.TexCoord2, 2, BufferUtils.createFloatBuffer(texCoords));
+//
+//        mesh.updateBound();
+        
+        FloatBuffer posBuf = b.getFloatBuffer(Type.Position);
+        FloatBuffer texBuf = b.getFloatBuffer(Type.TexCoord);
+        IndexBuffer idxBuf = b.getIndexBuffer();
+        //FloatBuffer texBuf = b.getFloatBuffer(Type.TexCoord);
+
+// Copy indices into an IntBuffer (or use ShortBuffer / int[] with setBuffer)
+       // IntBuffer intIdx = IntBuffer.allocate(idxBuf.size());
+       IntBuffer intIdx = BufferUtils.createIntBuffer(idxBuf.size()); 
+       for (int i = 0; i < idxBuf.size(); i++) {
+            intIdx.put(idxBuf.get(i));
+        }
+        intIdx.flip();
+
+        mesh.setBuffer(Type.Position, 3, posBuf);
+        mesh.setBuffer(Type.TexCoord, 2, texBuf);
+        mesh.setBuffer(Type.Index, 3, intIdx);
+        mesh.setBuffer(Type.TexCoord2, 2, texBuf);
+        mesh.updateBound();
         
         Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
         //Material mat = new Material(App.app.getAssetManager(), "/MatDefs/UI.j3md");
@@ -49,6 +84,7 @@ public class MarkerGeometry {
 // 2. Enable alpha transparency blending
         mat.getAdditionalRenderState().setBlendMode(RenderState.BlendMode.Alpha);
 
+        markerGeom = new Geometry("MarkerGeom", mesh);
         markerGeom.setMaterial(mat);
 
 // 3. Put semi-transparent objects in the Transparent bucket so depth sorting works properly
@@ -70,5 +106,14 @@ public class MarkerGeometry {
 //        atms.update();
     }
     
+    public void onClick(Vector2f uv){
     
+        System.out.println("A Click");
+        
+    }
+    
+    public void onDrag(Vector2f uv){
+    
+        System.out.println("A Drag");
+    }
 }

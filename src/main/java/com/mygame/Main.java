@@ -941,6 +941,12 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
                     //CollisionResult result = new CollisionResult(results.getCollision(i).getContactPoint(),results.getCollision(i).getDistance());
                     tempResults.addCollision(results.getCollision(i));
                 }
+                if (App.markerCollisions.containsKey(results.getCollision(i).getGeometry())) {
+
+                    //tempResults.
+                    //CollisionResult result = new CollisionResult(results.getCollision(i).getContactPoint(),results.getCollision(i).getDistance());
+                    tempResults.addCollision(results.getCollision(i));
+                }
             }
 //        CollisionResult closest = results.getClosestCollision();
 //        Geometry hitGeom = closest.getGeometry();
@@ -1025,7 +1031,10 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         if (click){
         
             //superCube.onClick(new Vector2f(u,v));
-            if (App.surfaceCollisions.containsKey(hitGeom)){
+            if (App.markerCollisions.containsKey(hitGeom)) {
+                App.markerCollisions.get(hitGeom).onClick(new Vector2f(u, v));
+            }
+            else if (App.surfaceCollisions.containsKey(hitGeom)){
             App.surfaceCollisions.get(hitGeom).onClick(new Vector2f(u, v));
             } else if (App.meshCollisions.containsKey(hitGeom)){
             App.meshCollisions.get(hitGeom).onClick(new Vector2f(u, v));
@@ -1035,7 +1044,10 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
 
             }
         } else {
-            if (App.surfaceCollisions.containsKey(hitGeom)) {
+            if (App.markerCollisions.containsKey(hitGeom)) {
+                App.markerCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
+            }
+            else if (App.surfaceCollisions.containsKey(hitGeom)) {
                 App.surfaceCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
             } else if (App.meshCollisions.containsKey(hitGeom)) {
                 App.meshCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
