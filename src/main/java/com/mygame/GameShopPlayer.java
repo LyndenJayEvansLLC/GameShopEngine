@@ -2,210 +2,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-//package com.mygame;
-//
-//import com.jme3.material.Material;
-//import com.jme3.material.RenderState;
-//import com.jme3.math.ColorRGBA;
-//import com.jme3.math.Vector2f;
-//import com.jme3.math.Vector3f;
-//import com.jme3.renderer.queue.RenderQueue;
-//import com.jme3.scene.Geometry;
-//import com.jme3.scene.Mesh;
-//import com.jme3.scene.VertexBuffer;
-//import com.jme3.util.BufferUtils;
-//import java.util.HashMap;
-//
-///**
-// *
-// * @author lynden
-// */
-//public class GameShopPlayer {
-//    
-//   // public CurrencySurface[] surfaces;
-//    public HashMap<String, CurrencyMesh> meshes;
-//    public String address;
-//
-//    //7x7 CurrencyVectors;
-//   //public Vector3f[] controlPoints;
-//
-//    public Vector3f[] vertices;
-//
-//    public ATMS atms;
-//    //public String address;
-//    public Mesh mesh;
-//    public Vector2f[] texCoords;
-//    public int[] indexes;
-//    public Geometry geom;
-//    
-//    public GameShopPlayer(CurrencyMesh cMesh, String address){
-//    
-//        
-//        atms = new ATMS(512, 512); //256 squares
-//        
-//        meshes = new HashMap<>();
-//        meshes.put("Start", cMesh);
-//        
-//        this.address = address;
-//        
-//        vertices = new Vector3f[cMesh.vertices.length * meshes.size()];
-//        for (int i = 0; i < vertices.length; i++){
-//        
-//            vertices[i] = new Vector3f(cMesh.vertices[i]);
-//        }
-//        
-//        //atms.drawATMS(cMesh.atms, 0, 0); //update ATMS accordingly
-//        
-//        mesh = new Mesh();
-//        
-//        texCoords = new Vector2f[cMesh.texCoords.length * meshes.size()];
-//        for (int i = 0; i < texCoords.length; i++) {
-//
-//            texCoords[i] = new Vector2f(cMesh.texCoords[i]);
-//        }
-//        
-//        indexes = new int[indexes.length * meshes.size()];
-//        for (int i = 0; i < indexes.length; i++) {
-//
-//            indexes[i] = cMesh.indexes[i];
-//        }
-//        
-//    }
-//    
-//    public void bake(){
-//    
-//        for (CurrencyMesh m : meshes.values()) {
-//            
-//                m.bake(true,true);
-//            }
-//        
-//        HashMap<String, Integer> cursor = new HashMap<>();
-//        cursor.put("ControlPoints", 0);
-//        cursor.put("Vertices", 0);
-//        
-//        cursor.put("ATMSx", 0);
-//        cursor.put("ATMSy", 0);
-//
-//        cursor.put("TexCoords", 0);
-//        cursor.put("TexSlice", 1);
-//        cursor.put("Indexes", 0);
-//        cursor.put("Total", 0);
-//
-//        for (CurrencyMesh s : meshes.values()) {
-//
-////            for (int i = 0; i < s.controlPoints.length; i++) {
-////
-////                controlPoints[cursor.get("ControlPoints") + i] = new Vector3f(s.controlPoints[i]);
-////            }
-////            cursor.put("ControlPoints", cursor.get("ControlPoints") + s.controlPoints.length);
-//
-//            for (int i = 0; i < s.vertices.length; i++) {
-//
-//                vertices[cursor.get("Vertices") + i] = new Vector3f(s.vertices[i]);
-//
-//            }
-//
-//            //make 6 sides of cube fit into 512x512 atms
-//            atms.drawATMS(s.atms, cursor.get("ATMSx"), 0);
-//            cursor.put("ATMSx", cursor.get("ATMSx") + 32);
-//           
-//            
-//            atms.update();
-//
-//            for (int i = 0; i < s.texCoords.length; i++) {
-//
-//                float sliceWidth = 1.0f / 6.0f;
-//                float uStart = cursor.get("Total") * sliceWidth;
-//                Vector2f srcUv = s.texCoords[i];
-//                float mappedU = uStart + (srcUv.x * sliceWidth);
-//                texCoords[cursor.get("TexCoords") + i] = new Vector2f(mappedU, srcUv.y);
-////                    texCoords[cursor.get("TexCoords") + i] = new Vector2f(s.texCoords[i]);
-////                    Vector2f tex =  texCoords[cursor.get("TexCoords") + i];
-////                     texCoords[cursor.get("TexCoords") + i] = new Vector2f(tex.x * ((cursor.get("TexSlice"))), tex.y );
-//            }
-//            cursor.put("TexSlice", cursor.get("TexSlice") + 1);
-//
-//            cursor.put("TexCoords", cursor.get("TexCoords") + s.texCoords.length);
-//
-//            for (int i = 0; i < s.indexes.length; i++) {
-//
-//                indexes[cursor.get("Indexes") + i] = (s.indexes[i] + cursor.get("Vertices"));
-//
-//            }
-//            cursor.put("Indexes", cursor.get("Indexes") + s.indexes.length);
-//            cursor.put("Vertices", cursor.get("Vertices") + s.vertices.length);
-//            cursor.put("Total", cursor.get("Total") + 1);
-//
-//        }
-//
-////            System.out.println(Arrays.toString(controlPoints));
-////            System.out.println(controlPoints.length);
-////            System.out.println(Arrays.toString(vertices));
-////            System.out.println(vertices.length);
-////            System.out.println(Arrays.toString(texCoords));
-////            System.out.println(texCoords.length);
-////            System.out.println(Arrays.toString(indexes));
-////            System.out.println(indexes.length);
-////            System.out.println(Arrays.toString(indexes));
-////            System.out.println(indexes.length);
-////System.out.println(Arrays.toString(atms.data));
-//        mesh.setBuffer(VertexBuffer.Type.Position, 3, BufferUtils.createFloatBuffer(vertices));
-//        mesh.setBuffer(VertexBuffer.Type.TexCoord, 2, BufferUtils.createFloatBuffer(texCoords));
-//        mesh.setBuffer(VertexBuffer.Type.Index, 3, BufferUtils.createIntBuffer(indexes));
-//        mesh.setBuffer(VertexBuffer.Type.TexCoord2, 2, BufferUtils.createFloatBuffer(texCoords));
-//
-//        mesh.updateBound();
-//
-//        geom = new Geometry("Mesh", mesh);
-//
-//        Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
-//        //Material mat = new Material(App.app.getAssetManager(), "/MatDefs/UI.j3md");
-//
-//        mat.setColor("Color", ColorRGBA.White);
-//        mat.setTexture("ColorMap", this.atms.getTexture());
-//
-//        // 1. Render both front and back faces (disables back-face culling)
-//        mat.getAdditionalRenderState().setFaceCullMode(RenderState.FaceCullMode.Off);
-//
-//// 2. Enable alpha transparency blending
-//        mat.getAdditionalRenderState().setBlendMode(RenderState.BlendMode.Alpha);
-//
-//        geom.setMaterial(mat);
-//
-//// 3. Put semi-transparent objects in the Transparent bucket so depth sorting works properly
-//        geom.setQueueBucket(RenderQueue.Bucket.Transparent);
-//        //geom.setMaterial(mat);
-//
-//        //if (!isPlayer) {
-//            App.app.getRootNode().attachChild(geom);
-//            App.playerCollisions.put(geom, this);
-//        //}
-//        atms.update();
-//        
-//    }
-//}
-
 package com.mygame;
 
-import com.jme3.material.Material;
-import com.jme3.material.RenderState;
-import com.jme3.math.ColorRGBA;
 import com.jme3.math.Vector2f;
 import com.jme3.math.Vector3f;
-import com.jme3.renderer.queue.RenderQueue;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
-import com.jme3.scene.VertexBuffer;
-import com.jme3.util.BufferUtils;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.HashMap;
 
 /**
- * Combines multiple CurrencyMesh instances into a single mesh and a 512x512
- * ATMS atlas (16x16 grid = up to 256 32x32 squares), mirroring how CurrencyMesh
- * combines CurrencySurface instances.
+ *
+ * @author lynden
  */
 public class GameShopPlayer {
+<<<<<<< HEAD
 
     public static final int ATLAS_SIZE = 512;
     public static final int TILE_SIZE = 32;
@@ -230,29 +40,57 @@ public class GameShopPlayer {
     }
 
     public LinkedHashMap<String, CurrencyMesh> meshes;
+=======
+    
+   // public CurrencySurface[] surfaces;
+    public HashMap<String, CurrencyMesh> meshes;
+>>>>>>> parent of abe1e81 (GameShopPlayer Complete.  Moving On To 3D Modeler)
     public String address;
 
+    //7x7 CurrencyVectors;
+   //public Vector3f[] controlPoints;
+
     public Vector3f[] vertices;
+
     public ATMS atms;
+    //public String address;
     public Mesh mesh;
     public Vector2f[] texCoords;
     public int[] indexes;
     public Geometry geom;
-
-    private TilePlacement[] tileMap;
-
-    public GameShopPlayer(CurrencyMesh cMesh, String address) {
-        this.atms = new ATMS(ATLAS_SIZE, ATLAS_SIZE); // 256 32x32 squares
-        this.meshes = new LinkedHashMap<>();
+    
+    public GameShopPlayer(CurrencyMesh cMesh, String address){
+    
+        meshes = new HashMap<>();
+        meshes.put("Start", cMesh);
+        
         this.address = address;
-        this.mesh = new Mesh();
-
-        if (cMesh != null) {
-            this.meshes.put("Start", cMesh);
+        
+        vertices = new Vector3f[cMesh.vertices.length];
+        for (int i = 0; i < vertices.length; i++){
+        
+            vertices[i] = new Vector3f(cMesh.vertices[i]);
         }
+        
+        atms = new ATMS(cMesh.atms.width, cMesh.atms.height);
+        atms.drawATMS(cMesh.atms, 0, 0);
+        
+        mesh = new Mesh();
+        
+        texCoords = new Vector2f[cMesh.texCoords.length];
+        for (int i = 0; i < texCoords.length; i++) {
 
-        bake();
+            texCoords[i] = new Vector2f(cMesh.texCoords[i]);
+        }
+        
+        indexes = new int[indexes.length];
+        for (int i = 0; i < indexes.length; i++) {
+
+            indexes[i] = cMesh.indexes[i];
+        }
+        
     }
+<<<<<<< HEAD
 
     public void addMesh(String key, CurrencyMesh cMesh) {
         if (cMesh == null) {
@@ -453,6 +291,12 @@ public class GameShopPlayer {
             lock.cMesh.surfaces[lock.faceIndex].onDrag(localUv);
         }
         lock.cMesh.onDrag(localUv);
+=======
+    
+    public void bake(){
+    
+        
+>>>>>>> parent of abe1e81 (GameShopPlayer Complete.  Moving On To 3D Modeler)
     }
 //    public void onClick(Vector2f uv) {
 //        TilePlacement tile = resolveTile(uv);

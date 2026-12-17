@@ -197,8 +197,9 @@ public class Main extends SimpleApplication {
                         System.out.println("Click");
                     }
                 };
-               // superCube.bake(true, false);
+                superCube.bake(true, false);
  
+<<<<<<< HEAD
                GameShopPlayer player = new GameShopPlayer(superCube, "SuperCube");
                
                
@@ -227,6 +228,8 @@ public class Main extends SimpleApplication {
         player.bake();
         
         
+=======
+>>>>>>> parent of abe1e81 (GameShopPlayer Complete.  Moving On To 3D Modeler)
                 Box crossHair = new Box(0.1f, 0.1f, 0.1f);
         Geometry geom = new Geometry("CrossHair", crossHair);
         Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");

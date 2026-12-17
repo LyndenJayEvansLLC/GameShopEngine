@@ -7,5 +7,5 @@ varying vec2 texCoord;
 
 void main() {
     texCoord = inTexCoord;
-    gl_Position =  g_WorldViewProjectionMatrix * vec4(inPosition, 1.0);
+    gl_Position =  vec4(inPosition.x, inPosition.y, 0, 1.0);
 }
