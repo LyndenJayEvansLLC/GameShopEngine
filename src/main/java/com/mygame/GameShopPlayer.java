@@ -273,6 +273,7 @@ public class GameShopPlayer {
             tile.mesh.surfaces[tile.faceIndex].onDrag(localUv);
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
         if (lock.cMesh.surfaces != null && lock.faceIndex < lock.cMesh.surfaces.length
                 && lock.cMesh.surfaces[lock.faceIndex] != null) {
@@ -285,6 +286,9 @@ public class GameShopPlayer {
     
         
 >>>>>>> parent of abe1e81 (GameShopPlayer Complete.  Moving On To 3D Modeler)
+=======
+        tile.mesh.onDrag(localUv);
+>>>>>>> parent of 01ff002 (Latest)
 =======
         tile.mesh.onDrag(localUv);
 >>>>>>> parent of 01ff002 (Latest)

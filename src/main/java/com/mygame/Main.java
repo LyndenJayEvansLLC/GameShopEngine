@@ -182,6 +182,7 @@ public class Main extends SimpleApplication {
                GameShopPlayer player = new GameShopPlayer(superCube, "SuperCube");
                
 <<<<<<< HEAD
+<<<<<<< HEAD
                
                Vector3f[] corners1 = new Vector3f[8];
         corners1[CurrencyMesh.BOTTOMLEFTBACK] = new Vector3f(-1, -1, 2);
@@ -210,6 +211,8 @@ public class Main extends SimpleApplication {
         
 =======
 >>>>>>> parent of abe1e81 (GameShopPlayer Complete.  Moving On To 3D Modeler)
+=======
+>>>>>>> parent of 01ff002 (Latest)
 =======
 >>>>>>> parent of 01ff002 (Latest)
                 Box crossHair = new Box(0.1f, 0.1f, 0.1f);
