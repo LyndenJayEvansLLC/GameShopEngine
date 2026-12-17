@@ -179,7 +179,7 @@ public class Main extends SimpleApplication {
                 superCube.bake(true, false);
  
 //<<<<<<< HEAD
-              // GameShopPlayer player = new GameShopPlayer(superCube, "SuperCube");
+              GameShopPlayer player = new GameShopPlayer(new CurrencyMesh[]{superCube}, "SuperCube");
                
 //<<<<<<< HEAD
 //<<<<<<< HEAD

@@ -87,7 +87,7 @@ public class CurrencyMesh {
         CurrencySurface[] s = new CurrencySurface[6];
               
         ATMS atms = new ATMS(32,32);
-        atms.clear((byte)0, (byte)0, (byte)0, (byte)20);
+        atms.clear((byte)0, (byte)0, (byte)0, (byte)5);
         atms.drawCircle(16, 16, 16, (byte)255, (byte)255, (byte)255, (byte)255);
         atms.update();
         s[FRONT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTFRONT], corners[TOPRIGHTFRONT]), atms, "Front"){
@@ -305,7 +305,7 @@ public class CurrencyMesh {
 //            System.out.println(indexes.length);
 //            System.out.println(Arrays.toString(indexes));
 //            System.out.println(indexes.length);
-System.out.println(Arrays.toString(atms.data));
+//System.out.println(Arrays.toString(atms.data));
  mesh.setBuffer(VertexBuffer.Type.Position, 3, BufferUtils.createFloatBuffer(vertices));
             mesh.setBuffer(VertexBuffer.Type.TexCoord, 2, BufferUtils.createFloatBuffer(texCoords));
             mesh.setBuffer(VertexBuffer.Type.Index, 3, BufferUtils.createIntBuffer(indexes));
@@ -315,10 +315,10 @@ System.out.println(Arrays.toString(atms.data));
             
             geom = new Geometry("Mesh", mesh);
 
-            Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
-            //Material mat = new Material(App.app.getAssetManager(), "/MatDefs/UI.j3md");
+            //Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
+            Material mat = new Material(App.app.getAssetManager(), "/MatDefs/Flex.j3md");
 
-            mat.setColor("Color", ColorRGBA.White);
+           // mat.setColor("Color", ColorRGBA.White);
             mat.setTexture("ColorMap", this.atms.getTexture());
 
             // 1. Render both front and back faces (disables back-face culling)
