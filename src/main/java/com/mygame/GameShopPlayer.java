@@ -212,7 +212,7 @@ public class GameShopPlayer {
     public static final int GRID_DIM = ATLAS_SIZE / TILE_SIZE; // 16x16 = 256 tiles
     public static final int MAX_TILES = GRID_DIM * GRID_DIM;   // 256
 
-    private static final class TilePlacement {
+    public static final class TilePlacement {
 
         final String meshKey;
         final CurrencyMesh mesh;
@@ -410,13 +410,15 @@ public class GameShopPlayer {
         float localV = (uv.y - (tile.gy * cellUv)) * GRID_DIM;
         return new Vector2f(localU, localV);
     }
-
+    
     public void onClick(Vector2f uv) {
         TilePlacement tile = resolveTile(uv);
         if (tile == null) {
             return;
         }
         Vector2f localUv = toLocalTileUv(uv, tile);
+        App.activeDragLock = new App.DragLock(this, tile.mesh, tile.meshKey, tile.faceIndex, localUv);
+
         if (tile.mesh.surfaces != null && tile.faceIndex < tile.mesh.surfaces.length
                 && tile.mesh.surfaces[tile.faceIndex] != null) {
             tile.mesh.surfaces[tile.faceIndex].onClick(localUv);
@@ -424,16 +426,57 @@ public class GameShopPlayer {
         tile.mesh.onClick(localUv);
     }
 
+    
     public void onDrag(Vector2f uv) {
-        TilePlacement tile = resolveTile(uv);
-        if (tile == null) {
+        App.DragLock lock = App.activeDragLock;
+        if (lock == null || lock.player != this || lock.cMesh == null) {
             return;
         }
-        Vector2f localUv = toLocalTileUv(uv, tile);
-        if (tile.mesh.surfaces != null && tile.faceIndex < tile.mesh.surfaces.length
-                && tile.mesh.surfaces[tile.faceIndex] != null) {
-            tile.mesh.surfaces[tile.faceIndex].onDrag(localUv);
+
+        // Clamp or map UVs if needed; if still inside the locked tile's UV bounds, compute local UV,
+        // otherwise reuse the last local UV on that locked face so it never jumps to another face.
+        TilePlacement currentTile = resolveTile(uv);
+        Vector2f localUv;
+        if (currentTile != null
+                && currentTile.mesh == lock.cMesh
+                && currentTile.faceIndex == lock.faceIndex) {
+            localUv = toLocalTileUv(uv, currentTile);
+            lock.lastLocalUv = localUv;
+        } else if (lock.lastLocalUv != null) {
+            localUv = lock.lastLocalUv;
+        } else {
+            return;
         }
-        tile.mesh.onDrag(localUv);
+
+        if (lock.cMesh.surfaces != null && lock.faceIndex < lock.cMesh.surfaces.length
+                && lock.cMesh.surfaces[lock.faceIndex] != null) {
+            lock.cMesh.surfaces[lock.faceIndex].onDrag(localUv);
+        }
+        lock.cMesh.onDrag(localUv);
     }
+//    public void onClick(Vector2f uv) {
+//        TilePlacement tile = resolveTile(uv);
+//        if (tile == null) {
+//            return;
+//        }
+//        Vector2f localUv = toLocalTileUv(uv, tile);
+//        if (tile.mesh.surfaces != null && tile.faceIndex < tile.mesh.surfaces.length
+//                && tile.mesh.surfaces[tile.faceIndex] != null) {
+//            tile.mesh.surfaces[tile.faceIndex].onClick(localUv);
+//        }
+//        tile.mesh.onClick(localUv);
+//    }
+//
+//    public void onDrag(Vector2f uv) {
+//        TilePlacement tile = resolveTile(uv);
+//        if (tile == null) {
+//            return;
+//        }
+//        Vector2f localUv = toLocalTileUv(uv, tile);
+//        if (tile.mesh.surfaces != null && tile.faceIndex < tile.mesh.surfaces.length
+//                && tile.mesh.surfaces[tile.faceIndex] != null) {
+//            tile.mesh.surfaces[tile.faceIndex].onDrag(localUv);
+//        }
+//        tile.mesh.onDrag(localUv);
+//    }
 }
