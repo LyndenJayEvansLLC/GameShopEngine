@@ -20,6 +20,7 @@ import java.util.HashMap;
 public class GameShopPlayer{
 
     public HashMap<String, CurrencyMesh> meshes;
+ 
     public Vector3f[] vertices;
 
     public ATMS atms;
@@ -59,6 +60,8 @@ public class GameShopPlayer{
        // System.out.println( Arrays.asList(tempVertices.toArray(new Vector3f[0])));
        vertices = new Vector3f[tempVertices.size()];
        vertices = tempVertices.toArray(new Vector3f[0]);
-    
+      // System.out.println(Arrays.asList(vertices));
+
+       
     }
 }
