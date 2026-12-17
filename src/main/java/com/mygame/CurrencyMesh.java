@@ -124,6 +124,14 @@ public class CurrencyMesh {
 
         return tempMarkerGeometry.toArray(new MarkerGeometry[0]);
     }
+    
+    public void hideMarkerGeometries(){
+    
+        for (MarkerGeometry mg: markerGeometries){
+        
+            App.app.getRootNode().detachChild(mg.markerGeom);
+        }
+    }
 
     private MarkerGeometry findExistingMarker(
             HashMap<Vector3f, MarkerGeometry> positionToMarker,

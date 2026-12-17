@@ -28,6 +28,7 @@ public class App {
     public static Node pivotNode;
     public static CurrencyMesh selectedMesh;
     public static CurrencySurface selectedSurface;
+    public static GameShopPlayer player;
     //public static HashMap<Geometry, GameShopDoc> docs;
     
     //public static FontMaker fontMaker;

@@ -209,6 +209,13 @@ public class Main extends SimpleApplication {
         player.bake();
         player.genMarkerGeometries();
         
+        App.player = player;
+        
+        for (CurrencyMesh c: player.meshes.sequencedValues()){
+        
+            c.hideMarkerGeometries();
+        } 
+        
 //=======
 //>>>>>>> parent of abe1e81 (GameShopPlayer Complete.  Moving On To 3D Modeler)
 //=======
@@ -302,8 +309,30 @@ public class Main extends SimpleApplication {
             public void onClick(Vector2f uv){
             
                 System.out.println("Create New SuperCube");
+                //
                 
- 
+                Vector3f[] corners = new Vector3f[8];
+                corners[CurrencyMesh.BOTTOMLEFTBACK] = App.crossHairNode.getWorldTranslation().add(new Vector3f(-1, -1, -1));
+                corners[CurrencyMesh.BOTTOMLEFTFRONT] = App.crossHairNode.getWorldTranslation().add( new Vector3f(-1, -1, 1));
+                corners[CurrencyMesh.BOTTOMRIGHTBACK] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, -1, -1));
+                corners[CurrencyMesh.BOTTOMRIGHTFRONT] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, -1, 1));
+                corners[CurrencyMesh.TOPLEFTBACK] = App.crossHairNode.getWorldTranslation().add(new Vector3f(-1, 1, -1));//
+                corners[CurrencyMesh.TOPLEFTFRONT] = App.crossHairNode.getWorldTranslation().add(new Vector3f(-1, 1, 1));
+                corners[CurrencyMesh.TOPRIGHTBACK] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, 1, -1));
+                corners[CurrencyMesh.TOPRIGHTFRONT] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, 1, 1));
+
+                CurrencyMesh newSuperCube = new CurrencyMesh(CurrencyMesh.genSurfaces(corners), "SuperCube") {
+
+                    @Override
+                    public void onClick(Vector2f uv) {
+
+                        super.onClick(uv);
+                        System.out.println("Click");
+                    }
+                };
+                
+                 App.player.addCurrencyMesh(newSuperCube);
+                 App.player.bake();
             }
         });
         
