@@ -82,6 +82,11 @@ public class GameShopPlayer{
                 atms.drawATMS(tempATMS, cursor.get("ATMSx"), cursor.get("ATMSy"));
                 atms.update();
                 cursor.put("ATMSx", cursor.get("ATMSx") + 16);
+                if (cursor.get("ATMSx") >= 256){
+                
+                    cursor.put("ATMSx", 0);
+                    cursor.put("ATMSy", cursor.get("ATMSy") + 16);
+                }
                 //System.out.println(Arrays.toString(tempATMS.data));
 
                 //ATMSy and ATMSx Reset Every x 256;
@@ -91,7 +96,14 @@ public class GameShopPlayer{
             for (Vector2f v : c.texCoords) {
 
                 tempTexCoords.add(new Vector2f((cursor.get("TexSliceX") * (v.x * 6) / 16), (cursor.get("TexSliceY") * ((v.y) / 16))));
-
+                cursor.put("TexSliceX", cursor.get("TexSliceX") + 1);
+                
+                if (cursor.get("TexSliceX") >= 16){
+                
+                    cursor.put("TexSliceX", 0);
+                    cursor.put("TexSliceY", cursor.get("TexSliceY") + 1);
+                }
+                
                 //increase texsliceX by 1 until 16.  reset to texslicex = 0 and  add texslicey by 1
                 //Do Later,  Making 256 squares on a 256x256 ATMS Texture
             }
@@ -115,7 +127,7 @@ public class GameShopPlayer{
             indexes[i] = tempIndexes.get(i);
         }
 
-       System.out.println(Arrays.toString(indexes));
+      // System.out.println(Arrays.toString(indexes));
        
     }
 }
