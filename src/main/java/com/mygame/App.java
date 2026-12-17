@@ -16,6 +16,7 @@ import java.util.HashMap;
 public class App {
     
     public static SimpleApplication app;
+    public static HashMap<Geometry, MarkerGeometry> markerCollisions;
     public static HashMap<Geometry, CurrencySurface> surfaceCollisions;
     public static HashMap<Geometry, CurrencyMesh> meshCollisions;
     public static HashMap<Geometry, GameShopPlayer> playerCollisions;
@@ -43,6 +44,7 @@ public class App {
         
         App.meshCollisions = new HashMap<>();
         App.playerCollisions = new HashMap<>();
+        App.markerCollisions = new HashMap<>();
 //        App.selectMode(Mode.CREATE);
        // App.docs = new HashMap<>();
       //  App.fontMaker = new FontMaker();

@@ -14,6 +14,7 @@ import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
 import com.jme3.scene.VertexBuffer;
 import com.jme3.util.BufferUtils;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 
@@ -62,6 +63,8 @@ public class CurrencyMesh {
     public int[] indexes;
     public Geometry geom;
     
+    public MarkerGeometry[] markerGeometries;
+    
     public CurrencyMesh(CurrencySurface[] surfaces, String address){
         
         this.surfaces = surfaces;
@@ -79,6 +82,67 @@ public class CurrencyMesh {
          
     }
     
+//    public MarkerGeometry[] genMarkerGeometries(){
+//    
+//        ArrayList<MarkerGeometry> tempMarkerGeometry = new ArrayList<>();
+//        
+//        
+//        return null;
+//    }
+    
+    public MarkerGeometry[] genMarkerGeometries() {
+        ArrayList<MarkerGeometry> tempMarkerGeometry = new ArrayList<>();
+        HashMap<Vector3f, MarkerGeometry> positionToMarker = new HashMap<>();
+        final float epsilon = 1e-5f;
+
+        if (surfaces == null) {
+            return new MarkerGeometry[0];
+        }
+
+        for (CurrencySurface s : surfaces) {
+            if (s == null || s.controlPoints == null) {
+                continue;
+            }
+
+            for (int i = 0; i < s.controlPoints.length; i++) {
+                Vector3f point = s.controlPoints[i];
+                if (point == null) {
+                    continue;
+                }
+
+                MarkerGeometry existing = findExistingMarker(positionToMarker, point, epsilon);
+                if (existing == null) {
+                    MarkerGeometry marker = new MarkerGeometry(this, s, i);
+                    tempMarkerGeometry.add(marker);
+                    positionToMarker.put(new Vector3f(point), marker);
+                } else if (!existing.controlPointList.containsKey(s)) {
+                    // Track overlapping surface control points without creating duplicate geometry
+                    existing.controlPointList.put(s, i);
+                }
+            }
+        }
+
+        return tempMarkerGeometry.toArray(new MarkerGeometry[0]);
+    }
+
+    private MarkerGeometry findExistingMarker(
+            HashMap<Vector3f, MarkerGeometry> positionToMarker,
+            Vector3f target,
+            float epsilon) {
+        MarkerGeometry exact = positionToMarker.get(target);
+        if (exact != null) {
+            return exact;
+        }
+
+        for (HashMap.Entry<Vector3f, MarkerGeometry> entry : positionToMarker.entrySet()) {
+            if (entry.getKey().distanceSquared(target) <= epsilon * epsilon) {
+                return entry.getValue();
+            }
+        }
+
+        return null;
+    }
+    
     
     //bottom right back to bottom left front to top right back to top left front
     
@@ -87,8 +151,8 @@ public class CurrencyMesh {
         CurrencySurface[] s = new CurrencySurface[6];
               
         ATMS atms = new ATMS(16,16);
-        atms.clear((byte)0, (byte)0, (byte)0, (byte)5);
-        atms.drawCircle(atms.width/2, atms.height/2, atms.width/2, (byte)255, (byte)255, (byte)255, (byte)255);
+        atms.clear((byte)0, (byte)0, (byte)255, (byte)255);
+        //atms.drawCircle(atms.width/2, atms.height/2, atms.width/2, (byte)255, (byte)255, (byte)255, (byte)255);
         atms.update();
         s[FRONT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTFRONT], corners[TOPRIGHTFRONT]), atms, "Front"){
             @Override

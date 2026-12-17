@@ -317,6 +317,15 @@ public class GameShopPlayer{
         
     }
     
+    public void genMarkerGeometries(){
+    
+        for (CurrencyMesh c: meshes.sequencedValues()){
+        
+            c.markerGeometries = c.genMarkerGeometries();
+            
+        }
+    }
+    
     public void onClick(Vector2f uv){
     
         System.out.println("Hi");

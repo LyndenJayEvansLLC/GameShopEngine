@@ -207,7 +207,7 @@ public class Main extends SimpleApplication {
         player.addCurrencyMesh(superCube1);
          
         player.bake();
-        
+        player.genMarkerGeometries();
         
 //=======
 //>>>>>>> parent of abe1e81 (GameShopPlayer Complete.  Moving On To 3D Modeler)
