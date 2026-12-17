@@ -104,12 +104,29 @@ public class GameShopPlayer{
                 tempTexCoords.add(new Vector2f((cursor.get("TexSliceX") * (v.x * 6)/16), (cursor.get("TexSliceY") * ((v.y) / 16))));
            
                 //increase texsliceX by 1 until 16.  reset to texslicex = 0 and  add texslicey by 1
-                //Do Later
+                //Do Later,  Making 256 squares on a 256x256 ATMS Texture
             }
             
         }
+        
+       cursor.put("Vertices", 0);
+       ArrayList<Integer> tempIndexes = new ArrayList<Integer>();
+        for (CurrencyMesh c : meshes.values()) {
 
-     //  System.out.println(atms.data.length);
+            for (int i: c.indexes){
+            
+                tempIndexes.add(i + cursor.get("Vertices"));
+            }
+            
+           cursor.put("Vertices", cursor.get("Vertices") +c.vertices.length);
+        }
+        indexes = new int[tempIndexes.size()];
+        for (int i = 0; i < indexes.length; i++){
+        
+            indexes[i] = tempIndexes.get(i);
+        }
+
+       System.out.println(Arrays.toString(indexes));
        
     }
 }
