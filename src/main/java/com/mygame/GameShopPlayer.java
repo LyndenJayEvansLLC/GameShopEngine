@@ -49,6 +49,9 @@ public class GameShopPlayer{
 //         
 //             vertices[i] 
 //         }
+
+        mesh = new Mesh();
+        
         initGameShopPlayer();
     }
     
@@ -79,13 +82,31 @@ public class GameShopPlayer{
                 atms.update();
                 cursor.put("ATMSx", cursor.get("ATMSx") + 16);
                 //System.out.println(Arrays.toString(tempATMS.data));
-                //ATMSy and ATMSx Reset
+                
+                //ATMSy and ATMSx Reset Every x 256;
+                //Put here next
             }
             
           //  System.out.println(Arrays.toString(c.atms.data));
           //System.out.println(c.atms.data.length);
            
           // tempVertices.addAll(Arrays.asList(c.vertices));
+        }
+        
+        cursor.put("TexSliceX", 1);
+        cursor.put("TexSliceY", 1);
+        
+        ArrayList<Vector2f> tempTexCoords = new ArrayList<>();
+        for (CurrencyMesh c: meshes.values()){
+        
+            for (Vector2f v: c.texCoords){
+            
+                tempTexCoords.add(new Vector2f((cursor.get("TexSliceX") * (v.x * 6)/16), (cursor.get("TexSliceY") * ((v.y) / 16))));
+           
+                //increase texsliceX by 1 until 16.  reset to texslicex = 0 and  add texslicey by 1
+                //Do Later
+            }
+            
         }
 
      //  System.out.println(atms.data.length);
