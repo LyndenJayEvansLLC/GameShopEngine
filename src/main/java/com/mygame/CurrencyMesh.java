@@ -273,11 +273,23 @@ public class CurrencyMesh {
         if (surfaces != null && side >= 0 && side < surfaces.length && surfaces[side] != null) {
             surfaces[side].onClick(surfaceUv);
         }
+        if (App.mode == Mode.MESH) {
+
+            App.selectMesh(this);
+            System.out.println(this.address + " Selected");
+        }
     }
 
     public void dispatchDrag(int side, Vector2f surfaceUv) {
         if (surfaces != null && side >= 0 && side < surfaces.length && surfaces[side] != null) {
             surfaces[side].onDrag(surfaceUv);
+        }
+        
+        if (App.mode == Mode.MESH) {
+
+            App.selectMesh(this);
+            System.out.println(this.address + " Selected");
+
         }
     }
 
@@ -287,7 +299,7 @@ public class CurrencyMesh {
         if (side != -1) {
             dispatchClick(side, new Vector2f(getSliceLocalU(uv.x, side), uv.y));
         }
-        
+       
     }
 
     public void onDrag(Vector2f uv) {
@@ -296,6 +308,7 @@ public class CurrencyMesh {
         if (side != -1) {
             dispatchDrag(side, new Vector2f(getSliceLocalU(uv.x, side), uv.y));
         }
+         
     }
 
     private int getSideFromSliceU(float u) {

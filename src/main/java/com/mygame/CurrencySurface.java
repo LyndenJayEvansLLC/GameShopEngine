@@ -489,11 +489,20 @@ public class CurrencySurface {
 //               // System.out.println(word.word);
 //            //}  
 //        }
+        if (App.mode == Mode.MESH){
+        
+            App.selectSurface(this);
+        }
     }
     
      
     public void onDrag(Vector2f uv){
        // super.onDrag(uv);
+       
+        if (App.mode == Mode.MESH) {
+
+            App.selectSurface(this);
+        }
     }
     
     

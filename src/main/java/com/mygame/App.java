@@ -29,6 +29,7 @@ public class App {
     public static CurrencyMesh selectedMesh;
     public static CurrencySurface selectedSurface;
     public static GameShopPlayer player;
+    public static Mode mode;
     //public static HashMap<Geometry, GameShopDoc> docs;
     
     //public static FontMaker fontMaker;
@@ -55,6 +56,7 @@ public class App {
     
     public static void selectMode(Mode mode){
         
+        App.mode = mode;
         for (GameShopDoc s: selectors.values()){
             
            // System.out.println(s.geom.getParent().getName());
@@ -90,5 +92,30 @@ public class App {
 //            }
 //        }  
         
+    }
+    
+    public static void selectMesh(CurrencyMesh mesh){
+    
+        for (CurrencyMesh c: App.player.meshes.sequencedValues()){
+        
+            c.hideMarkerGeometries();
+        }
+        
+        App.selectedMesh = mesh;
+        App.selectedMesh.showMarkerGeometries();
+        
+        
+    }
+    
+    public static void selectSurface(CurrencySurface surface){
+    
+//        for (CurrencySurface s : App.player.meshes.sequencedValues()) {
+//
+//            c.hideMarkerGeometries();
+//        }
+
+        App.selectedSurface = surface;
+      //  App.selectedMesh.showMarkerGeometries();
+
     }
 }

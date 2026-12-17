@@ -319,11 +319,14 @@ public class GameShopPlayer{
     
     public void genMarkerGeometries(){
     
+        int total = 0;
         for (CurrencyMesh c: meshes.sequencedValues()){
         
             c.markerGeometries = c.genMarkerGeometries();
-            
+           // total+= c.markerGeometries.length;
+           c.hideMarkerGeometries();
         }
+        //System.out.println("MarkerGeoms " + total);
     }
     
     private static final int ATLAS_TILE_SIZE = 16;

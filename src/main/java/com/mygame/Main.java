@@ -333,6 +333,8 @@ public class Main extends SimpleApplication {
                 
                  App.player.addCurrencyMesh(newSuperCube);
                  App.player.bake();
+                 App.player.genMarkerGeometries();
+                  
             }
         });
         
