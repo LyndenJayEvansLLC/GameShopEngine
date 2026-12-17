@@ -61,65 +61,54 @@ public class GameShopPlayer{
         cursor.put("ATMSx", 0);
         cursor.put("ATMSy", 0);
         
+        cursor.put("TexSliceX", 1);
+        cursor.put("TexSliceY", 1);
         
+        cursor.put("Vertices", 0);
+         
         ArrayList<Vector3f> tempVertices = new ArrayList<Vector3f>();
+        ArrayList<Vector2f> tempTexCoords = new ArrayList<>();
+        ArrayList<Integer> tempIndexes = new ArrayList<Integer>();
+
         for (CurrencyMesh c: meshes.values()){
         
             tempVertices.addAll(Arrays.asList(c.vertices));
-        }
-       // System.out.println( Arrays.asList(tempVertices.toArray(new Vector3f[0])));
-       vertices = new Vector3f[tempVertices.size()];
-       vertices = tempVertices.toArray(new Vector3f[0]);
-      // System.out.println(Arrays.asList(vertices));
-        for (CurrencyMesh c : meshes.values()) {
-
-            for (int i = 0; i < 6; i++){
             
-                ATMS tempATMS = new ATMS(16,16);
+            for (int i = 0; i < 6; i++) {
+
+                ATMS tempATMS = new ATMS(16, 16);
                 tempATMS.drawATMS(c.atms, -16 * i, 0);
                 tempATMS.update();
                 atms.drawATMS(tempATMS, cursor.get("ATMSx"), cursor.get("ATMSy"));
                 atms.update();
                 cursor.put("ATMSx", cursor.get("ATMSx") + 16);
                 //System.out.println(Arrays.toString(tempATMS.data));
-                
+
                 //ATMSy and ATMSx Reset Every x 256;
                 //Put here next
             }
             
-          //  System.out.println(Arrays.toString(c.atms.data));
-          //System.out.println(c.atms.data.length);
-           
-          // tempVertices.addAll(Arrays.asList(c.vertices));
-        }
-        
-        cursor.put("TexSliceX", 1);
-        cursor.put("TexSliceY", 1);
-        
-        ArrayList<Vector2f> tempTexCoords = new ArrayList<>();
-        for (CurrencyMesh c: meshes.values()){
-        
-            for (Vector2f v: c.texCoords){
-            
-                tempTexCoords.add(new Vector2f((cursor.get("TexSliceX") * (v.x * 6)/16), (cursor.get("TexSliceY") * ((v.y) / 16))));
-           
+            for (Vector2f v : c.texCoords) {
+
+                tempTexCoords.add(new Vector2f((cursor.get("TexSliceX") * (v.x * 6) / 16), (cursor.get("TexSliceY") * ((v.y) / 16))));
+
                 //increase texsliceX by 1 until 16.  reset to texslicex = 0 and  add texslicey by 1
                 //Do Later,  Making 256 squares on a 256x256 ATMS Texture
             }
             
-        }
-        
-       cursor.put("Vertices", 0);
-       ArrayList<Integer> tempIndexes = new ArrayList<Integer>();
-        for (CurrencyMesh c : meshes.values()) {
+            for (int i : c.indexes) {
 
-            for (int i: c.indexes){
-            
                 tempIndexes.add(i + cursor.get("Vertices"));
             }
-            
-           cursor.put("Vertices", cursor.get("Vertices") +c.vertices.length);
+
+            cursor.put("Vertices", cursor.get("Vertices") + c.vertices.length);
+
         }
+       // System.out.println( Arrays.asList(tempVertices.toArray(new Vector3f[0])));
+       vertices = new Vector3f[tempVertices.size()];
+       vertices = tempVertices.toArray(new Vector3f[0]);
+      // System.out.println(Arrays.asList(vertices));
+        
         indexes = new int[tempIndexes.size()];
         for (int i = 0; i < indexes.length; i++){
         
