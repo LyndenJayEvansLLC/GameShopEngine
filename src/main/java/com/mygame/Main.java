@@ -82,49 +82,28 @@ public class Main extends SimpleApplication {
         app.setShowSettings(false); // skip the startup settings dialog if desired
         app.start();
     }
-//    
-//    private final ActionListener clickActionListener = new ActionListener() {
-//        @Override
-//        public void onAction(String name, boolean isPressed, float tpf) {
-//            if (isPressed){
-//            
-//                isHoldingClick = true;
-//                System.out.println("Down");
-//                clickNames.add(name);
-//            }
-////            if (name.equals("ClickMesh") && isPressed) {
-////                pickMeshAtCursor(true);
-////                isHoldingClick = true;
-////            } else 
-//                if (!isPressed){
-//            
-//                    isHoldingClick = false;
-//                   System.out.println("Up");
-//                   if (clickNames.contains(name)){
-//                   
-//                       clickNames.remove(name);
-//                   }
-//            }
-//        }
-//    };
     
     private final ActionListener clickActionListener = new ActionListener() {
         @Override
         public void onAction(String name, boolean isPressed, float tpf) {
-            if (isPressed) {
+            if (isPressed){
+            
                 isHoldingClick = true;
                 System.out.println("Down");
                 clickNames.add(name);
-                if (name.equals("ClickMesh")) {
-                    pickMeshAtCursor(true);
-                }
-            } else {
-                isHoldingClick = false;
-                System.out.println("Up");
-                clickNames.remove(name);
-                if (name.equals("ClickMesh")) {
-                    App.activeDragLock = null;
-                }
+            }
+//            if (name.equals("ClickMesh") && isPressed) {
+//                pickMeshAtCursor(true);
+//                isHoldingClick = true;
+//            } else 
+                if (!isPressed){
+            
+                    isHoldingClick = false;
+                   System.out.println("Up");
+                   if (clickNames.contains(name)){
+                   
+                       clickNames.remove(name);
+                   }
             }
         }
     };
@@ -202,6 +181,7 @@ public class Main extends SimpleApplication {
 <<<<<<< HEAD
                GameShopPlayer player = new GameShopPlayer(superCube, "SuperCube");
                
+<<<<<<< HEAD
                
                Vector3f[] corners1 = new Vector3f[8];
         corners1[CurrencyMesh.BOTTOMLEFTBACK] = new Vector3f(-1, -1, 2);
@@ -230,6 +210,8 @@ public class Main extends SimpleApplication {
         
 =======
 >>>>>>> parent of abe1e81 (GameShopPlayer Complete.  Moving On To 3D Modeler)
+=======
+>>>>>>> parent of 01ff002 (Latest)
                 Box crossHair = new Box(0.1f, 0.1f, 0.1f);
         Geometry geom = new Geometry("CrossHair", crossHair);
         Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
@@ -949,12 +931,6 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
                     //CollisionResult result = new CollisionResult(results.getCollision(i).getContactPoint(),results.getCollision(i).getDistance());
                     tempResults.addCollision(results.getCollision(i));
                 }
-                if (App.playerCollisions.containsKey(results.getCollision(i).getGeometry())) {
-
-                    //tempResults.
-                    //CollisionResult result = new CollisionResult(results.getCollision(i).getContactPoint(),results.getCollision(i).getDistance());
-                    tempResults.addCollision(results.getCollision(i));
-                }
             }
 //        CollisionResult closest = results.getClosestCollision();
 //        Geometry hitGeom = closest.getGeometry();
@@ -994,7 +970,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         }
         Geometry hitGeom = closest.getGeometry();
         
-       // System.out.println(hitGeom.getName());
+        //System.out.println(hitGeom.getName());
         Mesh hitMesh = hitGeom.getMesh();
         int triIndex = closest.getTriangleIndex();
 
@@ -1044,9 +1020,6 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
             } else if (App.meshCollisions.containsKey(hitGeom)){
             App.meshCollisions.get(hitGeom).onClick(new Vector2f(u, v));
 
-            } else if (App.playerCollisions.containsKey(hitGeom)){
-            
-                App.playerCollisions.get(hitGeom).onClick(new Vector2f(u,v));
             }
         } else {
             if (App.surfaceCollisions.containsKey(hitGeom)) {
@@ -1054,9 +1027,6 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
             } else if (App.meshCollisions.containsKey(hitGeom)) {
                 App.meshCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
 
-            }else if (App.playerCollisions.containsKey(hitGeom)) {
-
-                App.playerCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
             }
             
         }
