@@ -132,6 +132,14 @@ public class CurrencyMesh {
             App.app.getRootNode().detachChild(mg.markerGeom);
         }
     }
+    
+        public void showMarkerGeometries() {
+
+        for (MarkerGeometry mg : markerGeometries) {
+
+            App.app.getRootNode().attachChild(mg.markerGeom);
+        }
+    }
 
     private MarkerGeometry findExistingMarker(
             HashMap<Vector3f, MarkerGeometry> positionToMarker,
@@ -261,50 +269,90 @@ public class CurrencyMesh {
         
         return s;
     }
-    
-    
-    public void onClick(Vector2f uv){
-    
-        System.out.println("SuperCube Clicked");
-//        for (CurrencySurface c: surfaces){
-//        
-//            c.onClick(uv);
-//        }
-    }
-    
-    public void onDrag(Vector2f uv) {
-
-        System.out.println("SuperCube Dragged " + uv);
-        if (uv.x >=0 && uv.x <= 1f/6f){
-        
-            surfaces[FRONT].onDrag(new Vector2f((uv.x - 0f/6f) * 6f, uv.y));
-            
-        } else if (uv.x >= 1f/6f && uv.x <= 2f/6f){
-        
-            surfaces[BACK].onDrag(new Vector2f((uv.x - 1f/6f) * 6f, uv.y));
-            
-        } else if (uv.x >= 2f / 6f && uv.x <= 3f / 6f) {
-
-            surfaces[LEFT].onDrag(new Vector2f((uv.x - 2f / 6f) * 6f, uv.y));
-
-        } else if (uv.x >= 3f / 6f && uv.x <= 4f / 6f) {
-
-            surfaces[RIGHT].onDrag(new Vector2f((uv.x - 3f / 6f) * 6f, uv.y));
-
-        } else if (uv.x >= 4f / 6f && uv.x <= 5f / 6f) {
-
-            surfaces[TOP].onDrag(new Vector2f((uv.x - 4f / 6f) * 6f, uv.y));
-
-        } else if (uv.x >= 5f / 6f && uv.x <= 6f / 6f) {
-
-            surfaces[BOTTOM].onDrag(new Vector2f((uv.x - 5f / 6f) * 6f, uv.y));
-
+    public void dispatchClick(int side, Vector2f surfaceUv) {
+        if (surfaces != null && side >= 0 && side < surfaces.length && surfaces[side] != null) {
+            surfaces[side].onClick(surfaceUv);
         }
-//        for (CurrencySurface c: surfaces){
-//        
-//            c.onClick(uv);
-//        }
     }
+
+    public void dispatchDrag(int side, Vector2f surfaceUv) {
+        if (surfaces != null && side >= 0 && side < surfaces.length && surfaces[side] != null) {
+            surfaces[side].onDrag(surfaceUv);
+        }
+    }
+
+    public void onClick(Vector2f uv) {
+        System.out.println("SuperCube Clicked " + uv);
+        int side = getSideFromSliceU(uv.x);
+        if (side != -1) {
+            dispatchClick(side, new Vector2f(getSliceLocalU(uv.x, side), uv.y));
+        }
+    }
+
+    public void onDrag(Vector2f uv) {
+        System.out.println("SuperCube Dragged " + uv);
+        int side = getSideFromSliceU(uv.x);
+        if (side != -1) {
+            dispatchDrag(side, new Vector2f(getSliceLocalU(uv.x, side), uv.y));
+        }
+    }
+
+    private int getSideFromSliceU(float u) {
+        if (u < 0f || u > 1f) {
+            return -1;
+        }
+        int side = (int) (u * 6f);
+        return Math.min(side, 5);
+    }
+
+    private float getSliceLocalU(float u, int side) {
+        float sliceWidth = 1f / 6f;
+        float localU = (u - (side * sliceWidth)) * 6f;
+        return Math.max(0f, Math.min(1f, localU));
+    }
+    
+//    public void onClick(Vector2f uv){
+//    
+//        System.out.println("SuperCube Clicked");
+////        for (CurrencySurface c: surfaces){
+////        
+////            c.onClick(uv);
+////        }
+//    }
+//    
+//    public void onDrag(Vector2f uv) {
+//
+//        System.out.println("SuperCube Dragged " + uv);
+//        if (uv.x >=0 && uv.x <= 1f/6f){
+//        
+//            surfaces[FRONT].onDrag(new Vector2f((uv.x - 0f/6f) * 6f, uv.y));
+//            
+//        } else if (uv.x >= 1f/6f && uv.x <= 2f/6f){
+//        
+//            surfaces[BACK].onDrag(new Vector2f((uv.x - 1f/6f) * 6f, uv.y));
+//            
+//        } else if (uv.x >= 2f / 6f && uv.x <= 3f / 6f) {
+//
+//            surfaces[LEFT].onDrag(new Vector2f((uv.x - 2f / 6f) * 6f, uv.y));
+//
+//        } else if (uv.x >= 3f / 6f && uv.x <= 4f / 6f) {
+//
+//            surfaces[RIGHT].onDrag(new Vector2f((uv.x - 3f / 6f) * 6f, uv.y));
+//
+//        } else if (uv.x >= 4f / 6f && uv.x <= 5f / 6f) {
+//
+//            surfaces[TOP].onDrag(new Vector2f((uv.x - 4f / 6f) * 6f, uv.y));
+//
+//        } else if (uv.x >= 5f / 6f && uv.x <= 6f / 6f) {
+//
+//            surfaces[BOTTOM].onDrag(new Vector2f((uv.x - 5f / 6f) * 6f, uv.y));
+//
+//        }
+////        for (CurrencySurface c: surfaces){
+////        
+////            c.onClick(uv);
+////        }
+//    }
     
     public void bake(boolean publish, boolean isPlayer){
     

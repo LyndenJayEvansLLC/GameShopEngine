@@ -326,13 +326,84 @@ public class GameShopPlayer{
         }
     }
     
-    public void onClick(Vector2f uv){
-    
-        System.out.println("Hi");
+    private static final int ATLAS_TILE_SIZE = 16;
+    private static final int ATLAS_GRID_COUNT = 256 / ATLAS_TILE_SIZE; // 16
+
+    private static class AtlasHit {
+
+        final CurrencyMesh mesh;
+        final int side;
+        final Vector2f surfaceUv;
+
+        AtlasHit(CurrencyMesh mesh, int side, Vector2f surfaceUv) {
+            this.mesh = mesh;
+            this.side = side;
+            this.surfaceUv = surfaceUv;
+        }
     }
-    
-    public void onDrag(Vector2f uv){
-    
-        System.out.println("Hey");
+
+    private AtlasHit resolveAtlasUv(Vector2f uv) {
+        if (uv == null || meshes == null || meshes.isEmpty()) {
+            return null;
+        }
+
+        float cellUv = 1f / ATLAS_GRID_COUNT;
+
+        int tileX = (int) Math.floor(uv.x * ATLAS_GRID_COUNT);
+        int tileY = (int) Math.floor(uv.y * ATLAS_GRID_COUNT);
+
+        if (tileX < 0 || tileX >= ATLAS_GRID_COUNT || tileY < 0 || tileY >= ATLAS_GRID_COUNT) {
+            return null;
+        }
+
+        int slotIndex = tileY * ATLAS_GRID_COUNT + tileX;
+        int meshIndex = slotIndex / 6;
+        int side = slotIndex % 6;
+
+        CurrencyMesh targetMesh = null;
+        int currentIndex = 0;
+        for (CurrencyMesh cm : meshes.sequencedValues()) {
+            if (currentIndex == meshIndex) {
+                targetMesh = cm;
+                break;
+            }
+            currentIndex++;
+        }
+
+        if (targetMesh == null) {
+            return null;
+        }
+
+        float localU = ((uv.x - (tileX * cellUv)) / cellUv);
+        float localV = ((uv.y - (tileY * cellUv)) / cellUv);
+        localU = Math.max(0f, Math.min(1f, localU));
+        localV = Math.max(0f, Math.min(1f, localV));
+
+        return new AtlasHit(targetMesh, side, new Vector2f(localU, localV));
     }
+
+    public void onClick(Vector2f uv) {
+        AtlasHit hit = resolveAtlasUv(uv);
+        if (hit == null) {
+            return;
+        }
+        hit.mesh.dispatchClick(hit.side, hit.surfaceUv);
+    }
+
+    public void onDrag(Vector2f uv) {
+        AtlasHit hit = resolveAtlasUv(uv);
+        if (hit == null) {
+            return;
+        }
+        hit.mesh.dispatchDrag(hit.side, hit.surfaceUv);
+    }
+//    public void onClick(Vector2f uv){
+//    
+//        System.out.println("Hi");
+//    }
+//    
+//    public void onDrag(Vector2f uv){
+//    
+//        System.out.println("Hey");
+//    }
 }
