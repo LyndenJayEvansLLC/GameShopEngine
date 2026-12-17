@@ -287,6 +287,7 @@ public class CurrencyMesh {
         if (side != -1) {
             dispatchClick(side, new Vector2f(getSliceLocalU(uv.x, side), uv.y));
         }
+        
     }
 
     public void onDrag(Vector2f uv) {
