@@ -39,6 +39,8 @@ public class CurrencySurface {
     public int[] indexes;
     public Geometry geom;
     
+    public static final int LENGTH = 7;
+    
     
     public CurrencySurface(Vector3f[] controlPoints, ATMS atms, String address){
         //super(vectors, atms, address);
@@ -60,8 +62,8 @@ public class CurrencySurface {
         Vector3f end = new Vector3f(1, 1, 0);
 
         Vector3f distance = end.subtract(start);
-        Vector3f unitX = distance.divide(6);
-        Vector3f unitY = distance.divide(6);
+        Vector3f unitX = distance.divide(LENGTH);
+        Vector3f unitY = distance.divide(LENGTH);
         
 //        ATMS loadAtms = (ATMS) App.app.getAssetManager().loadAsset("ATMS/Fonts/Default/" + "L" + ".font.atms");
 //
@@ -113,8 +115,8 @@ public class CurrencySurface {
        // System.out.println(atms.texture.getImage().getData());
         
         mesh = new Mesh();
-        texCoords = new Vector2f[6 * 6 * 4];
-        indexes = new int[(6 * 6 * 6)];
+        texCoords = new Vector2f[LENGTH * LENGTH * 4];
+        indexes = new int[(LENGTH * LENGTH* 6)];
         vertices = new Vector3f[texCoords.length];
         
 //        Vector3f start = new Vector3f(0,0,0);
@@ -126,15 +128,15 @@ public class CurrencySurface {
        
         int v = 0;
              
-        for (int y = 0; y < 7; y++){
+        for (int y = 0; y < LENGTH + 1; y++){
         
-            if (y == 0 || y == 6){
-            for (int x = 0; x < 7; x++){  
+            if (y == 0 || y == LENGTH){
+            for (int x = 0; x < LENGTH + 1; x++){  
         //for (int v = 0; v < 49; v++){
         
             Vector3f current = new Vector3f(start.x + (x * unitX.x), start.y + (y * unitY.y), start.z + (1 * unitX.z));
         
-            if (x == 0 || x == 6){
+            if (x == 0 || x == LENGTH){
             //Make Same Numbers At All 
             texCoords[v] = new Vector2f(current.x, current.y);
     
@@ -153,12 +155,12 @@ public class CurrencySurface {
             } else {
             
                 for (int i = 0; i < 2; i++){
-                 for (int x = 0; x < 7; x++){  
+                 for (int x = 0; x < LENGTH + 1; x++){  
         //for (int v = 0; v < 49; v++){
         
             Vector3f current = new Vector3f(start.x + (x * unitX.x), start.y + (y * unitY.y), start.z + (1 * unitX.z));
         
-            if (x == 0 || x == 6){
+            if (x == 0 || x == LENGTH){
             //Make Same Numbers At All 
             texCoords[v] = new Vector2f(current.x, current.y);
     
@@ -183,18 +185,18 @@ public class CurrencySurface {
        // System.out.println("Index Length " + indexes.length);
         
         int in = 0;
-        for (int index = 0; index < indexes.length; index+=6){
+        for (int index = 0; index < indexes.length; index+=LENGTH){
         
-            if (in % 12 == 0 && in > 0) {
+            if (in % 14 == 0 && in > 0) {
             
-                in += 12;
+                in += 14;
             }
             indexes[index] = in;
             indexes[index + 1] = in + 1;
-            indexes[index + 2] = in + 12;
+            indexes[index + 2] = in + 14;
             indexes[index + 3] = in + 1;
-            indexes[index + 4] = in + 13;
-            indexes[index + 5] = in + 12;
+            indexes[index + 4] = in + 15;
+            indexes[index + 5] = in + 14;
             
 //            charPool[charPoolIndex] = new GameShopChar('A', new int[]{in, in + 1, in + 30, in + 31});
 //            charPoolIndex++;  
@@ -508,20 +510,20 @@ public class CurrencySurface {
         Vector3f end = new Vector3f(1,1,0);
         
         Vector3f distance = end.subtract(start);
-        Vector3f unitX = distance.divide(6);
-        Vector3f unitY = distance.divide(6);
+        Vector3f unitX = distance.divide(LENGTH);
+        Vector3f unitY = distance.divide(LENGTH);
           
         int v = 0;
              
-        for (int y = 0; y < 7; y++){
+        for (int y = 0; y < LENGTH + 1; y++){
         
-            if (y == 0 || y == 6){
-            for (int x = 0; x < 7; x++){  
+            if (y == 0 || y == LENGTH){
+            for (int x = 0; x < LENGTH + 1; x++){  
         //for (int v = 0; v < 49; v++){
         
             Vector3f current = new Vector3f(start.x + (x * unitX.x), start.y + (y * unitY.y), start.z + (1 * unitX.z));
         
-            if (x == 0 || x == 6){
+            if (x == 0 || x == LENGTH){
             //Make Same Numbers At All 
             vertices[v] = surface(current.x, current.y);
     
@@ -540,12 +542,12 @@ public class CurrencySurface {
             } else {
             
                 for (int i = 0; i < 2; i++){
-                 for (int x = 0; x < 7; x++){  
+                 for (int x = 0; x < LENGTH + 1; x++){  
         //for (int v = 0; v < 49; v++){
         
             Vector3f current = new Vector3f(start.x + (x * unitX.x), start.y + (y * unitY.y), start.z + (1 * unitX.z));
         
-            if (x == 0 || x == 6){
+            if (x == 0 || x == LENGTH){
             //Make Same Numbers At All 
             vertices[v] = surface(current.x, current.y);
     
