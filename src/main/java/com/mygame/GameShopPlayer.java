@@ -42,6 +42,8 @@ public class GameShopPlayer{
             i++;
         }
         
+        this.atms = new ATMS(256,256); //256 squares
+        
 //        vertices = new Vector3f[cMeshes[0].vertices.length * cMeshes.length];
 //         for (int i = 0; i < vertices.length; i++){
 //         
@@ -52,6 +54,11 @@ public class GameShopPlayer{
     
     public void initGameShopPlayer(){
     
+        HashMap<String, Integer> cursor = new HashMap<>();
+        cursor.put("ATMSx", 0);
+        cursor.put("ATMSy", 0);
+        
+        
         ArrayList<Vector3f> tempVertices = new ArrayList<Vector3f>();
         for (CurrencyMesh c: meshes.values()){
         
@@ -61,7 +68,27 @@ public class GameShopPlayer{
        vertices = new Vector3f[tempVertices.size()];
        vertices = tempVertices.toArray(new Vector3f[0]);
       // System.out.println(Arrays.asList(vertices));
+        for (CurrencyMesh c : meshes.values()) {
 
+            for (int i = 0; i < 6; i++){
+            
+                ATMS tempATMS = new ATMS(16,16);
+                tempATMS.drawATMS(c.atms, -16 * i, 0);
+                tempATMS.update();
+                atms.drawATMS(tempATMS, cursor.get("ATMSx"), cursor.get("ATMSy"));
+                atms.update();
+                cursor.put("ATMSx", cursor.get("ATMSx") + 16);
+                //System.out.println(Arrays.toString(tempATMS.data));
+                //ATMSy and ATMSx Reset
+            }
+            
+          //  System.out.println(Arrays.toString(c.atms.data));
+          //System.out.println(c.atms.data.length);
+           
+          // tempVertices.addAll(Arrays.asList(c.vertices));
+        }
+
+     //  System.out.println(atms.data.length);
        
     }
 }

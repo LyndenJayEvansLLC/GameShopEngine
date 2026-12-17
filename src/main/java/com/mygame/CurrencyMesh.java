@@ -67,7 +67,7 @@ public class CurrencyMesh {
         this.surfaces = surfaces;
         this.address = address;
         
-        this.atms = new ATMS(32 * 6, 32);
+        this.atms = new ATMS(16 * 6, 16);
         this.controlPoints = new Vector3f[surfaces[0].controlPoints.length * 6];
         this.vertices = new Vector3f[surfaces[0].vertices.length * 6];
         this.texCoords = new Vector2f[surfaces[0].texCoords.length * 6];
@@ -86,9 +86,9 @@ public class CurrencyMesh {
     
         CurrencySurface[] s = new CurrencySurface[6];
               
-        ATMS atms = new ATMS(32,32);
+        ATMS atms = new ATMS(16,16);
         atms.clear((byte)0, (byte)0, (byte)0, (byte)5);
-        atms.drawCircle(16, 16, 16, (byte)255, (byte)255, (byte)255, (byte)255);
+        atms.drawCircle(atms.width/2, atms.height/2, atms.width/2, (byte)255, (byte)255, (byte)255, (byte)255);
         atms.update();
         s[FRONT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTFRONT], corners[TOPRIGHTFRONT]), atms, "Front"){
             @Override
@@ -265,7 +265,7 @@ public class CurrencyMesh {
                 }
               
                 atms.drawATMS(s.atms, cursor.get("ATMSx"), 0 );
-                cursor.put("ATMSx", cursor.get("ATMSx") + 32);
+                cursor.put("ATMSx", cursor.get("ATMSx") + 16);
                 atms.update();
                 
                 for (int i = 0; i < s.texCoords.length; i++){
