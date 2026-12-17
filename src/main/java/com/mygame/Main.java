@@ -176,7 +176,7 @@ public class Main extends SimpleApplication {
                         System.out.println("Click");
                     }
                 };
-                superCube.bake(true, false);
+                //superCube.bake(true, false);
  
 //<<<<<<< HEAD
               GameShopPlayer player = new GameShopPlayer(new CurrencyMesh[]{superCube}, "SuperCube");
@@ -184,29 +184,29 @@ public class Main extends SimpleApplication {
 //<<<<<<< HEAD
 //<<<<<<< HEAD
 //               
-//               Vector3f[] corners1 = new Vector3f[8];
-//        corners1[CurrencyMesh.BOTTOMLEFTBACK] = new Vector3f(-1, -1, 2);
-//        corners1[CurrencyMesh.BOTTOMLEFTFRONT] = new Vector3f(-1, -1, 4);
-//        corners1[CurrencyMesh.BOTTOMRIGHTBACK] = new Vector3f(1, -1, 2);
-//        corners1[CurrencyMesh.BOTTOMRIGHTFRONT] = new Vector3f(1, -1, 4);
-//        corners1[CurrencyMesh.TOPLEFTBACK] = new Vector3f(-1, 1, 2);//
-//        corners1[CurrencyMesh.TOPLEFTFRONT] = new Vector3f(-1, 1, 4);
-//        corners1[CurrencyMesh.TOPRIGHTBACK] = new Vector3f(1, 1, 2);
-//        corners1[CurrencyMesh.TOPRIGHTFRONT] = new Vector3f(1, 1, 4);
-//
-//        CurrencyMesh superCube1 = new CurrencyMesh(CurrencyMesh.genSurfaces(corners1), "SuperCube1") {
-//
-//            @Override
-//            public void onClick(Vector2f uv) {
-//
-//                super.onClick(uv);
-//                System.out.println("Click");
-//            }
-//        };
-//        
-//        player.addMesh("SuperCube1", superCube1);
-//         
-//        player.bake();
+               Vector3f[] corners1 = new Vector3f[8];
+        corners1[CurrencyMesh.BOTTOMLEFTBACK] = new Vector3f(-1, -1, 2);
+        corners1[CurrencyMesh.BOTTOMLEFTFRONT] = new Vector3f(-1, -1, 4);
+        corners1[CurrencyMesh.BOTTOMRIGHTBACK] = new Vector3f(1, -1, 2);
+        corners1[CurrencyMesh.BOTTOMRIGHTFRONT] = new Vector3f(1, -1, 4);
+        corners1[CurrencyMesh.TOPLEFTBACK] = new Vector3f(-1, 1, 2);//
+        corners1[CurrencyMesh.TOPLEFTFRONT] = new Vector3f(-1, 1, 4);
+        corners1[CurrencyMesh.TOPRIGHTBACK] = new Vector3f(1, 1, 2);
+        corners1[CurrencyMesh.TOPRIGHTFRONT] = new Vector3f(1, 1, 4);
+
+        CurrencyMesh superCube1 = new CurrencyMesh(CurrencyMesh.genSurfaces(corners1), "SuperCube1") {
+
+            @Override
+            public void onClick(Vector2f uv) {
+
+                super.onClick(uv);
+                System.out.println("Click");
+            }
+        };
+        
+        player.addCurrencyMesh(superCube1);
+         
+        player.bake();
         
         
 //=======

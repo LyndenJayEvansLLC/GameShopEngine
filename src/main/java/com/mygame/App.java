@@ -18,6 +18,7 @@ public class App {
     public static SimpleApplication app;
     public static HashMap<Geometry, CurrencySurface> surfaceCollisions;
     public static HashMap<Geometry, CurrencyMesh> meshCollisions;
+    public static HashMap<Geometry, GameShopPlayer> playerCollisions;
     public static Geometry fontGeom;
     public static HashMap<String, GameShopDoc> docs;
     public static HashMap<Mode, GameShopDoc> selectors;
@@ -41,6 +42,7 @@ public class App {
         App.pivotNode.move(0, 0, 10);
         
         App.meshCollisions = new HashMap<>();
+        App.playerCollisions = new HashMap<>();
 //        App.selectMode(Mode.CREATE);
        // App.docs = new HashMap<>();
       //  App.fontMaker = new FontMaker();

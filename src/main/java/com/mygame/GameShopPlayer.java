@@ -4,13 +4,19 @@
  */
 package com.mygame;
 
+import com.jme3.material.Material;
+import com.jme3.material.RenderState;
 import com.jme3.math.Vector2f;
 import com.jme3.math.Vector3f;
+import com.jme3.renderer.queue.RenderQueue;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
+import com.jme3.scene.VertexBuffer;
+import com.jme3.util.BufferUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 /**
  *
@@ -19,7 +25,7 @@ import java.util.HashMap;
 
 public class GameShopPlayer{
 
-    public HashMap<String, CurrencyMesh> meshes;
+    public LinkedHashMap<String, CurrencyMesh> meshes;
  
     public Vector3f[] vertices;
 
@@ -34,7 +40,7 @@ public class GameShopPlayer{
         
         this.address = address;
         
-        meshes = new HashMap<>();
+        meshes = new LinkedHashMap<>();
         int i = 0;
         for (CurrencyMesh c: cMeshes){
         
@@ -70,8 +76,9 @@ public class GameShopPlayer{
         ArrayList<Vector2f> tempTexCoords = new ArrayList<>();
         ArrayList<Integer> tempIndexes = new ArrayList<Integer>();
 
-        for (CurrencyMesh c: meshes.values()){
+        for (CurrencyMesh c: meshes.sequencedValues()){
         
+            c.bake(true, false);
             tempVertices.addAll(Arrays.asList(c.vertices));
             
             for (int i = 0; i < 6; i++) {
@@ -119,6 +126,8 @@ public class GameShopPlayer{
        // System.out.println( Arrays.asList(tempVertices.toArray(new Vector3f[0])));
        vertices = new Vector3f[tempVertices.size()];
        vertices = tempVertices.toArray(new Vector3f[0]);
+       texCoords = new Vector2f[tempTexCoords.size()];
+       texCoords = tempTexCoords.toArray(new Vector2f[0]);
       // System.out.println(Arrays.asList(vertices));
         
         indexes = new int[tempIndexes.size()];
@@ -129,5 +138,54 @@ public class GameShopPlayer{
 
       // System.out.println(Arrays.toString(indexes));
        
+    }
+    
+    public void addCurrencyMesh(CurrencyMesh cm){
+    
+        meshes.put(cm.address + "_" + meshes.size(), cm);
+        initGameShopPlayer();
+    }
+    
+    public void bake(){
+       
+        for (CurrencyMesh cm: meshes.sequencedValues()){
+        
+            cm.bake(true, true);
+        }
+        System.out.println(Arrays.toString(texCoords));
+        
+        mesh.setBuffer(VertexBuffer.Type.Position, 3, BufferUtils.createFloatBuffer(vertices));
+        mesh.setBuffer(VertexBuffer.Type.TexCoord, 2, BufferUtils.createFloatBuffer(texCoords));
+        mesh.setBuffer(VertexBuffer.Type.Index, 3, BufferUtils.createIntBuffer(indexes));
+        mesh.setBuffer(VertexBuffer.Type.TexCoord2, 2, BufferUtils.createFloatBuffer(texCoords));
+
+        mesh.updateBound();
+
+        geom = new Geometry("Mesh", mesh);
+
+        //Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
+        Material mat = new Material(App.app.getAssetManager(), "/MatDefs/Flex.j3md");
+
+        // mat.setColor("Color", ColorRGBA.White);
+        mat.setTexture("ColorMap", this.atms.getTexture());
+
+        // 1. Render both front and back faces (disables back-face culling)
+        mat.getAdditionalRenderState().setFaceCullMode(RenderState.FaceCullMode.Off);
+
+// 2. Enable alpha transparency blending
+        mat.getAdditionalRenderState().setBlendMode(RenderState.BlendMode.Alpha);
+
+        geom.setMaterial(mat);
+
+// 3. Put semi-transparent objects in the Transparent bucket so depth sorting works properly
+        geom.setQueueBucket(RenderQueue.Bucket.Transparent);
+        //geom.setMaterial(mat);
+
+       // if (!isPlayer) {
+            App.app.getRootNode().attachChild(geom);
+            App.playerCollisions.put(geom, this);
+        //}
+        atms.update();
+        
     }
 }
