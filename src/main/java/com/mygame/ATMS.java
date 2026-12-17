@@ -141,6 +141,97 @@ public class ATMS implements Savable {
        //update();
         
     }
+    
+    /**
+     * Draws a source ATMS onto this canvas at (x, y), scaled to (targetWidth,
+     * targetHeight).
+     */
+    public void drawATMS(ATMS atms, int x, int y, int targetWidth, int targetHeight) {
+        if (atms == null || atms.width <= 0 || atms.height <= 0 || targetWidth <= 0 || targetHeight <= 0) {
+            return;
+        }
+
+        for (int dy = 0; dy < targetHeight; dy++) {
+            int srcY = (int) (((long) dy * atms.height) / targetHeight);
+            if (srcY >= atms.height) {
+                srcY = atms.height - 1;
+            }
+
+            for (int dx = 0; dx < targetWidth; dx++) {
+                int srcX = (int) (((long) dx * atms.width) / targetWidth);
+                if (srcX >= atms.width) {
+                    srcX = atms.width - 1;
+                }
+
+                byte[] pixel = atms.getPixel(srcX, srcY);
+                if (pixel != null) {
+                    setPixel(x + dx, y + dy, pixel[0], pixel[1], pixel[2], pixel[3]);
+                }
+            }
+        }
+    }
+
+    /**
+     * Convenience overload to scale a source ATMS by a multiplier (e.g., 2.0f =
+     * double size, 0.5f = half size).
+     */
+    public void drawATMS(ATMS atms, int x, int y, float scale) {
+        if (atms == null || scale <= 0f) {
+            return;
+        }
+        int targetWidth = Math.max(1, Math.round(atms.width * scale));
+        int targetHeight = Math.max(1, Math.round(atms.height * scale));
+        drawATMS(atms, x, y, targetWidth, targetHeight);
+    }
+    
+    /**
+     * Copies a rectangular snapshot (srcWidth x srcHeight) from source starting
+     * at (srcX, srcY) into this ATMS starting at (dstX, dstY).
+     */
+    public void snapshotATMS(ATMS source, int srcX, int srcY, int srcWidth, int srcHeight, int dstX, int dstY) {
+        snapshotATMS(source, srcX, srcY, srcWidth, srcHeight, dstX, dstY, srcWidth, srcHeight);
+    }
+
+    /**
+     * Copies a rectangular snapshot (srcWidth x srcHeight) from source starting
+     * at (srcX, srcY) into this ATMS at (dstX, dstY), optionally scaled to
+     * (dstWidth x dstHeight).
+     */
+    public void snapshotATMS(
+            ATMS source,
+            int srcX,
+            int srcY,
+            int srcWidth,
+            int srcHeight,
+            int dstX,
+            int dstY,
+            int dstWidth,
+            int dstHeight) {
+        if (source == null || srcWidth <= 0 || srcHeight <= 0 || dstWidth <= 0 || dstHeight <= 0) {
+            return;
+        }
+
+        for (int dy = 0; dy < dstHeight; dy++) {
+            int offsetY = (int) (((long) dy * srcHeight) / dstHeight);
+            if (offsetY >= srcHeight) {
+                offsetY = srcHeight - 1;
+            }
+            int sy = srcY + offsetY;
+
+            for (int dx = 0; dx < dstWidth; dx++) {
+                int offsetX = (int) (((long) dx * srcWidth) / dstWidth);
+                if (offsetX >= srcWidth) {
+                    offsetX = srcWidth - 1;
+                }
+                int sx = srcX + offsetX;
+
+                byte[] pixel = source.getPixel(sx, sy);
+                if (pixel != null) {
+                    setPixel(dstX + dx, dstY + dy, pixel[0], pixel[1], pixel[2], pixel[3]);
+                }
+            }
+        }
+    }
 
     /**
      * Bulk updates the internal byte array. The input array length must match

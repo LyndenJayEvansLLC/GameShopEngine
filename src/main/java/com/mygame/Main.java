@@ -934,6 +934,13 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
                     //CollisionResult result = new CollisionResult(results.getCollision(i).getContactPoint(),results.getCollision(i).getDistance());
                     tempResults.addCollision(results.getCollision(i));
                 }
+                
+                if (App.playerCollisions.containsKey(results.getCollision(i).getGeometry())) {
+
+                    //tempResults.
+                    //CollisionResult result = new CollisionResult(results.getCollision(i).getContactPoint(),results.getCollision(i).getDistance());
+                    tempResults.addCollision(results.getCollision(i));
+                }
             }
 //        CollisionResult closest = results.getClosestCollision();
 //        Geometry hitGeom = closest.getGeometry();
@@ -1023,12 +1030,18 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
             } else if (App.meshCollisions.containsKey(hitGeom)){
             App.meshCollisions.get(hitGeom).onClick(new Vector2f(u, v));
 
+            } else if (App.playerCollisions.containsKey(hitGeom)) {
+                App.playerCollisions.get(hitGeom).onClick(new Vector2f(u, v));
+
             }
         } else {
             if (App.surfaceCollisions.containsKey(hitGeom)) {
                 App.surfaceCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
             } else if (App.meshCollisions.containsKey(hitGeom)) {
                 App.meshCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
+
+            } else if (App.playerCollisions.containsKey(hitGeom)) {
+                App.playerCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
 
             }
             
