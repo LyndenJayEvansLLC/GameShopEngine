@@ -67,7 +67,6 @@ public class Main extends SimpleApplication {
     
     public boolean isHoldingClick;
     
-    public HashSet<String> clickNames;
     
     
     
@@ -90,7 +89,7 @@ public class Main extends SimpleApplication {
             
                 isHoldingClick = true;
                 System.out.println("Down");
-                clickNames.add(name);
+                App.clickNames.add(name);
             }
 //            if (name.equals("ClickMesh") && isPressed) {
 //                pickMeshAtCursor(true);
@@ -100,13 +99,15 @@ public class Main extends SimpleApplication {
             
                     isHoldingClick = false;
                    System.out.println("Up");
-                   if (clickNames.contains(name)){
+                   if (App.clickNames.contains(name)){
                    
-                       clickNames.remove(name);
+                       App.clickNames.remove(name);
                    }
             }
         }
     };
+    
+    
     
     private final AnalogListener clickAnalogListener = new AnalogListener() {
 //        @Override
@@ -117,11 +118,21 @@ public class Main extends SimpleApplication {
 //        }
 
         @Override
-        public void onAnalog(String name, float f, float f1) {
+        public void onAnalog(String name, float value, float tpf) {
         //    throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+      //  if (App.analogTPF >= 0.25f){
         if (name.equals("ClickMesh")) {
                 pickMeshAtCursor(false);
-            }
+            
+        }
+     //   }
+//        App.analogTPF += tpf;
+//        if (App.analogTPF >= 0.25f){
+//        
+//            App.analogTPF = 0;
+//         
+//         }           
+        
         }
     };
 
@@ -133,8 +144,9 @@ public class Main extends SimpleApplication {
         
         assetManager.registerLoader(BinaryLoader.class, "atms");
         
-        clickNames = new HashSet<>();
+        App.clickNames = new HashSet<>();
          
+        this.viewPort.setBackgroundColor(ColorRGBA.DarkGray);
         
         flyCam.setEnabled(false);
         inputManager.setCursorVisible(true);
@@ -1145,7 +1157,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
     
     public void holdClick(){
     
-        if (clickNames.contains("ClickMesh")){
+        if (App.clickNames.contains("ClickMesh")){
         
         //System.out.println(isHoldingClick);
             pickMeshAtCursor(true);

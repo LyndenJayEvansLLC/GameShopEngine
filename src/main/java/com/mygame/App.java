@@ -8,6 +8,7 @@ import com.jme3.app.SimpleApplication;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Node;
 import java.util.HashMap;
+import java.util.HashSet;
 
 /**
  *
@@ -30,6 +31,9 @@ public class App {
     public static CurrencySurface selectedSurface;
     public static GameShopPlayer player;
     public static Mode mode;
+    public static float analogTPF;
+    
+    public static HashSet<String> clickNames;
     //public static HashMap<Geometry, GameShopDoc> docs;
     
     //public static FontMaker fontMaker;
@@ -50,6 +54,8 @@ public class App {
         App.meshCollisions = new HashMap<>();
         App.playerCollisions = new HashMap<>();
         App.markerCollisions = new HashMap<>();
+        
+        App.clickNames = new HashSet<>();
 //        App.selectMode(Mode.CREATE);
        // App.docs = new HashMap<>();
       //  App.fontMaker = new FontMaker();

@@ -125,14 +125,17 @@ public class MarkerGeometry {
     
         System.out.println("A Drag");
         if (App.mode == Mode.MESH) {
-
+           // if (!App.clickNames.contains(markerGeom.getName())){
             toggleSelect();
+          //  }
         }
     }
     
     public void select(){
+        
+       
     
-        mat.setColor("Color", ColorRGBA.Orange);
+        mat.setColor("Color", ColorRGBA.Black);
         isSelected = true;
     }
     
@@ -145,8 +148,10 @@ public class MarkerGeometry {
     public void toggleSelect(){
     
         if (!isSelected){
-        
+        //if (!App.clickNames.contains(markerGeom.getName())){
+         
             select();
+        //}
         } else {
         
             deselect();
