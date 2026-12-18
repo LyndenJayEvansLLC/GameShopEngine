@@ -4,9 +4,11 @@ import com.jme3.app.SimpleApplication;
 import com.jme3.collision.CollisionResult;
 import com.jme3.collision.CollisionResults;
 import com.jme3.export.binary.BinaryLoader;
+import com.jme3.input.KeyInput;
 import com.jme3.input.MouseInput;
 import com.jme3.input.controls.ActionListener;
 import com.jme3.input.controls.AnalogListener;
+import com.jme3.input.controls.KeyTrigger;
 import com.jme3.input.controls.MouseButtonTrigger;
 import com.jme3.material.Material;
 import com.jme3.math.ColorRGBA;
@@ -90,6 +92,7 @@ public class Main extends SimpleApplication {
                 isHoldingClick = true;
                 System.out.println("Down");
                 App.clickNames.add(name);
+               
             }
 //            if (name.equals("ClickMesh") && isPressed) {
 //                pickMeshAtCursor(true);
@@ -157,7 +160,10 @@ public class Main extends SimpleApplication {
         
         inputManager.addListener(clickAnalogListener, "ClickMesh");
         
-        
+        inputManager.addMapping("Shift", new KeyTrigger(KeyInput.KEY_LSHIFT));
+       inputManager.addListener(clickActionListener, "Shift");
+
+        inputManager.addListener(clickAnalogListener, "Shift");
         //System.out.println("DeCasteljaus " + CurrencySurface.deCasteljaus(new Vector3f[]{new Vector3f(0,0,0), new Vector3f(1,0,0), new Vector3f(2,2,0), new Vector3f(3,1,0)}, 0.5f));
         
         ATMS atms = new ATMS(256,256);
@@ -1157,11 +1163,18 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
     
     public void holdClick(){
     
-        if (App.clickNames.contains("ClickMesh")){
+        if (App.clickNames.contains("ClickMesh") && !App.clickNames.contains("Shift")){
         
         //System.out.println(isHoldingClick);
             pickMeshAtCursor(true);
         }
+        
+        if (App.clickNames.contains("ClickMesh") && App.clickNames.contains("Shift")) {
+
+            System.out.println("Pressing Shift");
+           // pickMeshAtCursor(true);
+        }
+        
     }
 
     @Override
