@@ -20,7 +20,9 @@ import com.jme3.util.BufferUtils;
 import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 
 /**
@@ -163,14 +165,48 @@ public class MarkerGeometry {
        
     }
     
-    public void move(float x, float y, float z){
+//    public void move(float x, float y, float z){
+//    
+//        for (CurrencySurface s: controlPointList.sequencedKeySet()){
+//            
+//             
+//            s.controlPoints[controlPointList.get(s)] = new Vector3f(s.controlPoints[controlPointList.get(s)]).add(new Vector3f(x,y,z));
+//            s.bake(false);
+//        }
+//        markerGeom.move(x, y, z);
+//    }
     
-        for (CurrencySurface s: controlPointList.sequencedKeySet()){
-            
-             
-            s.controlPoints[controlPointList.get(s)] = new Vector3f(s.controlPoints[controlPointList.get(s)]).add(new Vector3f(x,y,z));
+    public void move(float x, float y, float z) {
+        HashSet<CurrencyMesh> affectedMeshes = new HashSet<>();
+
+        for (CurrencySurface s : controlPointList.sequencedKeySet()) {
+            int cpIndex = controlPointList.get(s);
+            s.controlPoints[cpIndex] = s.controlPoints[cpIndex].add(x, y, z);
             s.bake(false);
         }
+
+        if (cMesh != null) {
+            affectedMeshes.add(cMesh);
+        }
+        for (CurrencySurface s : controlPointList.sequencedKeySet()) {
+            if (App.player != null) {
+                for (CurrencyMesh cm : App.player.meshes.sequencedValues()) {
+                    if (cm.surfaces != null && Arrays.asList(cm.surfaces).contains(s)) {
+                        affectedMeshes.add(cm);
+                    }
+                }
+            }
+        }
+
+        for (CurrencyMesh cm : affectedMeshes) {
+            boolean isPlayerMesh = App.player != null && App.player.meshes.containsValue(cm);
+            cm.bake(true,true);
+        }
+
+        if (App.player != null) {
+            App.player.bake();
+        }
+
         markerGeom.move(x, y, z);
     }
      
