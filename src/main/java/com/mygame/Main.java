@@ -1132,7 +1132,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
     
         //Vector2f click2d = inputManager.getCursorPosition();
 
-        System.out.println("CD " + cursorDerivative);
+        //System.out.println("CD " + cursorDerivative);
         if (App.moveMode == MoveMode.X){
         
             if (cursorDerivative.x != 0){
@@ -1144,6 +1144,30 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
                 App.player.initGameShopPlayer();
                 App.player.bake();
             }  
+        }
+        if (App.moveMode == MoveMode.Y) {
+
+            if (cursorDerivative.y != 0) {
+
+                for (MarkerGeometry m : App.selectedMarkerGeometries) {
+
+                    m.move(0, cursorDerivative.y / 100f, 0);
+                }
+                App.player.initGameShopPlayer();
+                App.player.bake();
+            }
+        }
+        if (App.moveMode == MoveMode.Z) {
+
+            if (cursorDerivative.y != 0) {
+
+                for (MarkerGeometry m : App.selectedMarkerGeometries) {
+
+                    m.move(0, 0, cursorDerivative.y / 100f);
+                }
+                App.player.initGameShopPlayer();
+                App.player.bake();
+            }
         }
     }
 
