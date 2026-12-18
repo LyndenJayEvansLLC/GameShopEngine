@@ -489,7 +489,7 @@ public class CurrencySurface {
 //               // System.out.println(word.word);
 //            //}  
 //        }
-        if (App.mode == Mode.MESH){
+        if (App.mode == Mode.CREATE){
         
             App.selectSurface(this);
         }
@@ -499,7 +499,7 @@ public class CurrencySurface {
     public void onDrag(Vector2f uv){
        // super.onDrag(uv);
        
-        if (App.mode == Mode.MESH) {
+        if (App.mode == Mode.CREATE) {
 
             App.selectSurface(this);
         }

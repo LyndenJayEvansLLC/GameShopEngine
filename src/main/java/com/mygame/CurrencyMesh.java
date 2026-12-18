@@ -280,7 +280,7 @@ public void hideMarkerGeometries() {
         if (surfaces != null && side >= 0 && side < surfaces.length && surfaces[side] != null) {
             surfaces[side].onClick(surfaceUv);
         }
-        if (App.mode == Mode.MESH) {
+        if (App.mode == Mode.CREATE) {
 
             App.selectMesh(this);
             System.out.println(this.address + " Selected");
@@ -292,7 +292,7 @@ public void hideMarkerGeometries() {
             surfaces[side].onDrag(surfaceUv);
         }
         
-        if (App.mode == Mode.MESH) {
+        if (App.mode == Mode.CREATE) {
 
             App.selectMesh(this);
             System.out.println(this.address + " Selected");

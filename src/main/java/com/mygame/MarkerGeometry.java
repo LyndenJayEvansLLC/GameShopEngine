@@ -34,6 +34,10 @@ public class MarkerGeometry {
     
     public CurrencyMesh cMesh;
     
+    public boolean isSelected = false;
+    
+    public Material mat;
+    
     public MarkerGeometry(CurrencyMesh cMesh, CurrencySurface initialReference, int controlPointNumber){
     
         this.cMesh = cMesh;
@@ -72,7 +76,7 @@ public class MarkerGeometry {
         mesh.setBuffer(Type.TexCoord2, 2, texBuf);
         mesh.updateBound();
         
-        Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
+        mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
         //Material mat = new Material(App.app.getAssetManager(), "/MatDefs/UI.j3md");
 
         mat.setColor("Color", ColorRGBA.White);
@@ -110,10 +114,45 @@ public class MarkerGeometry {
     
         System.out.println("A Click");
         
+        if (App.mode == Mode.MESH){
+        
+            toggleSelect();
+        }
+        
     }
     
     public void onDrag(Vector2f uv){
     
         System.out.println("A Drag");
+        if (App.mode == Mode.MESH) {
+
+            toggleSelect();
+        }
     }
+    
+    public void select(){
+    
+        mat.setColor("Color", ColorRGBA.Orange);
+        isSelected = true;
+    }
+    
+    public void deselect(){
+    
+        mat.setColor("Color", ColorRGBA.White);
+        isSelected = false;
+    }
+    
+    public void toggleSelect(){
+    
+        if (!isSelected){
+        
+            select();
+        } else {
+        
+            deselect();
+        }
+        
+       
+    }
+     
 }
