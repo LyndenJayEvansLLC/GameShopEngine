@@ -125,9 +125,9 @@ public class MarkerGeometry {
     
         System.out.println("A Drag");
         if (App.mode == Mode.MESH) {
-           // if (!App.clickNames.contains(markerGeom.getName())){
+           if (!App.clickNames.contains("ClickMesh")){
             toggleSelect();
-          //  }
+            }
         }
     }
     

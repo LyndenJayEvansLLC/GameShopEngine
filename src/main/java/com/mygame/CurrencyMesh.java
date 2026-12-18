@@ -175,7 +175,7 @@ public void hideMarkerGeometries() {
               
         ATMS atms = new ATMS(16,16);
         atms.clear((byte)0, (byte)0, (byte)255, (byte)255);
-        atms.drawCircle(atms.width/2, atms.height/2, atms.width/2, (byte)255, (byte)255, (byte)255, (byte)255);
+        atms.drawCircle(atms.width/2, atms.height/2, atms.width/2, (byte)0, (byte)0, (byte)127, (byte)255);
         atms.update();
         s[FRONT] = new CurrencySurface(CurrencySurface.genSurfaceVectors(corners[BOTTOMLEFTFRONT], corners[TOPRIGHTFRONT]), atms, "Front"){
             @Override
