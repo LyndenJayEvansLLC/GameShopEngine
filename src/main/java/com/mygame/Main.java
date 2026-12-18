@@ -1132,14 +1132,17 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
     
         //Vector2f click2d = inputManager.getCursorPosition();
 
+        System.out.println("CD " + cursorDerivative);
         if (App.moveMode == MoveMode.X){
         
             if (cursorDerivative.x != 0){
             
                 for (MarkerGeometry m: App.selectedMarkerGeometries){
                 
-                    m.move(cursorDerivative.x, 0, 0);
+                    m.move(cursorDerivative.x / 100f, 0, 0);
                 }
+                App.player.initGameShopPlayer();
+                App.player.bake();
             }  
         }
     }
@@ -1159,8 +1162,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
             previousCursorPosition = current.clone(); // Avoids initial spike
         }
         
-        cursorDerivative = current.subtract(previousCursorPosition);
-
+     
 //        cursorDx = current.x - prevCursorPos.x;
 //        cursorDy = current.y - prevCursorPos.y;
 
@@ -1169,13 +1171,15 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
 //        float velY = (tpf > 0f) ? cursorDy / tpf : 0f;
 
         // Always clone() because jME3 may reuse the returned Vector2f instance
-        previousCursorPosition.set(current);
         
         if (this.tpf > 0.25f){
         if (isHoldingClick){
         
             holdClick();
         }
+        cursorDerivative = current.subtract(previousCursorPosition);
+        previousCursorPosition.set(current);
+
         
         this.tpf = 0f;
         }
