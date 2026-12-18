@@ -125,12 +125,19 @@ public class CurrencyMesh {
         return tempMarkerGeometry.toArray(new MarkerGeometry[0]);
     }
     
-    public void hideMarkerGeometries(){
+   // public void hideMarkerGeometries(){
     
-        for (MarkerGeometry mg: markerGeometries){
-        
-            App.app.getRootNode().detachChild(mg.markerGeom);
+        // In CurrencyMesh.hideMarkerGeometries()
+public void hideMarkerGeometries() {
+        if (markerGeometries == null) {
+            return;
         }
+        for (MarkerGeometry mg : markerGeometries) {
+            if (mg != null && mg.markerGeom != null) {
+                App.app.getRootNode().detachChild(mg.markerGeom);
+            }
+        }
+    
     }
     
         public void showMarkerGeometries() {

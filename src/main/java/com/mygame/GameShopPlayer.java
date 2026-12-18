@@ -275,12 +275,18 @@ public class GameShopPlayer{
     }
     
     public void bake(){
+        
+        // In GameShopPlayer.bake()
+        if (this.geom != null) {
+            App.app.getRootNode().detachChild(this.geom);
+            App.playerCollisions.remove(this.geom);
+        }
        
         for (CurrencyMesh cm: meshes.sequencedValues()){
         
             cm.bake(true, true);
         }
-       // System.out.println(Arrays.toString(texCoords));
+       //System.out.println(Arrays.toString(vertices));
         
         mesh.setBuffer(VertexBuffer.Type.Position, 3, BufferUtils.createFloatBuffer(vertices));
         mesh.setBuffer(VertexBuffer.Type.TexCoord, 2, BufferUtils.createFloatBuffer(texCoords));

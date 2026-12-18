@@ -321,7 +321,7 @@ public class Main extends SimpleApplication {
                 corners[CurrencyMesh.TOPRIGHTBACK] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, 1, -1));
                 corners[CurrencyMesh.TOPRIGHTFRONT] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, 1, 1));
 
-                CurrencyMesh newSuperCube = new CurrencyMesh(CurrencyMesh.genSurfaces(corners), "SuperCube") {
+                CurrencyMesh newSuperCube = new CurrencyMesh(CurrencyMesh.genSurfaces(corners), "SuperCube_" + App.meshCollisions.size()) {
 
                     @Override
                     public void onClick(Vector2f uv) {
@@ -331,9 +331,12 @@ public class Main extends SimpleApplication {
                     }
                 };
                 
-                 App.player.addCurrencyMesh(newSuperCube);
-                 App.player.bake();
-                 App.player.genMarkerGeometries();
+                App.player.addCurrencyMesh(newSuperCube);
+                App.player.bake();
+                App.player.genMarkerGeometries();
+                if (App.mode == Mode.MESH) {
+                    App.selectMesh(newSuperCube);
+                }
                   
             }
         });
@@ -941,6 +944,8 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         
             System.out.println(g.getName());
         }
+        
+//        System.out.println("Meshes" + App.player.meshes.firstEntry().getValue().);
     }
     
     public CollisionResult includeClosestGeometry(CollisionResults results){
