@@ -286,7 +286,7 @@ public class GameShopPlayer{
         
             cm.bake(true, true);
         }
-       //System.out.println(Arrays.toString(vertices));
+       System.out.println(Arrays.toString(texCoords));
         
         mesh.setBuffer(VertexBuffer.Type.Position, 3, BufferUtils.createFloatBuffer(vertices));
         mesh.setBuffer(VertexBuffer.Type.TexCoord, 2, BufferUtils.createFloatBuffer(texCoords));

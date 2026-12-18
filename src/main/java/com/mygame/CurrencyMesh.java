@@ -484,7 +484,7 @@ public void hideMarkerGeometries() {
         for (CurrencySurface s: surfaces){
         
             s.bake(true);
-            this.surfaces[FRONT].geom.setName("Front Geom");
+            //this.surfaces[FRONT].geom.setName("Front Geom");
 
         }
         }

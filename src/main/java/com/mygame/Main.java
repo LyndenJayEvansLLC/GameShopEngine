@@ -321,7 +321,7 @@ public class Main extends SimpleApplication {
                 corners[CurrencyMesh.TOPRIGHTBACK] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, 1, -1));
                 corners[CurrencyMesh.TOPRIGHTFRONT] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, 1, 1));
 
-                CurrencyMesh newSuperCube = new CurrencyMesh(CurrencyMesh.genSurfaces(corners), "SuperCube_" + App.meshCollisions.size()) {
+                CurrencyMesh newSuperCube = new CurrencyMesh(CurrencyMesh.genSurfaces(corners), "SuperCube_" + App.player.meshes.size()) {
 
                     @Override
                     public void onClick(Vector2f uv) {
@@ -1072,10 +1072,12 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
             }
             else if (App.surfaceCollisions.containsKey(hitGeom)){
             App.surfaceCollisions.get(hitGeom).onClick(new Vector2f(u, v));
-            } else if (App.meshCollisions.containsKey(hitGeom)){
+            } 
+            else if (App.meshCollisions.containsKey(hitGeom)){
             App.meshCollisions.get(hitGeom).onClick(new Vector2f(u, v));
 
-            } else if (App.playerCollisions.containsKey(hitGeom)) {
+            } 
+            else if (App.playerCollisions.containsKey(hitGeom)) {
                 App.playerCollisions.get(hitGeom).onClick(new Vector2f(u, v));
 
             }
@@ -1085,7 +1087,8 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
             }
             else if (App.surfaceCollisions.containsKey(hitGeom)) {
                 App.surfaceCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
-            } else if (App.meshCollisions.containsKey(hitGeom)) {
+            } 
+            else if (App.meshCollisions.containsKey(hitGeom)) {
                 App.meshCollisions.get(hitGeom).onDrag(new Vector2f(u, v));
 
             } else if (App.playerCollisions.containsKey(hitGeom)) {
