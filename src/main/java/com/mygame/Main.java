@@ -433,7 +433,10 @@ public class Main extends SimpleApplication {
             public void onClick(Vector2f uv){
             
                 //App.selectMode(Mode.MESH);
-                System.out.println("Mesh Things");
+                //System.out.println("Mesh Things");
+                for (MarkerGeometry m: App.selectedMarkerGeometries){
+                 
+                }
             }
         });
         App.docs.get("mesh").registerWord("ROW");

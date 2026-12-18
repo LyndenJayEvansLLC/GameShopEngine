@@ -31,6 +31,11 @@ public class CurrencyMesh {
     public static final int TOP = 4;
     public static final int BOTTOM = 5;
     
+    public static final int[] rowFront = new int[]{FRONT, RIGHT, BACK, LEFT};
+    public static final int[] rowTop = new int[]{TOP, RIGHT, BOTTOM, LEFT};
+    public static final int[] columnFront = new int[]{FRONT, TOP, BACK, BOTTOM};
+    public static final int[] columnRight = new int[]{RIGHT, TOP, LEFT, BOTTOM};
+
       
     public static final int BOTTOMRIGHTBACK = 0;
                 
