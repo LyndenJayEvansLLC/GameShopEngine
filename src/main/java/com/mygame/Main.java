@@ -74,7 +74,7 @@ public class Main extends SimpleApplication {
     public static void main(String[] args) {
         AppSettings settings = new AppSettings(true);
         settings.setResolution(700, 400);
-        settings.setFullscreen(false); // false = windowed (default), true = fullscreen
+        settings.setFullscreen(true); // false = windowed (default), true = fullscreen
         settings.setTitle("My Game");
 
         Main app = new Main();
@@ -332,6 +332,10 @@ public class Main extends SimpleApplication {
                 };
                 
                 App.player.addCurrencyMesh(newSuperCube);
+                for (CurrencyMesh c : App.player.meshes.sequencedValues()) {
+
+                    c.hideMarkerGeometries();
+                }
                 App.player.bake();
                 App.player.genMarkerGeometries();
                 if (App.mode == Mode.MESH) {

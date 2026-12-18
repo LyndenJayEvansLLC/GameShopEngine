@@ -56,7 +56,6 @@ public class GameShopPlayer{
 //             vertices[i] 
 //         }
 
-        mesh = new Mesh();
         
         initGameShopPlayer();
     }
@@ -189,6 +188,8 @@ public class GameShopPlayer{
 //       
 //    }
     public void initGameShopPlayer() {
+        
+        mesh = new Mesh();
         int tileSize = 16;
         int atlasSize = 256;
         int gridCount = atlasSize / tileSize; // 16 cells per row/column

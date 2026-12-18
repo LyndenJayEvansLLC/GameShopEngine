@@ -43,6 +43,7 @@ public class App {
         App.buttons = new HashMap<>();
         App.docs = new HashMap<>();
         App.crossHairNode = new Node("CrossHairNode");
+        //App.crossHairNode.move(0, 0, -10);
         App.pivotNode = new Node("PivotNode");
         App.pivotNode.move(0, 0, 10);
         
