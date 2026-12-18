@@ -34,6 +34,9 @@ public class App {
     public static float analogTPF;
     
     public static HashSet<String> clickNames;
+    public static MoveMode moveMode;
+    
+    public static HashSet<MarkerGeometry> selectedMarkerGeometries;
     //public static HashMap<Geometry, GameShopDoc> docs;
     
     //public static FontMaker fontMaker;
@@ -56,6 +59,7 @@ public class App {
         App.markerCollisions = new HashMap<>();
         
         App.clickNames = new HashSet<>();
+        App.selectedMarkerGeometries = new HashSet<>();
 //        App.selectMode(Mode.CREATE);
        // App.docs = new HashMap<>();
       //  App.fontMaker = new FontMaker();

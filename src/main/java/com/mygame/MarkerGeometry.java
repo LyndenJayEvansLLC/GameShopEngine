@@ -8,6 +8,7 @@ import com.jme3.material.Material;
 import com.jme3.material.RenderState;
 import com.jme3.math.ColorRGBA;
 import com.jme3.math.Vector2f;
+import com.jme3.math.Vector3f;
 import com.jme3.renderer.queue.RenderQueue;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
@@ -137,12 +138,14 @@ public class MarkerGeometry {
     
         mat.setColor("Color", ColorRGBA.Black);
         isSelected = true;
+        App.selectedMarkerGeometries.add(this);
     }
     
     public void deselect(){
     
         mat.setColor("Color", ColorRGBA.White);
         isSelected = false;
+        App.selectedMarkerGeometries.remove(this);
     }
     
     public void toggleSelect(){
@@ -158,6 +161,17 @@ public class MarkerGeometry {
         }
         
        
+    }
+    
+    public void move(float x, float y, float z){
+    
+        for (CurrencySurface s: controlPointList.sequencedKeySet()){
+            
+             
+            s.controlPoints[controlPointList.get(s)] = new Vector3f(s.controlPoints[controlPointList.get(s)]).add(new Vector3f(x,y,z));
+            s.bake(false);
+        }
+        markerGeom.move(x, y, z);
     }
      
 }

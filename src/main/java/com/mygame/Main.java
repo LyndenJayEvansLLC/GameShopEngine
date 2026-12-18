@@ -106,6 +106,7 @@ public class Main extends SimpleApplication {
                    
                        App.clickNames.remove(name);
                    }
+                   App.player.bake();
             }
         }
     };
@@ -161,7 +162,7 @@ public class Main extends SimpleApplication {
         inputManager.addListener(clickAnalogListener, "ClickMesh");
         
         inputManager.addMapping("Shift", new KeyTrigger(KeyInput.KEY_LSHIFT));
-       inputManager.addListener(clickActionListener, "Shift");
+        inputManager.addListener(clickActionListener, "Shift");
 
         inputManager.addListener(clickAnalogListener, "Shift");
         //System.out.println("DeCasteljaus " + CurrencySurface.deCasteljaus(new Vector3f[]{new Vector3f(0,0,0), new Vector3f(1,0,0), new Vector3f(2,2,0), new Vector3f(3,1,0)}, 0.5f));
@@ -517,7 +518,8 @@ public class Main extends SimpleApplication {
             public void onClick(Vector2f uv){
             
                 //App.selectMode(Mode.MESH);
-                System.out.println("Mesh Things");
+                //System.out.println("Mesh Things");
+                App.moveMode = MoveMode.X;
             }
         });
         App.docs.get("mesh").registerWord("X");
@@ -531,7 +533,8 @@ public class Main extends SimpleApplication {
             public void onClick(Vector2f uv){
             
                 //App.selectMode(Mode.MESH);
-                System.out.println("Mesh Things");
+//                System.out.println("Mesh Things");
+                App.moveMode = MoveMode.Y;
             }
         });
         App.docs.get("mesh").registerWord("Y");
@@ -545,7 +548,8 @@ public class Main extends SimpleApplication {
             public void onClick(Vector2f uv){
             
                 //App.selectMode(Mode.MESH);
-                System.out.println("Mesh Things");
+//                System.out.println("Mesh Things");
+                App.moveMode = MoveMode.Z;
             }
         });
         App.docs.get("mesh").registerWord("Z");
@@ -1123,13 +1127,49 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
 
    
     }
+    
+    public void shiftClick(){
+    
+        //Vector2f click2d = inputManager.getCursorPosition();
+
+        if (App.moveMode == MoveMode.X){
+        
+            if (cursorDerivative.x != 0){
+            
+                for (MarkerGeometry m: App.selectedMarkerGeometries){
+                
+                    m.move(cursorDerivative.x, 0, 0);
+                }
+            }  
+        }
+    }
 
     
     float tpf = 0;
+    public Vector2f previousCursorPosition = null;
+    public Vector2f cursorDerivative;
     @Override
     public void simpleUpdate(float tpf) {
         
         this.tpf += tpf;
+        
+        Vector2f current = inputManager.getCursorPosition();
+
+        if (previousCursorPosition == null) {
+            previousCursorPosition = current.clone(); // Avoids initial spike
+        }
+        
+        cursorDerivative = current.subtract(previousCursorPosition);
+
+//        cursorDx = current.x - prevCursorPos.x;
+//        cursorDy = current.y - prevCursorPos.y;
+
+        // Optional: true derivative (pixels per second)
+//        float velX = (tpf > 0f) ? cursorDx / tpf : 0f;
+//        float velY = (tpf > 0f) ? cursorDy / tpf : 0f;
+
+        // Always clone() because jME3 may reuse the returned Vector2f instance
+        previousCursorPosition.set(current);
         
         if (this.tpf > 0.25f){
         if (isHoldingClick){
@@ -1172,6 +1212,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         if (App.clickNames.contains("ClickMesh") && App.clickNames.contains("Shift")) {
 
             System.out.println("Pressing Shift");
+            shiftClick();
            // pickMeshAtCursor(true);
         }
         
