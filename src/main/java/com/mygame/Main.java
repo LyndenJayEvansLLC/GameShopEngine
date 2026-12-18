@@ -74,7 +74,7 @@ public class Main extends SimpleApplication {
     public static void main(String[] args) {
         AppSettings settings = new AppSettings(true);
         settings.setResolution(700, 400);
-        settings.setFullscreen(true); // false = windowed (default), true = fullscreen
+        settings.setFullscreen(false); // false = windowed (default), true = fullscreen
         settings.setTitle("My Game");
 
         Main app = new Main();
@@ -338,7 +338,7 @@ public class Main extends SimpleApplication {
                 }
                 App.player.bake();
                 App.player.genMarkerGeometries();
-                if (App.mode == Mode.MESH) {
+                if (App.mode == Mode.CREATE) {
                     App.selectMesh(newSuperCube);
                 }
                   
