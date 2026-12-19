@@ -500,111 +500,187 @@ public void hideMarkerGeometries() {
     }
         
     
-    public void selectRow(){
-    
-        if (App.currentMarkerGeometry.cMesh == this){
-        
-            CurrencySurface currentSurface = App.currentMarkerGeometry.controlPointList.keySet().toArray(new CurrencySurface[0])[0];
-            
-            int side = 0;
-            for (int i = 0; i < 6; i++){
-            
-                if (currentSurface.equals(this.surfaces[i])){
-                side = i;
-                }
-            }
-            System.out.println("It Is The Same");
-            int controlPointNumber =  App.currentMarkerGeometry.controlPointList.get(currentSurface);
-               
-           
-            if (App.currentMarkerGeometry.controlPointList.size() == 1){
-            
-                int[] sides = new int[4];
-                if (side == TOP || side == BOTTOM) {
-
-                    sides = rowTop;
-                    selectionMode = MarkerGeometrySelectionMode.ROWTOP;
-                } else {
-                    sides = rowFront;
-                    selectionMode = MarkerGeometrySelectionMode.ROWFRONT;
-
-                }
-                
-//                int startingSide = 0;
-//                for (int i = 0; i < 4; i++){
-//                
-//                    if(sides[i] == side){
-//                    
-//                        startingSide = sides[i];
-//                    }
+//    public void selectRow(){
+//    
+//        if (App.currentMarkerGeometry.cMesh == this){
+//        
+//            CurrencySurface currentSurface = App.currentMarkerGeometry.controlPointList.keySet().toArray(new CurrencySurface[0])[0];
+//            
+//            int side = 0;
+//            for (int i = 0; i < 6; i++){
+//            
+//                if (currentSurface.equals(this.surfaces[i])){
+//                side = i;
 //                }
-                
-                for (MarkerGeometry m: markerGeometries){
-                
-                    if (m.controlPointList.keySet().toArray(new CurrencySurface[0])[0].equals(currentSurface)){
-                    //for (CurrencySurface s: m.controlPointList.sequencedKeySet()){
-                     
-                        //if (selectionMode == MarkerGeometrySelectionMode.ROWFRONT){
-                        int mControlPointNumber =  m.controlPointList.get(currentSurface);
+//            }
+//            System.out.println("It Is The Same");
+//            int controlPointNumber =  App.currentMarkerGeometry.controlPointList.get(currentSurface);
+//               
+//           
+//            if (App.currentMarkerGeometry.controlPointList.size() == 1){
+//            
+//                int[] sides = new int[4];
+//                if (side == TOP || side == BOTTOM) {
+//
+//                    sides = rowTop;
+//                    selectionMode = MarkerGeometrySelectionMode.ROWTOP;
+//                } else {
+//                    sides = rowFront;
+//                    selectionMode = MarkerGeometrySelectionMode.ROWFRONT;
+//
+//                }
+//                
+////                int startingSide = 0;
+////                for (int i = 0; i < 4; i++){
+////                
+////                    if(sides[i] == side){
+////                    
+////                        startingSide = sides[i];
+////                    }
+////                }
+//                
+//                for (MarkerGeometry m: markerGeometries){
+//                
+//                    if (m.controlPointList.keySet().toArray(new CurrencySurface[0])[0].equals(currentSurface)){
+//                    //for (CurrencySurface s: m.controlPointList.sequencedKeySet()){
+//                     
+//                        //if (selectionMode == MarkerGeometrySelectionMode.ROWFRONT){
+//                        int mControlPointNumber =  m.controlPointList.get(currentSurface);
+//
+//                        HashSet<Integer> numbers = new HashSet<>();
+//                        
+//                        for (int i = 0; i < 5; i++){
+//                        
+//                            int currentNumber = (controlPointNumber - (controlPointNumber % 5)) + i;
+//                             
+//                            numbers.add(currentNumber);
+//                            
+//                        }
+//                        
+//                        if (numbers.contains(mControlPointNumber)){
+//                        
+//                            m.select();
+//                        }
+//                      
+//                        
+//                    } else {
+//                        
+//                        if (selectionMode == MarkerGeometrySelectionMode.ROWFRONT){
+//                        
+//                           if (hasSide(side, sides)){
+//                           
+//                               
+//                           }
+//                            
+//                        }
+//                    
+//                    }
+//                    //}
+//                }
+//                
+//            } else if (App.currentMarkerGeometry.controlPointList.size() == 2) {
+//
+//            } else if (App.currentMarkerGeometry.controlPointList.size() == 3) {
+//
+//            }
+//        }
+//    }
+//    
+//    public void selectColumn(){
+//    
+//    }
+    
+//    public boolean hasSide(int side, int[] sides){
+//    
+//        for (int s: sides){
+//        
+//            if (s == side){
+//            
+//                return true;
+//            }
+//        }
+//        
+//        return false;
+//    }
+//    
+//    public int getSide(){
+//    
+//        return 0;
+//    }
+    
+    public void selectRow() {
+        selectLoop(true);
+    }
 
-                        HashSet<Integer> numbers = new HashSet<>();
-                        
-                        for (int i = 0; i < 5; i++){
-                        
-                            int currentNumber = (controlPointNumber - (controlPointNumber % 5)) + i;
-                             
-                            numbers.add(currentNumber);
-                            
-                        }
-                        
-                        if (numbers.contains(mControlPointNumber)){
-                        
-                            m.select();
-                        }
-                      
-                        
-                    } else {
-                        
-                        if (selectionMode == MarkerGeometrySelectionMode.ROWFRONT){
-                        
-                           if (hasSide(side, sides)){
-                           
-                               
-                           }
-                            
-                        }
-                    
-                    }
-                    //}
+    public void selectColumn() {
+        selectLoop(false);
+    }
+
+    private void selectLoop(boolean isRow) {
+        if (App.currentMarkerGeometry == null || App.currentMarkerGeometry.cMesh != this) {
+            return;
+        }
+
+        MarkerGeometry anchor = App.currentMarkerGeometry;
+        int gridSize = 5; // Confirm against CurrencySurface control point count
+
+        // Collect all (side, cpIndex) pairs belonging to the anchor marker (handles edges & corners)
+        ArrayList<int[]> anchorRefs = new ArrayList<>();
+        for (int side = 0; side < surfaces.length; side++) {
+            Integer cp = anchor.controlPointList.get(surfaces[side]);
+            if (cp != null) {
+                anchorRefs.add(new int[]{side, cp});
+            }
+        }
+        if (anchorRefs.isEmpty()) {
+            return;
+        }
+
+        int primarySide = anchorRefs.get(0)[0];
+        int primaryCp = anchorRefs.get(0)[1];
+        int anchorRow = primaryCp / gridSize;
+        int anchorCol = primaryCp % gridSize;
+
+        int[] ring;
+        if (isRow) {
+            ring = (primarySide == TOP || primarySide == BOTTOM) ? rowTop : rowFront;
+            selectionMode = (primarySide == TOP || primarySide == BOTTOM)
+                    ? MarkerGeometrySelectionMode.ROWTOP
+                    : MarkerGeometrySelectionMode.ROWFRONT;
+        } else {
+            ring = (primarySide == LEFT || primarySide == RIGHT) ? columnRight : columnFront;
+            selectionMode = (primarySide == LEFT || primarySide == RIGHT)
+                    ? MarkerGeometrySelectionMode.COLUMNRIGHT
+                    : MarkerGeometrySelectionMode.COLUMNFRONT;
+        }
+
+        HashSet<Integer> ringSet = new HashSet<>();
+        for (int s : ring) {
+            ringSet.add(s);
+        }
+
+        for (MarkerGeometry m : markerGeometries) {
+            if (m == null || m.controlPointList == null) {
+                continue;
+            }
+            for (int side = 0; side < surfaces.length; side++) {
+                if (!ringSet.contains(side)) {
+                    continue;
                 }
-                
-            } else if (App.currentMarkerGeometry.controlPointList.size() == 2) {
+                Integer cp = m.controlPointList.get(surfaces[side]);
+                if (cp == null) {
+                    continue;
+                }
+                int r = cp / gridSize;
+                int c = cp % gridSize;
 
-            } else if (App.currentMarkerGeometry.controlPointList.size() == 3) {
-
+                // Base wrap-around match; refine per-edge axis flips once your edge/corner rule is set
+                boolean matches = isRow ? (r == anchorRow) : (c == anchorCol);
+                if (matches) {
+                    m.select();
+                    break;
+                }
             }
         }
-    }
-    
-    public void selectColumn(){
-    
-    }
-    
-    public boolean hasSide(int side, int[] sides){
-    
-        for (int s: sides){
-        
-            if (s == side){
-            
-                return true;
-            }
-        }
-        
-        return false;
-    }
-    
-    public int getSide(){
-    
-        return 0;
     }
 }
