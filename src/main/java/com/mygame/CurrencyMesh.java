@@ -552,8 +552,6 @@ public void hideMarkerGeometries() {
                         for (int i = 0; i < 5; i++){
                         
                             int currentNumber = (controlPointNumber - (controlPointNumber % 5)) + i;
-                            
-                            
                              
                             numbers.add(currentNumber);
                             
@@ -563,15 +561,18 @@ public void hideMarkerGeometries() {
                         
                             m.select();
                         }
-                        
-                         
-                        
-                             
-//                        } else if (selectionMode == MarkerGeometrySelectionMode.ROWTOP){
-//                        
-//                        }
+                      
                         
                     } else {
+                        
+                        if (selectionMode == MarkerGeometrySelectionMode.ROWFRONT){
+                        
+                           if (hasSide(side, sides)){
+                           
+                               
+                           }
+                            
+                        }
                     
                     }
                     //}
@@ -589,5 +590,21 @@ public void hideMarkerGeometries() {
     
     }
     
+    public boolean hasSide(int side, int[] sides){
     
+        for (int s: sides){
+        
+            if (s == side){
+            
+                return true;
+            }
+        }
+        
+        return false;
+    }
+    
+    public int getSide(){
+    
+        return 0;
+    }
 }
