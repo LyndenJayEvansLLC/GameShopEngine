@@ -683,4 +683,12 @@ public void hideMarkerGeometries() {
             }
         }
     }
+    
+    public void selectAll(){
+    
+        for (MarkerGeometry m: markerGeometries){
+        
+            m.select();
+        }
+    }
 }

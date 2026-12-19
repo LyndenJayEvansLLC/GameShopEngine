@@ -466,7 +466,8 @@ public class Main extends SimpleApplication {
             public void onClick(Vector2f uv){
             
                 //App.selectMode(Mode.MESH);
-                System.out.println("Mesh Things");
+                //System.out.println("Mesh Things");
+                App.selectedMesh.selectAll();
             }
         });
         App.docs.get("mesh").registerWord("ALL");
@@ -479,8 +480,9 @@ public class Main extends SimpleApplication {
             @Override
             public void onClick(Vector2f uv){
             
+                
                 //App.selectMode(Mode.MESH);
-                System.out.println("Mesh Things");
+                //System.out.println("Mesh Things");
             }
         });
         App.docs.get("mesh").registerWord("CIRCLE");
