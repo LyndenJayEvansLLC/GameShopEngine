@@ -434,9 +434,11 @@ public class Main extends SimpleApplication {
             
                 //App.selectMode(Mode.MESH);
                 //System.out.println("Mesh Things");
-                for (MarkerGeometry m: App.selectedMarkerGeometries){
-                 
-                }
+//                for (MarkerGeometry m: App.selectedMarkerGeometries){
+//                 
+//                }
+
+                  App.selectedMesh.selectRow();
             }
         });
         App.docs.get("mesh").registerWord("ROW");

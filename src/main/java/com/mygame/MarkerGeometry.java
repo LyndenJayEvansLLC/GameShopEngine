@@ -129,6 +129,8 @@ public class MarkerGeometry {
         System.out.println("A Drag");
         if (App.mode == Mode.MESH) {
            if (!App.clickNames.contains("ClickMesh")){
+               
+              
             toggleSelect();
             }
         }
@@ -141,6 +143,8 @@ public class MarkerGeometry {
         mat.setColor("Color", ColorRGBA.Black);
         isSelected = true;
         App.selectedMarkerGeometries.add(this);
+        
+        App.currentMarkerGeometry = this;
     }
     
     public void deselect(){
@@ -148,6 +152,11 @@ public class MarkerGeometry {
         mat.setColor("Color", ColorRGBA.White);
         isSelected = false;
         App.selectedMarkerGeometries.remove(this);
+        for (MarkerGeometry mg: App.selectedMarkerGeometries){
+        
+            App.currentMarkerGeometry = mg;
+        } 
+        
     }
     
     public void toggleSelect(){

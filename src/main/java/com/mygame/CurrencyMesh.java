@@ -7,6 +7,7 @@ package com.mygame;
 import com.jme3.material.Material;
 import com.jme3.material.RenderState;
 import com.jme3.math.ColorRGBA;
+import com.jme3.math.FastMath;
 import com.jme3.math.Vector2f;
 import com.jme3.math.Vector3f;
 import com.jme3.renderer.queue.RenderQueue;
@@ -17,6 +18,7 @@ import com.jme3.util.BufferUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 
 /**
  *
@@ -69,6 +71,8 @@ public class CurrencyMesh {
     public Geometry geom;
     
     public MarkerGeometry[] markerGeometries;
+    
+    public MarkerGeometrySelectionMode selectionMode;
     
     public CurrencyMesh(CurrencySurface[] surfaces, String address){
         
@@ -495,6 +499,95 @@ public void hideMarkerGeometries() {
         }
     }
         
+    
+    public void selectRow(){
+    
+        if (App.currentMarkerGeometry.cMesh == this){
+        
+            CurrencySurface currentSurface = App.currentMarkerGeometry.controlPointList.keySet().toArray(new CurrencySurface[0])[0];
+            
+            int side = 0;
+            for (int i = 0; i < 6; i++){
+            
+                if (currentSurface.equals(this.surfaces[i])){
+                side = i;
+                }
+            }
+            System.out.println("It Is The Same");
+            int controlPointNumber =  App.currentMarkerGeometry.controlPointList.get(currentSurface);
+               
+           
+            if (App.currentMarkerGeometry.controlPointList.size() == 1){
+            
+                int[] sides = new int[4];
+                if (side == TOP || side == BOTTOM) {
+
+                    sides = rowTop;
+                    selectionMode = MarkerGeometrySelectionMode.ROWTOP;
+                } else {
+                    sides = rowFront;
+                    selectionMode = MarkerGeometrySelectionMode.ROWFRONT;
+
+                }
+                
+//                int startingSide = 0;
+//                for (int i = 0; i < 4; i++){
+//                
+//                    if(sides[i] == side){
+//                    
+//                        startingSide = sides[i];
+//                    }
+//                }
+                
+                for (MarkerGeometry m: markerGeometries){
+                
+                    if (m.controlPointList.keySet().toArray(new CurrencySurface[0])[0].equals(currentSurface)){
+                    //for (CurrencySurface s: m.controlPointList.sequencedKeySet()){
+                     
+                        //if (selectionMode == MarkerGeometrySelectionMode.ROWFRONT){
+                        int mControlPointNumber =  m.controlPointList.get(currentSurface);
+
+                        HashSet<Integer> numbers = new HashSet<>();
+                        
+                        for (int i = 0; i < 5; i++){
+                        
+                            int currentNumber = (controlPointNumber - (controlPointNumber % 5)) + i;
+                            
+                            
+                             
+                            numbers.add(currentNumber);
+                            
+                        }
+                        
+                        if (numbers.contains(mControlPointNumber)){
+                        
+                            m.select();
+                        }
+                        
+                         
+                        
+                             
+//                        } else if (selectionMode == MarkerGeometrySelectionMode.ROWTOP){
+//                        
+//                        }
+                        
+                    } else {
+                    
+                    }
+                    //}
+                }
+                
+            } else if (App.currentMarkerGeometry.controlPointList.size() == 2) {
+
+            } else if (App.currentMarkerGeometry.controlPointList.size() == 3) {
+
+            }
+        }
+    }
+    
+    public void selectColumn(){
+    
+    }
     
     
 }

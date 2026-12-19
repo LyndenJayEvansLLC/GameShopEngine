@@ -40,6 +40,7 @@ public class App {
     //public static HashMap<Geometry, GameShopDoc> docs;
     
     //public static FontMaker fontMaker;
+    public static MarkerGeometry currentMarkerGeometry;
     
     public App(SimpleApplication app){
         
@@ -130,5 +131,14 @@ public class App {
 
     }
     
+    public static boolean range(float input, float a, float b){
+    
+        if (input >= a || input <= b){
+        
+            return true;
+        }
+        
+        return false;
+    }
     
 }
