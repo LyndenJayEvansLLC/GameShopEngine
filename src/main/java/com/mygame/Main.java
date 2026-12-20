@@ -480,6 +480,9 @@ public class Main extends SimpleApplication {
             @Override
             public void onClick(Vector2f uv){
             
+                if (App.selectedMarkerGeometries.size() == 16){
+                
+                }
                 
                 //App.selectMode(Mode.MESH);
                 //System.out.println("Mesh Things");
@@ -495,8 +498,11 @@ public class Main extends SimpleApplication {
             @Override
             public void onClick(Vector2f uv){
             
+                if (App.selectedMarkerGeometries.size() == 98) {
+
+                }
                 //App.selectMode(Mode.MESH);
-                System.out.println("Mesh Things");
+                //System.out.println("Mesh Things");
             }
         });
         App.docs.get("mesh").registerWord("SPHERE");

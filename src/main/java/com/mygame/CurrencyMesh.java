@@ -130,6 +130,7 @@ public class CurrencyMesh {
                 }
             }
         }
+        
 
         return tempMarkerGeometry.toArray(new MarkerGeometry[0]);
     }

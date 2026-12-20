@@ -1439,38 +1439,38 @@ public class CurrencySurface {
         return temp.get(count - 2).get(0);
     }
     
-    public Vector3f surface(float u, float v){
-//        
-//        //Add Cells
-//        
-//        int startControlPoint = (int)((float)u * 4) + ((int)(((float)v * 4)) * 5); 
-//        
-//        System.out.println("u " + u + "v " + v);
-//        System.out.println("start: " + startControlPoint);
-//        
-//        
-//        ArrayList<Vector3f> rowU = new ArrayList<>();
-//        ArrayList<Vector3f> columnV = new ArrayList<>();
-//        
-//        rowU.add(deCasteljaus(new Vector3f[]{controlPoints[0],controlPoints[1],controlPoints[2],controlPoints[3],controlPoints[4]}, u));
-//        
-//        columnV.add(deCasteljaus(new Vector3f[]{controlPoints[0],controlPoints[5],controlPoints[10],controlPoints[15],controlPoints[20]}, v));
-//        
-//        return new Vector3f(u,v,0f);
-
-
-        int rows = 5;
-        Vector3f[] intermediaries = new Vector3f[rows];
-        
-        for (int i = 0; i < rows; i++) {
-            intermediaries[i] = deCasteljaus(getColumn(i), v);
-        }
+//    public Vector3f surface(float u, float v){
+////        
+////        //Add Cells
+////        
+////        int startControlPoint = (int)((float)u * 4) + ((int)(((float)v * 4)) * 5); 
+////        
+////        System.out.println("u " + u + "v " + v);
+////        System.out.println("start: " + startControlPoint);
+////        
+////        
+////        ArrayList<Vector3f> rowU = new ArrayList<>();
+////        ArrayList<Vector3f> columnV = new ArrayList<>();
+////        
+////        rowU.add(deCasteljaus(new Vector3f[]{controlPoints[0],controlPoints[1],controlPoints[2],controlPoints[3],controlPoints[4]}, u));
+////        
+////        columnV.add(deCasteljaus(new Vector3f[]{controlPoints[0],controlPoints[5],controlPoints[10],controlPoints[15],controlPoints[20]}, v));
+////        
+////        return new Vector3f(u,v,0f);
 //
-        return deCasteljaus(intermediaries, u);
-        
-         
-    
-    }
+//
+//        int rows = 5;
+//        Vector3f[] intermediaries = new Vector3f[rows];
+//        
+//        for (int i = 0; i < rows; i++) {
+//            intermediaries[i] = deCasteljaus(getColumn(i), v);
+//        }
+////
+//        return deCasteljaus(intermediaries, u);
+//        
+//         
+//    
+//    }
     
     public Vector3f[] getColumn(int index){
     
@@ -1482,6 +1482,103 @@ public class CurrencySurface {
         
         return new Vector3f[]{a, b, c, d, e};
          
+    }
+    
+    // Inside CurrencySurface.java
+    public CurrencyMesh.ShapeMode shapeMode = CurrencyMesh.ShapeMode.NONE;
+
+    public Vector3f surface(float u, float v) {
+        int rows = 5;
+        Vector3f[] intermediaries = new Vector3f[rows];
+
+        for (int i = 0; i < rows; i++) {
+            intermediaries[i] = deCasteljaus(getColumn(i), v);
+        }
+
+        if (shapeMode == CurrencyMesh.ShapeMode.CIRCLE_ROW) {
+            intermediaries = toCircle(intermediaries, u);
+        } else if (shapeMode == CurrencyMesh.ShapeMode.CIRCLE_COLUMN) {
+            intermediaries = toCircle(intermediaries, v);
+        } else if (shapeMode == CurrencyMesh.ShapeMode.SPHERE) {
+            intermediaries = toSphere(intermediaries);
+        }
+
+        return deCasteljaus(intermediaries, u);
+    }
+
+    private Vector3f[] toCircle(Vector3f[] points, float param) {
+        if (points == null || points.length < 2) {
+            return points;
+        }
+
+        Vector3f center = new Vector3f();
+        for (Vector3f p : points) {
+            center.addLocal(p);
+        }
+        center.divideLocal(points.length);
+
+        float avgRadius = 0f;
+        for (Vector3f p : points) {
+            avgRadius += p.distance(center);
+        }
+        avgRadius /= points.length;
+        if (avgRadius < FastMath.FLT_EPSILON) {
+            avgRadius = 0.5f;
+        }
+
+        // Build an orthonormal basis from the span of the points
+        Vector3f tangent = points[points.length - 1].subtract(points[0]);
+        if (tangent.lengthSquared() < FastMath.FLT_EPSILON) {
+            tangent = Vector3f.UNIT_X.clone();
+        } else {
+            tangent.normalizeLocal();
+        }
+
+        Vector3f ref = Math.abs(tangent.y) < 0.9f ? Vector3f.UNIT_Y : Vector3f.UNIT_X;
+        Vector3f normal = tangent.cross(ref).normalizeLocal();
+        Vector3f binormal = tangent.cross(normal).normalizeLocal();
+
+        Vector3f[] circled = new Vector3f[points.length];
+        for (int i = 0; i < points.length; i++) {
+            float angle = FastMath.TWO_PI * ((float) i / points.length) + (param * 0.0001f);
+            Vector3f offset = tangent.mult(FastMath.cos(angle) * avgRadius)
+                    .addLocal(binormal.mult(FastMath.sin(angle) * avgRadius));
+            circled[i] = center.add(offset);
+        }
+        return circled;
+    }
+
+    private Vector3f[] toSphere(Vector3f[] points) {
+        if (points == null || points.length == 0) {
+            return points;
+        }
+
+        Vector3f center = new Vector3f();
+        for (Vector3f p : points) {
+            center.addLocal(p);
+        }
+        center.divideLocal(points.length);
+
+        float avgRadius = 0f;
+        for (Vector3f p : points) {
+            avgRadius += p.distance(center);
+        }
+        avgRadius /= points.length;
+        if (avgRadius < FastMath.FLT_EPSILON) {
+            avgRadius = 0.5f;
+        }
+
+        Vector3f[] spherical = new Vector3f[points.length];
+        for (int i = 0; i < points.length; i++) {
+            Vector3f dir = points[i].subtract(center);
+            if (dir.lengthSquared() < FastMath.FLT_EPSILON) {
+                dir = Vector3f.UNIT_Y.clone();
+            } else {
+                dir.normalizeLocal();
+            }
+            spherical[i] = center.add(dir.mult(avgRadius));
+        }
+        return spherical;
     }
 }
 
