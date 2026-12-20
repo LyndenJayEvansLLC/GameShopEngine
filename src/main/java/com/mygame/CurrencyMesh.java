@@ -692,4 +692,205 @@ public void hideMarkerGeometries() {
             m.select();
         }
     }
+    
+//    public void makeCircle(){
+//    
+//        Vector3f average = new Vector3f();
+//        
+//        for (MarkerGeometry m: App.selectedMarkerGeometries){
+//        
+//            average = average.add(m.markerGeom.getLocalTranslation());
+//        }
+//        
+//        average = average.divide(App.selectedMarkerGeometries.size());
+//        
+//        float averageDistance = 0;
+//        
+//        for (MarkerGeometry m: App.selectedMarkerGeometries){
+//        
+//            averageDistance += (m.markerGeom.getLocalTranslation().distance(average));
+//        }
+//        
+//        averageDistance /= App.selectedMarkerGeometries.size();
+//        
+//        for (MarkerGeometry m : App.selectedMarkerGeometries) {
+//
+//            Vector3f toCenter = m.markerGeom.getLocalTranslation().subtract(average);
+//            
+//            //x ^2 + y ^2 + z ^2 = averageDistance^2;
+//            //Sqrt(x^2 + y^2 + z^2) = averageDistance;
+//            //x = sqrt(averagedistance^2 - y ^2 - z^2)
+//            float x = FastMath.sqrt( FastMath.sqr(averageDistance) - FastMath.sqr(-toCenter.y) - FastMath.sqr(-toCenter.z));
+//            float y = FastMath.sqrt( FastMath.sqr(averageDistance) - FastMath.sqr(-toCenter.x) - FastMath.sqr(-toCenter.z));
+//            float z = FastMath.sqrt( FastMath.sqr(averageDistance) - FastMath.sqr(-toCenter.x) - FastMath.sqr(-toCenter.y));
+//           
+//            
+////            Vector3f averageDistanceSolve = new Vector3f(;
+//            
+//            m.move(-toCenter.x, -toCenter.y, -toCenter.z);
+//            m.move(x, y, z);
+//            //m.move(average.x, averageDistance, averageDistance);
+//            
+//        }
+//    }
+    
+    public void makeCircle() {
+        if (App.selectedMarkerGeometries == null || App.selectedMarkerGeometries.isEmpty()) {
+            return;
+        }
+
+        int count = App.selectedMarkerGeometries.size();
+        Vector3f center = new Vector3f();
+        for (MarkerGeometry m : App.selectedMarkerGeometries) {
+            center.addLocal(m.markerGeom.getLocalTranslation());
+        }
+        center.divideLocal(count);
+
+        // Estimate the best-fit plane normal using the 3x3 covariance matrix (PCA)
+        float xx = 0f, xy = 0f, xz = 0f, yy = 0f, yz = 0f, zz = 0f;
+        for (MarkerGeometry m : App.selectedMarkerGeometries) {
+            Vector3f d = m.markerGeom.getLocalTranslation().subtract(center);
+            xx += d.x * d.x;
+            xy += d.x * d.y;
+            xz += d.x * d.z;
+            yy += d.y * d.y;
+            yz += d.y * d.z;
+            zz += d.z * d.z;
+        }
+
+        Vector3f normal = estimateSmallestEigenvector(xx, xy, xz, yy, yz, zz);
+        if (normal.lengthSquared() < 1e-6f) {
+            normal.set(0f, 1f, 0f);
+        } else {
+            normal.normalizeLocal();
+        }
+
+        // Compute projected in-plane vectors and average radius
+        Vector3f[] radialDirs = new Vector3f[count];
+        float avgRadius = 0f;
+        int i = 0;
+
+        for (MarkerGeometry m : App.selectedMarkerGeometries) {
+            Vector3f offset = m.markerGeom.getLocalTranslation().subtract(center);
+            // Project onto plane: offset - normal * dot(offset, normal)
+            Vector3f inPlane = offset.subtract(normal.mult(offset.dot(normal)));
+            float dist = inPlane.length();
+
+            if (dist < 1e-5f) {
+                // Fallback tangent direction if a point sits right on the center axis
+                Vector3f ref = Math.abs(normal.y) < 0.9f ? Vector3f.UNIT_Y : Vector3f.UNIT_X;
+                inPlane = normal.cross(ref).normalizeLocal();
+            } else {
+                inPlane.divideLocal(dist);
+            }
+
+            radialDirs[i++] = inPlane;
+            avgRadius += dist;
+        }
+        avgRadius /= count;
+
+        // Move each marker from its current position to center + normal * h + radial * avgRadius
+        // (Set `keepOutOfPlane = false` if you want all markers strictly coplanar on the circle.)
+        boolean keepOutOfPlane = true;
+        i = 0;
+        for (MarkerGeometry m : App.selectedMarkerGeometries) {
+            Vector3f current = m.markerGeom.getLocalTranslation();
+            Vector3f offset = current.subtract(center);
+            float outOfPlane = keepOutOfPlane ? offset.dot(normal) : 0f;
+
+            Vector3f target = center
+                    .add(normal.mult(outOfPlane))
+                    .add(radialDirs[i].mult(avgRadius));
+
+            Vector3f delta = target.subtract(current);
+            m.move(delta.x, delta.y, delta.z);
+            i++;
+        }
+    }
+
+    private Vector3f estimateSmallestEigenvector(
+            float xx, float xy, float xz,
+            float yy, float yz, float zz) {
+        // Power-iteration / inverse-style candidate axes from covariance rows
+        Vector3f c0 = new Vector3f(xx, xy, xz);
+        Vector3f c1 = new Vector3f(xy, yy, yz);
+        Vector3f c2 = new Vector3f(xz, yz, zz);
+
+        // Cross products of covariance rows approximate the normal to the dominant plane
+        Vector3f n01 = c0.cross(c1);
+        Vector3f n12 = c1.cross(c2);
+        Vector3f n02 = c0.cross(c2);
+
+        Vector3f best = n01;
+        if (n12.lengthSquared() > best.lengthSquared()) {
+            best = n12;
+        }
+        if (n02.lengthSquared() > best.lengthSquared()) {
+            best = n02;
+        }
+
+        if (best.lengthSquared() < 1e-8f) {
+            // Jacobi-lite fallback for near-degenerate matrices
+            float[][] a = {
+                {xx, xy, xz},
+                {xy, yy, yz},
+                {xz, yz, zz}
+            };
+            float[][] v = {
+                {1f, 0f, 0f},
+                {0f, 1f, 0f},
+                {0f, 0f, 1f}
+            };
+            for (int iter = 0; iter < 12; iter++) {
+                int p = 0, q = 1;
+                if (Math.abs(a[0][2]) > Math.abs(a[p][q])) {
+                    p = 0;
+                    q = 2;
+                }
+                if (Math.abs(a[1][2]) > Math.abs(a[p][q])) {
+                    p = 1;
+                    q = 2;
+                }
+                if (Math.abs(a[p][q]) < 1e-6f) {
+                    break;
+                }
+
+                float tau = (a[q][q] - a[p][p]) / (2f * a[p][q]);
+                float t = (tau >= 0f)
+                        ? (1f / (tau + FastMath.sqrt(1f + tau * tau)))
+                        : (-1f / (-tau + FastMath.sqrt(1f + tau * tau)));
+                float c = 1f / FastMath.sqrt(1f + t * t);
+                float s = t * c;
+
+                float app = a[p][p], aqq = a[q][q], apq = a[p][q];
+                a[p][p] = app - t * apq;
+                a[q][q] = aqq + t * apq;
+                a[p][q] = a[q][p] = 0f;
+                for (int r = 0; r < 3; r++) {
+                    if (r != p && r != q) {
+                        float arp = a[r][p], arq = a[r][q];
+                        a[r][p] = a[p][r] = c * arp - s * arq;
+                        a[r][q] = a[q][r] = s * arp + c * arq;
+                    }
+                    float vrp = v[r][p], vrq = v[r][q];
+                    v[r][p] = c * vrp - s * vrq;
+                    v[r][q] = s * vrp + c * vrq;
+                }
+            }
+            int minIdx = 0;
+            float minVal = a[0][0];
+            for (int k = 1; k < 3; k++) {
+                if (a[k][k] < minVal) {
+                    minVal = a[k][k];
+                    minIdx = k;
+                }
+            }
+            return new Vector3f(v[0][minIdx], v[1][minIdx], v[2][minIdx]);
+        }
+        return best;
+    }
+    
+    public void makeSphere(){
+    
+    }
 }

@@ -277,6 +277,7 @@ public class GameShopPlayer{
     
     public void bake(){
         
+        initGameShopPlayer();
         // In GameShopPlayer.bake()
         if (this.geom != null) {
             App.app.getRootNode().detachChild(this.geom);

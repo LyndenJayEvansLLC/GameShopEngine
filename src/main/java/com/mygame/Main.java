@@ -480,9 +480,12 @@ public class Main extends SimpleApplication {
             @Override
             public void onClick(Vector2f uv){
             
-                if (App.selectedMarkerGeometries.size() == 16){
+               // if (App.selectedMarkerGeometries.size() == 16){
                 
-                }
+               System.out.println("Circle");
+                    App.selectedMesh.makeCircle();
+                    App.player.bake();
+                //}
                 
                 //App.selectMode(Mode.MESH);
                 //System.out.println("Mesh Things");
