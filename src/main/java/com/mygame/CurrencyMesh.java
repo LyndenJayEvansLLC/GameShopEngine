@@ -17,8 +17,21 @@ import com.jme3.scene.VertexBuffer;
 import com.jme3.util.BufferUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.mygame.App;
+import com.mygame.MarkerGeometry;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -968,4 +981,199 @@ public void hideMarkerGeometries() {
             i++;
         }
     }
+    
+  
+
+  
+
+public static class SideCompletion {
+
+        public final int side;
+        public final int minRow;
+        public final int maxRow;
+        public final int minCol;
+        public final int maxCol;
+        public final int totalInRange;
+        public final int newlySelected;
+        public final int alreadySelected;
+        public final boolean wrappedEdge;
+
+        public SideCompletion(
+                int side,
+                int minRow, int maxRow,
+                int minCol, int maxCol,
+                int totalInRange,
+                int newlySelected,
+                int alreadySelected,
+                boolean wrappedEdge) {
+            this.side = side;
+            this.minRow = minRow;
+            this.maxRow = maxRow;
+            this.minCol = minCol;
+            this.maxCol = maxCol;
+            this.totalInRange = totalInRange;
+            this.newlySelected = newlySelected;
+            this.alreadySelected = alreadySelected;
+            this.wrappedEdge = wrappedEdge;
+        }
+
+        public float getCompletionRatio() {
+            return totalInRange == 0 ? 1f : (float) (alreadySelected + newlySelected) / totalInRange;
+        }
+    }
+
+    /**
+     * Selects ranges using the currently selected markers in
+     * App.selectedMarkerGeometries. Groups anchors by side so 1-side and 2-side
+     * selections behave consistently, loops edges across rings, and returns a
+     * completion summary per side.
+     */
+    public Map<Integer, SideCompletion> selectRange() {
+        return selectRange(Arrays.asList(App.selectedMarkerGeometries.toArray(new MarkerGeometry[0])), 5, true);
+    }
+
+    public Map<Integer, SideCompletion> selectRange(
+            List<MarkerGeometry> anchors,
+            int gridSize,
+            boolean loopEdges) {
+        if (anchors == null || anchors.isEmpty() || markerGeometries == null || surfaces == null) {
+            return Collections.emptyMap();
+        }
+
+        // 1. Collect (row, col) bounds per side from the selected/anchor markers
+        Map<Integer, int[]> boundsBySide = new LinkedHashMap<>();
+        for (MarkerGeometry anchor : anchors) {
+            if (anchor == null || anchor.cMesh != this || anchor.controlPointList == null) {
+                continue;
+            }
+            for (int side = 0; side < surfaces.length; side++) {
+                CurrencySurface surf = surfaces[side];
+                if (surf == null) {
+                    continue;
+                }
+                Integer cp = anchor.controlPointList.get(surf);
+                if (cp == null) {
+                    continue;
+                }
+                int r = cp / gridSize;
+                int c = cp % gridSize;
+                int[] b = boundsBySide.get(side);
+                if (b == null) {
+                    // [minRow, maxRow, minCol, maxCol, anchorCount]
+                    boundsBySide.put(side, new int[]{r, r, c, c, 1});
+                } else {
+                    b[0] = Math.min(b[0], r);
+                    b[1] = Math.max(b[1], r);
+                    b[2] = Math.min(b[2], c);
+                    b[3] = Math.max(b[3], c);
+                    b[4]++;
+                }
+            }
+        }
+
+        if (boundsBySide.isEmpty()) {
+            return Collections.emptyMap();
+        }
+
+        // 2. Index existing markers by (side, row, col) for fast lookup & completion counts
+        Map<Long, MarkerGeometry> gridIndex = new HashMap<>();
+        for (MarkerGeometry m : markerGeometries) {
+            if (m == null || m.controlPointList == null) {
+                continue;
+            }
+            for (int side = 0; side < surfaces.length; side++) {
+                CurrencySurface surf = surfaces[side];
+                if (surf == null) {
+                    continue;
+                }
+                Integer cp = m.controlPointList.get(surf);
+                if (cp != null) {
+                    long key = packCell(side, cp / gridSize, cp % gridSize);
+                    gridIndex.putIfAbsent(key, m);
+                }
+            }
+        }
+
+        // 3. Complete each side independently (and optionally loop across its neighbor ring)
+        Map<Integer, SideCompletion> completions = new LinkedHashMap<>();
+        for (Map.Entry<Integer, int[]> entry : boundsBySide.entrySet()) {
+            int side = entry.getKey();
+            int[] b = entry.getValue();
+            int minRow = b[0], maxRow = b[1], minCol = b[2], maxCol = b[3];
+
+            boolean wrapped = false;
+            int totalInRange = 0;
+            int newlySelected = 0;
+            int alreadySelected = 0;
+
+            for (int r = minRow; r <= maxRow; r++) {
+                for (int c = minCol; c <= maxCol; c++) {
+                    int targetSide = side;
+                    int rr = r;
+                    int cc = c;
+
+                    if (loopEdges && (r < 0 || r >= gridSize || c < 0 || c >= gridSize)) {
+                        int[] looped = mapAcrossRing(side, r, c, gridSize);
+                        targetSide = looped[0];
+                        rr = looped[1];
+                        cc = looped[2];
+                        wrapped = true;
+                    } else if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) {
+                        continue;
+                    }
+
+                    totalInRange++;
+                    MarkerGeometry target = gridIndex.get(packCell(targetSide, rr, cc));
+                    if (target == null) {
+                        continue;
+                    }
+
+                    if (App.selectedMarkerGeometries != null && App.selectedMarkerGeometries.contains(target)) {
+                        alreadySelected++;
+                    } else {
+                        target.select();
+                        newlySelected++;
+                    }
+                }
+            }
+
+            completions.put(side, new SideCompletion(
+                    side, minRow, maxRow, minCol, maxCol,
+                    totalInRange, newlySelected, alreadySelected, wrapped
+            ));
+        }
+
+        return completions;
+    }
+
+    private int[] mapAcrossRing(int side, int r, int c, int gridSize) {
+        int[] ring = (side == TOP || side == BOTTOM) ? rowTop : rowFront;
+        int pos = 0;
+        for (int i = 0; i < ring.length; i++) {
+            if (ring[i] == side) {
+                pos = i;
+                break;
+            }
+        }
+
+        int sideShift = 0;
+        if (c >= gridSize) {
+            sideShift = c / gridSize;
+            c = Math.floorMod(c, gridSize);
+        } else if (c < 0) {
+            sideShift = (int) Math.floor((double) c / gridSize);
+            c = Math.floorMod(c, gridSize);
+        }
+
+        int nextSide = ring[Math.floorMod(pos + sideShift, ring.length)];
+        int clampedRow = Math.max(0, Math.min(gridSize - 1, r));
+        return new int[]{nextSide, clampedRow, c};
+    }
+
+    private static long packCell(int side, int row, int col) {
+        return (((long) side & 0xFFL) << 32)
+                | (((long) row & 0xFFFFL) << 16)
+                | ((long) col & 0xFFFFL);
+    }
+
 }

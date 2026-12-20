@@ -516,7 +516,8 @@ public class Main extends SimpleApplication {
             @Override
             public void onClick(Vector2f uv) {
 
-//                if (App.selectedMarkerGeometries.size() == 98) {
+                App.selectedMesh.selectRange();
+ //                if (App.selectedMarkerGeometries.size() == 98) {
 //                    App.selectedMesh.makeSphere();
 //                    App.player.bake();
 //                }
