@@ -480,12 +480,12 @@ public class Main extends SimpleApplication {
             @Override
             public void onClick(Vector2f uv){
             
-               // if (App.selectedMarkerGeometries.size() == 16){
+                if (App.selectedMarkerGeometries.size() == 16){
                 
                System.out.println("Circle");
                     App.selectedMesh.makeCircle();
                     App.player.bake();
-                //}
+                }
                 
                 //App.selectMode(Mode.MESH);
                 //System.out.println("Mesh Things");
@@ -502,7 +502,8 @@ public class Main extends SimpleApplication {
             public void onClick(Vector2f uv){
             
                 if (App.selectedMarkerGeometries.size() == 98) {
-
+                    App.selectedMesh.makeSphere();
+                    App.player.bake();
                 }
                 //App.selectMode(Mode.MESH);
                 //System.out.println("Mesh Things");
@@ -510,6 +511,20 @@ public class Main extends SimpleApplication {
         });
         App.docs.get("mesh").registerWord("SPHERE");
        
+        App.docs.get("mesh").words.add(new GameShopWord("RANGE", App.docs.get("mesh").cursorIndex, new Vector3f(-7f, 0.5f, 0f)) {
+
+            @Override
+            public void onClick(Vector2f uv) {
+
+//                if (App.selectedMarkerGeometries.size() == 98) {
+//                    App.selectedMesh.makeSphere();
+//                    App.player.bake();
+//                }
+                //App.selectMode(Mode.MESH);
+                //System.out.println("Mesh Things");
+            }
+        });
+        App.docs.get("mesh").registerWord("RANGE");
         
         //
         

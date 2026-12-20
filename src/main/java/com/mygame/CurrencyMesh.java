@@ -890,7 +890,82 @@ public void hideMarkerGeometries() {
         return best;
     }
     
-    public void makeSphere(){
-    
+    public void makeSphere() {
+        makeSphere(false);
+    }
+
+    public void makeSphere(boolean uniformSpacing) {
+        if (App.selectedMarkerGeometries == null || App.selectedMarkerGeometries.isEmpty()) {
+            return;
+        }
+
+        int count = App.selectedMarkerGeometries.size();
+        Vector3f center = new Vector3f();
+        for (MarkerGeometry m : App.selectedMarkerGeometries) {
+            if (m == null || m.markerGeom == null) {
+                continue;
+            }
+            center.addLocal(m.markerGeom.getLocalTranslation());
+        }
+        center.divideLocal(count);
+
+        float avgRadius = 0f;
+        int validCount = 0;
+        for (MarkerGeometry m : App.selectedMarkerGeometries) {
+            if (m == null || m.markerGeom == null) {
+                continue;
+            }
+            avgRadius += m.markerGeom.getLocalTranslation().distance(center);
+            validCount++;
+        }
+        if (validCount == 0) {
+            return;
+        }
+        avgRadius /= validCount;
+
+        // Fallback direction if a marker sits directly on the center
+        Vector3f fallbackDir = new Vector3f(0f, 1f, 0f);
+
+        if (!uniformSpacing) {
+            // Radial projection: preserves each marker's current direction around the center
+            for (MarkerGeometry m : App.selectedMarkerGeometries) {
+                if (m == null || m.markerGeom == null) {
+                    continue;
+                }
+                Vector3f current = m.markerGeom.getLocalTranslation();
+                Vector3f offset = current.subtract(center);
+                float dist = offset.length();
+
+                Vector3f dir = (dist < 1e-5f) ? fallbackDir.clone() : offset.divide(dist);
+                Vector3f target = center.add(dir.mult(avgRadius));
+                Vector3f delta = target.subtract(current);
+                m.move(delta.x, delta.y, delta.z);
+            }
+            return;
+        }
+
+        // Optional Fibonacci-sphere redistribution (best for selectAll() / unorganized clouds)
+        float goldenAngle = FastMath.PI * (3f - FastMath.sqrt(5f));
+        int i = 0;
+        for (MarkerGeometry m : App.selectedMarkerGeometries) {
+            if (m == null || m.markerGeom == null) {
+                continue;
+            }
+            float y = 1f - (2f * i) / Math.max(1, validCount - 1);
+            float radiusAtY = FastMath.sqrt(Math.max(0f, 1f - y * y));
+            float theta = goldenAngle * i;
+
+            Vector3f dir = new Vector3f(
+                    FastMath.cos(theta) * radiusAtY,
+                    y,
+                    FastMath.sin(theta) * radiusAtY
+            ).normalizeLocal();
+
+            Vector3f current = m.markerGeom.getLocalTranslation();
+            Vector3f target = center.add(dir.mult(avgRadius));
+            Vector3f delta = target.subtract(current);
+            m.move(delta.x, delta.y, delta.z);
+            i++;
+        }
     }
 }
