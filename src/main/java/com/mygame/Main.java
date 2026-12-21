@@ -151,7 +151,7 @@ public class Main extends SimpleApplication {
         App.clickNames = new HashSet<>();
          
         this.viewPort.setBackgroundColor(ColorRGBA.DarkGray);
-        
+       // this.setDisplayStatView(false);
         flyCam.setEnabled(false);
         inputManager.setCursorVisible(true);
         
@@ -564,7 +564,7 @@ public class Main extends SimpleApplication {
         
             @Override
             public void onClick(Vector2f uv){
-            
+                System.out.println("Move Y");
                 //App.selectMode(Mode.MESH);
 //                System.out.println("Mesh Things");
                 App.moveMode = MoveMode.Y;
@@ -579,7 +579,8 @@ public class Main extends SimpleApplication {
         
             @Override
             public void onClick(Vector2f uv){
-            
+                System.out.println("Move Z");
+
                 //App.selectMode(Mode.MESH);
 //                System.out.println("Mesh Things");
                 App.moveMode = MoveMode.Z;
@@ -601,44 +602,75 @@ public class Main extends SimpleApplication {
         });
         App.docs.get("mesh").registerWord("FLIP");
         
-        
-        //
-        
-         App.docs.get("mesh").words.add(new GameShopWord("X", App.docs.get("mesh").cursorIndex, new Vector3f(-6.5f, -1.5f, 0f)){
-        
+        App.docs.get("mesh").words.add(new GameShopWord("X", App.docs.get("mesh").cursorIndex, new Vector3f(-6.5f, -1.5f, 0f)) {
             @Override
-            public void onClick(Vector2f uv){
-            
-                //App.selectMode(Mode.MESH);
-                System.out.println("Mesh Things");
+            public void onClick(Vector2f uv) {
+                if (App.selectedMesh != null) {
+                    App.selectedMesh.flip(CurrencyMesh.FlipAxis.X);
+                    App.player.bake();
+                }
             }
         });
         App.docs.get("mesh").registerWord("X");
-        
-        
-        //
-        
-         App.docs.get("mesh").words.add(new GameShopWord("Y", App.docs.get("mesh").cursorIndex, new Vector3f(-6f, -1.5f, 0f)){
-        
+
+        App.docs.get("mesh").words.add(new GameShopWord("Y", App.docs.get("mesh").cursorIndex, new Vector3f(-6f, -1.5f, 0f)) {
             @Override
-            public void onClick(Vector2f uv){
-            
-                //App.selectMode(Mode.MESH);
-                System.out.println("Mesh Things");
+            public void onClick(Vector2f uv) {
+                if (App.selectedMesh != null) {
+                    App.selectedMesh.flip(CurrencyMesh.FlipAxis.Y);
+                    App.player.bake();
+                }
             }
         });
         App.docs.get("mesh").registerWord("Y");
-        
-          App.docs.get("mesh").words.add(new GameShopWord("Z", App.docs.get("mesh").cursorIndex, new Vector3f(-5.5f, -1.5f, 0f)){
-        
+
+        App.docs.get("mesh").words.add(new GameShopWord("Z", App.docs.get("mesh").cursorIndex, new Vector3f(-5.5f, -1.5f, 0f)) {
             @Override
-            public void onClick(Vector2f uv){
-            
-                //App.selectMode(Mode.MESH);
-                System.out.println("Mesh Things");
+            public void onClick(Vector2f uv) {
+                if (App.selectedMesh != null) {
+                    App.selectedMesh.flip(CurrencyMesh.FlipAxis.Z);
+                    App.player.bake();
+                }
             }
         });
         App.docs.get("mesh").registerWord("Z");
+        //
+        
+//         App.docs.get("mesh").words.add(new GameShopWord("X", App.docs.get("mesh").cursorIndex, new Vector3f(-6.5f, -1.5f, 0f)){
+//        
+//            @Override
+//            public void onClick(Vector2f uv){
+//            
+//                //App.selectMode(Mode.MESH);
+//                System.out.println("Mesh Things");
+//            }
+//        });
+//        App.docs.get("mesh").registerWord("X");
+//        
+//        
+//        //
+//        
+//         App.docs.get("mesh").words.add(new GameShopWord("Y", App.docs.get("mesh").cursorIndex, new Vector3f(-6f, -1.5f, 0f)){
+//        
+//            @Override
+//            public void onClick(Vector2f uv){
+//            
+//                //App.selectMode(Mode.MESH);
+//                System.out.println("Mesh Things");
+//            }
+//        });
+//        App.docs.get("mesh").registerWord("Y");
+//        
+//          App.docs.get("mesh").words.add(new GameShopWord("Z", App.docs.get("mesh").cursorIndex, new Vector3f(-5.5f, -1.5f, 0f)){
+//        
+//            @Override
+//            public void onClick(Vector2f uv){
+//            
+//                //App.selectMode(Mode.MESH);
+//                System.out.println("Mesh Things");
+//            }
+//        });
+//        App.docs.get("mesh").registerWord("Z");
         
           App.docs.get("mesh").words.add(new GameShopWord("SCALE", App.docs.get("mesh").cursorIndex, new Vector3f(-7f, -2.0f, 0f)){
         

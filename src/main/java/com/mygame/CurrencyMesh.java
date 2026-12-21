@@ -982,6 +982,78 @@ public void hideMarkerGeometries() {
         }
     }
     
+    public enum FlipAxis {
+        X, Y, Z
+    }
+
+    public void flip(FlipAxis axis) {
+        if (axis == null || surfaces == null) {
+            return;
+        }
+
+        // 1. Compute bounding-box center across all surface control points
+        Vector3f min = new Vector3f(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY);
+        Vector3f max = new Vector3f(Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY);
+        int pointCount = 0;
+
+        for (CurrencySurface s : surfaces) {
+            if (s == null || s.controlPoints == null) {
+                continue;
+            }
+            for (Vector3f cp : s.controlPoints) {
+                if (cp == null) {
+                    continue;
+                }
+                min.minLocal(cp);
+                max.maxLocal(cp);
+                pointCount++;
+            }
+        }
+
+        if (pointCount == 0) {
+            return;
+        }
+
+        Vector3f center = min.add(max).multLocal(0.5f);
+
+        // 2. Mirror every control point across the chosen axis at the mesh center
+        for (CurrencySurface s : surfaces) {
+            if (s == null || s.controlPoints == null) {
+                continue;
+            }
+            for (Vector3f cp : s.controlPoints) {
+                if (cp == null) {
+                    continue;
+                }
+                switch (axis) {
+                    case X ->
+                        cp.x = (2f * center.x) - cp.x;
+                    case Y ->
+                        cp.y = (2f * center.y) - cp.y;
+                    case Z ->
+                        cp.z = (2f * center.z) - cp.z;
+                }
+            }
+        }
+
+        // 3. Keep marker geometries aligned if they exist
+        if (markerGeometries != null) {
+            for (MarkerGeometry mg : markerGeometries) {
+                if (mg == null || mg.markerGeom == null || mg.controlPointList == null || mg.controlPointList.isEmpty()) {
+                    continue;
+                }
+                var firstEntry = mg.controlPointList.entrySet().iterator().next();
+                CurrencySurface surf = firstEntry.getKey();
+                Integer idx = firstEntry.getValue();
+                if (surf != null && idx != null && surf.controlPoints != null
+                        && idx >= 0 && idx < surf.controlPoints.length
+                        && surf.controlPoints[idx] != null) {
+                    mg.markerGeom.setLocalTranslation(surf.controlPoints[idx].clone());
+                }
+            }
+        }
+    }
+    
   
 
   
