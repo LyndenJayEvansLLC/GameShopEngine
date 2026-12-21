@@ -677,8 +677,10 @@ public class Main extends SimpleApplication {
             @Override
             public void onClick(Vector2f uv){
             
+                App.scaleMode = !App.scaleMode;
+                System.out.println("Scale Mode: " + App.scaleMode);
                 //App.selectMode(Mode.MESH);
-                System.out.println("Scale");
+                //System.out.println("Scale");
             }
         });
         App.docs.get("mesh").registerWord("SCALE");
@@ -1269,6 +1271,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         cursorDerivative = current.subtract(previousCursorPosition);
         previousCursorPosition.set(current);
 
+           
         
         this.tpf = 0f;
         }
@@ -1306,6 +1309,9 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
 
             System.out.println("Pressing Shift");
             shiftClick();
+            if (App.scaleMode) {
+                scale();
+            }
            // pickMeshAtCursor(true);
         }
         
@@ -1347,6 +1353,55 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         long maxMB = rt.maxMemory() / (1024 * 1024);
         System.out.println("MemCheck" + " used=" + usedMB + " MB alloc=" + allocMB + " MB max=" + maxMB + "MB");
 
+    }
+    
+    public void scale() {
+        if (cursorDerivative == null || App.selectedMarkerGeometries == null || App.selectedMarkerGeometries.isEmpty()) {
+            return;
+        }
+
+        // Use horizontal cursor movement to scale outward (+) or inward (-)
+        float deltaInput = cursorDerivative.x;
+        if (deltaInput == 0f) {
+            return;
+        }
+
+        // 1. Find the average position of the selected MarkerGeometries
+        Vector3f average = new Vector3f();
+        int count = 0;
+        for (MarkerGeometry m : App.selectedMarkerGeometries) {
+            if (m == null || m.markerGeom == null) {
+                continue;
+            }
+            average.addLocal(m.markerGeom.getLocalTranslation());
+            count++;
+        }
+        if (count == 0) {
+            return;
+        }
+        average.divideLocal(count);
+
+        // 2. Compute scale factor (clamped to prevent inverting or collapsing to 0)
+        float scaleFactor = 1f + (deltaInput / 100f);
+        scaleFactor = FastMath.clamp(scaleFactor, 0.1f, 3f);
+
+        // 3. Move each marker relative to the selection average
+        for (MarkerGeometry m : App.selectedMarkerGeometries) {
+            if (m == null || m.markerGeom == null) {
+                continue;
+            }
+            Vector3f currentPos = m.markerGeom.getLocalTranslation();
+            Vector3f offset = currentPos.subtract(average);
+            Vector3f targetPos = average.add(offset.mult(scaleFactor));
+            Vector3f moveDelta = targetPos.subtract(currentPos);
+
+            m.move(moveDelta.x, moveDelta.y, moveDelta.z);
+        }
+
+        if (App.player != null) {
+            App.player.initGameShopPlayer();
+            App.player.bake();
+        }
     }
 }
 

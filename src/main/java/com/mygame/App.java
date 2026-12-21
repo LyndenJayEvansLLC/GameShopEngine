@@ -35,6 +35,7 @@ public class App {
     
     public static HashSet<String> clickNames;
     public static MoveMode moveMode;
+    public static boolean scaleMode = false;
     
     public static HashSet<MarkerGeometry> selectedMarkerGeometries;
     //public static HashMap<Geometry, GameShopDoc> docs;
