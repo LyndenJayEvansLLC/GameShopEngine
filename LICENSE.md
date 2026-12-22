@@ -17,6 +17,8 @@ Furthermore, Licensee agrees that Lynden Jay Evans retains the unrestricted righ
 ### 4. Open-Source Requirement (GitHub Precompilation)
 All Created Works and any derivative works created using, modified from, or built with the GameShop Engine must be made open source in a publicly accessible repository on GitHub prior to compilation. Licensee must upload and maintain the complete corresponding source code, scripts, and project files on GitHub in an uncompiled state before generating, publishing, or distributing any compiled binaries or builds.
 
+Non-Obfuscation: All source code, scripts, and project files uploaded prior to compilation must be provided in a clear, human-readable, and unmodified form. Licensee shall not obfuscate, minify, encrypt, strip, scramble, or otherwise intentionally obscure the source code, logic, structure, or variable names to hinder readability, inspection, or comprehension prior to compilation.
+
 ### 5. Revenue Share (50%)
 As a condition of using the Software to create any Created Work or derivative work, Licensee agrees to pay Lynden Jay Evans a fifty percent (50%) revenue share of all gross revenue generated from the sale, licensing, subscriptions, in-app purchases, advertisements, sponsorships, or any other monetization of such Created Works or derivative works.
 
