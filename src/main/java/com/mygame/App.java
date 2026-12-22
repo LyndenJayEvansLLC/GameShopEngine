@@ -53,6 +53,8 @@ public class App {
     
     public static Vector2f atmsSizeGameShopPlayer;
     
+    public static SaveLoadManager saveLoadManager;
+    
     public App(SimpleApplication app){
         
         App.app = app;
@@ -90,7 +92,7 @@ public class App {
         
         App.atmsPivotNode = new Node("ATMSPivotNode");
         App.atmsBrush = new ATMSBrush();
-        
+        App.saveLoadManager = new SaveLoadManager();
       
 //        App.selectMode(Mode.CREATE);
        // App.docs = new HashMap<>();
@@ -152,7 +154,10 @@ public class App {
             App.pivotNode.detachChild(App.atmsPivotNode);
         }
         
-        
+        if (mode == Mode.LOAD) {
+    App.saveLoadManager.resetToRoot();
+    Main.refreshLoadDoc();
+}
 //        App.mode = mode;
 //        for (GameShopDoc s: selectors.values()){
 //            

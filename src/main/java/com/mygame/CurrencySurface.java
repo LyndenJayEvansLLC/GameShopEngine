@@ -4,6 +4,11 @@
  */
 package com.mygame;
 
+import com.jme3.export.JmeExporter;
+import com.jme3.export.JmeImporter;
+import com.jme3.export.OutputCapsule;
+import com.jme3.export.InputCapsule;
+import com.jme3.export.Savable;
 import com.jme3.material.Material;
 import com.jme3.material.RenderState;
 import com.jme3.math.ColorRGBA;
@@ -18,6 +23,7 @@ import com.jme3.scene.Mesh;
 import com.jme3.scene.VertexBuffer;
 import com.jme3.scene.VertexBuffer.Type;
 import com.jme3.util.BufferUtils;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -25,7 +31,7 @@ import java.util.Arrays;
  *
  * @author lynden
  */
-public class CurrencySurface {
+public class CurrencySurface implements Savable {
     
     //7x7 CurrencyVectors;
     public Vector3f[] controlPoints;
@@ -1482,6 +1488,102 @@ public class CurrencySurface {
         
         return new Vector3f[]{a, b, c, d, e};
          
+    }
+    
+    @Override
+    public void write(JmeExporter je) throws IOException {
+        OutputCapsule out = je.getCapsule(this);
+        out.write(controlPoints, "controlPoints", null);
+        out.write(atms, "atms", null);
+        out.write(address, "address", "");
+    }
+
+    @Override
+    public void read(JmeImporter ji) throws IOException {
+        InputCapsule in = ji.getCapsule(this);
+        Savable[] cps = in.readSavableArray("controlPoints", null);
+        if (cps != null) {
+            this.controlPoints = Arrays.copyOf(cps, cps.length, Vector3f[].class);
+        }
+        this.atms = (ATMS) in.readSavable("atms", null);
+        this.address = in.readString("address", "");
+        if (this.atms != null) {
+            this.atms.rebuildTexture();
+        }
+        initMeshBuffers(); // Move your mesh/texCoords/indexes setup from the constructor into a reusable helper
+    }
+    
+    public void initMeshBuffers() {
+        this.mesh = new Mesh();
+        this.texCoords = new Vector2f[LENGTH * LENGTH * 4];
+        this.indexes = new int[LENGTH * LENGTH * 6];
+        this.vertices = new Vector3f[texCoords.length];
+
+        Vector3f start = new Vector3f(0, 0, 0);
+        Vector3f end = new Vector3f(1, 1, 0);
+
+        Vector3f distance = end.subtract(start);
+        Vector3f unitX = distance.divide(LENGTH);
+        Vector3f unitY = distance.divide(LENGTH);
+
+        int v = 0;
+
+        for (int y = 0; y < LENGTH + 1; y++) {
+            if (y == 0 || y == LENGTH) {
+                for (int x = 0; x < LENGTH + 1; x++) {
+                    Vector3f current = new Vector3f(
+                            start.x + (x * unitX.x),
+                            start.y + (y * unitY.y),
+                            start.z + unitX.z
+                    );
+
+                    if (x == 0 || x == LENGTH) {
+                        texCoords[v] = new Vector2f(current.x, current.y);
+                        v++;
+                    } else {
+                        for (int i = 0; i < 2; i++) {
+                            texCoords[v] = new Vector2f(current.x, current.y);
+                            v++;
+                        }
+                    }
+                }
+            } else {
+                for (int i = 0; i < 2; i++) {
+                    for (int x = 0; x < LENGTH + 1; x++) {
+                        Vector3f current = new Vector3f(
+                                start.x + (x * unitX.x),
+                                start.y + (y * unitY.y),
+                                start.z + unitX.z
+                        );
+
+                        if (x == 0 || x == LENGTH) {
+                            texCoords[v] = new Vector2f(current.x, current.y);
+                            v++;
+                        } else {
+                            for (int j = 0; j < 2; j++) {
+                                texCoords[v] = new Vector2f(current.x, current.y);
+                                v++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        int in = 0;
+        for (int index = 0; index < indexes.length; index += 6) {
+            if (in % 14 == 0 && in > 0) {
+                in += 14;
+            }
+            indexes[index] = in;
+            indexes[index + 1] = in + 1;
+            indexes[index + 2] = in + 14;
+            indexes[index + 3] = in + 1;
+            indexes[index + 4] = in + 15;
+            indexes[index + 5] = in + 14;
+
+            in += 2;
+        }
     }
     
     // Inside CurrencySurface.java

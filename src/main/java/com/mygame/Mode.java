@@ -9,10 +9,10 @@ package com.mygame;
  * @author lynden
  */
 public enum Mode {
-    
     CREATE,
     MESH,
     ATMS,
     ANIMATE,
-    SAVE
+    SAVE,
+    LOAD
 }

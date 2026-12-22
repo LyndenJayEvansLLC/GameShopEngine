@@ -4,6 +4,11 @@
  */
 package com.mygame;
 
+import com.jme3.export.InputCapsule;
+import com.jme3.export.JmeExporter;
+import com.jme3.export.JmeImporter;
+import com.jme3.export.OutputCapsule;
+import com.jme3.export.Savable;
 import com.jme3.material.Material;
 import com.jme3.material.RenderState;
 import com.jme3.math.ColorRGBA;
@@ -26,6 +31,7 @@ import java.util.Map;
 
 import com.mygame.App;
 import com.mygame.MarkerGeometry;
+import java.io.IOException;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -37,7 +43,7 @@ import java.util.Map;
  *
  * @author lynden
  */
-public class CurrencyMesh {
+public class CurrencyMesh implements Savable {
     
     public static final int FRONT = 0;
     public static final int BACK = 1;
@@ -1265,5 +1271,32 @@ public static class SideCompletion {
             // Optional: if MarkerGeometry has a visual deselect/unhighlight method, call it here
             mg.deselect();
         }
+    }
+    
+    @Override
+    public void write(JmeExporter je) throws IOException {
+        OutputCapsule out = je.getCapsule(this);
+        out.write(surfaces, "surfaces", null);
+        out.write(address, "address", "");
+        out.write(atms, "atms", null);
+    }
+
+    @Override
+    public void read(JmeImporter ji) throws IOException {
+        InputCapsule in = ji.getCapsule(this);
+        Savable[] surfs = in.readSavableArray("surfaces", null);
+        if (surfs != null) {
+            this.surfaces = Arrays.copyOf(surfs, surfs.length, CurrencySurface[].class);
+        }
+        this.address = in.readString("address", "");
+        this.atms = (ATMS) in.readSavable("atms", null);
+        if (this.atms != null) {
+            this.atms.rebuildTexture();
+        }
+        this.controlPoints = new Vector3f[surfaces[0].controlPoints.length * 6];
+        this.vertices = new Vector3f[surfaces[0].vertices.length * 6];
+        this.texCoords = new Vector2f[surfaces[0].texCoords.length * 6];
+        this.indexes = new int[surfaces[0].indexes.length * 6];
+        this.mesh = new Mesh();
     }
 }

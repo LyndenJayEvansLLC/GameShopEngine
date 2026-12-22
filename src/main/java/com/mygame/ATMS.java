@@ -301,14 +301,35 @@ public class ATMS implements Savable {
         //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
+//    @Override
+//    public void read(JmeImporter ji) throws IOException {
+//        //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+//   
+//        InputCapsule in = ji.getCapsule(this);
+//        this.width = in.readInt("width", 0);
+//        this.height = in.readInt("height", 0);
+//        this.data = in.readByteArray("data", null);
+//    }
+
     @Override
     public void read(JmeImporter ji) throws IOException {
-        //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-   
         InputCapsule in = ji.getCapsule(this);
         this.width = in.readInt("width", 0);
         this.height = in.readInt("height", 0);
-        this.data = in.readByteArray("data", null);
+        this.data = in.readByteArray("data", new byte[0]);
+        rebuildTexture();
+    }
+
+    public void rebuildTexture() {
+        if (width <= 0 || height <= 0 || data == null) {
+            return;
+        }
+        this.buffer = BufferUtils.createByteBuffer(data.length);
+        this.image = new Image(Image.Format.RGBA8, width, height, buffer, com.jme3.texture.image.ColorSpace.sRGB);
+        this.texture = new Texture2D(image);
+        this.texture.setMagFilter(Texture.MagFilter.Nearest);
+        this.texture.setMinFilter(Texture.MinFilter.NearestNoMipMaps);
+        update();
     }
     
     public static void saveToFile(ATMS data, String customFilePath) {

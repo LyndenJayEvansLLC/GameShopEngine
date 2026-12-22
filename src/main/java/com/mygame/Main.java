@@ -273,7 +273,7 @@ public class Main extends SimpleApplication {
         });
         App.docs.get("doc").registerWord("CREATE");
         
-        App.docs.get("doc").words.add(new GameShopWord("MESH", App.docs.get("doc").cursorIndex, new Vector3f(-4f, 3.75f, 0f)){
+        App.docs.get("doc").words.add(new GameShopWord("MESH", App.docs.get("doc").cursorIndex, new Vector3f(-5f, 3.75f, 0f)){
         
             @Override
             public void onClick(Vector2f uv){
@@ -284,7 +284,7 @@ public class Main extends SimpleApplication {
         });
         App.docs.get("doc").registerWord("MESH");
         
-        App.docs.get("doc").words.add(new GameShopWord("ATMS", App.docs.get("doc").cursorIndex, new Vector3f(-1f, 3.75f, 0f)){
+        App.docs.get("doc").words.add(new GameShopWord("ATMS", App.docs.get("doc").cursorIndex, new Vector3f(-3f, 3.75f, 0f)){
         
             @Override
             public void onClick(Vector2f uv){
@@ -295,7 +295,7 @@ public class Main extends SimpleApplication {
         });
         App.docs.get("doc").registerWord("ATMS");
         
-        App.docs.get("doc").words.add(new GameShopWord("ANIMATE", App.docs.get("doc").cursorIndex, new Vector3f(2f, 3.75f, 0f)){
+        App.docs.get("doc").words.add(new GameShopWord("ANIMATE", App.docs.get("doc").cursorIndex, new Vector3f(-1f, 3.75f, 0f)){
         
             @Override
             public void onClick(Vector2f uv){
@@ -306,7 +306,7 @@ public class Main extends SimpleApplication {
         });
         App.docs.get("doc").registerWord("ANIMATE");
         
-        App.docs.get("doc").words.add(new GameShopWord("SAVE", App.docs.get("doc").cursorIndex, new Vector3f(5f, 3.75f, 0f)){
+        App.docs.get("doc").words.add(new GameShopWord("SAVE", App.docs.get("doc").cursorIndex, new Vector3f(1f, 3.75f, 0f)){
         
             @Override
             public void onClick(Vector2f uv){
@@ -317,9 +317,17 @@ public class Main extends SimpleApplication {
         });
         App.docs.get("doc").registerWord("SAVE");
       
+       
+        
+        App.docs.get("doc").words.add(new GameShopWord("LOAD", App.docs.get("doc").cursorIndex, new Vector3f(3f, 3.75f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                App.selectMode(Mode.LOAD);
+            }
+        });
+        App.docs.get("doc").registerWord("LOAD");
         App.docs.get("doc").drawAllWords();
-   
- 
+
         App.docs.get("doc").bake(true);
         
         App.docs.put("create", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Create"));
@@ -834,30 +842,44 @@ public class Main extends SimpleApplication {
         
           App.docs.put("save", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Save"));
  
-        App.docs.get("save").words.add(new GameShopWord("SAVESTUFFHERE", App.docs.get("save").cursorIndex, new Vector3f(-7f, 3.0f, 0f)){
+//        App.docs.get("save").words.add(new GameShopWord("SAVESTUFFHERE", App.docs.get("save").cursorIndex, new Vector3f(-7f, 3.0f, 0f)){
+//        
+//            @Override
+//            public void onClick(Vector2f uv){
+//            
+//                //App.selectMode(Mode.ATMS);
+//                System.out.println("Save Stuff");
+//            }
+//        });
+//        App.docs.get("save").registerWord("SAVESTUFFHERE");
         
-            @Override
-            public void onClick(Vector2f uv){
-            
-                //App.selectMode(Mode.ATMS);
-                System.out.println("Save Stuff");
-            }
-        });
-        App.docs.get("save").registerWord("SAVESTUFFHERE");
         
-        
-         App.docs.get("save").drawAllWords();
+        // App.docs.get("save").drawAllWords();
  
  
-        App.docs.get("save").bake(true);
+        //App.docs.get("save").bake(true);
    
+     
+        GameShopDoc saveDoc = new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0, 0, 0), new Vector3f(4, 4, 0)), atms, "Save");
+        App.docs.put("save", saveDoc);
+
+        addDocWord(saveDoc, "SAVECURRENCYSURFACES", new Vector3f(-7f, 3.0f, 0f), uv -> App.saveLoadManager.saveCurrencySurfaces());
+        addDocWord(saveDoc, "SAVEATMS", new Vector3f(-7f, 2.3f, 0f), uv -> App.saveLoadManager.saveATMS());
+        addDocWord(saveDoc, "SAVECURRENCYMESHES", new Vector3f(-7f, 1.6f, 0f), uv -> App.saveLoadManager.saveCurrencyMeshes());
+        addDocWord(saveDoc, "SAVEGAMESHOPPLAYER", new Vector3f(-7f, 0.9f, 0f), uv -> App.saveLoadManager.saveGameShopPlayer());
+        addDocWord(saveDoc, "SAVEALL", new Vector3f(-7f, 0.2f, 0f), uv -> App.saveLoadManager.saveAll());
+
+        saveDoc.drawAllWords();
+        saveDoc.bake(true);
+        
         
         App.selectors.put(Mode.CREATE, App.docs.get("create"));
         App.selectors.put(Mode.ATMS, App.docs.get("atms"));
         App.selectors.put(Mode.MESH, App.docs.get("mesh"));
         App.selectors.put(Mode.ANIMATE, App.docs.get("animate"));
         App.selectors.put(Mode.SAVE, App.docs.get("save"));
-        
+        App.selectors.put(Mode.LOAD, buildLoadDoc(atms));
+
         
         App.crossHairNode.attachChild(App.docs.get("doc").geom);
         for (GameShopDoc docs: App.selectors.values()){
@@ -1547,6 +1569,90 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
             return;
         }
         App.atmsBrush.paintMeshSide(App.selectedMesh, side, uv);
+    }
+    
+    private static GameShopDoc buildLoadDoc(ATMS atms) {
+        GameShopDoc loadDoc = new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0, 0, 0), new Vector3f(4, 4, 0)), atms, "Load");
+        App.docs.put("load", loadDoc);
+
+        // Show up to 10 folders/files in the current directory
+        java.util.List<java.io.File> page = App.saveLoadManager.getCurrentPageEntries();
+        for (int i = 0; i < page.size(); i++) {
+            final java.io.File entry = page.get(i);
+            float y = 3.0f - (i * 0.55f);
+            String label = entry.getName().replaceAll("[^A-Za-z0-9._-]", "");
+            loadDoc.words.add(new GameShopWord(label, loadDoc.cursorIndex, new Vector3f(-7f, y, 0f)) {
+                @Override
+                public void onClick(Vector2f uv) {
+                    App.saveLoadManager.setSelectedEntry(entry);
+                    System.out.println("Selected: " + entry.getName());
+                }
+            });
+            loadDoc.registerWord(label);
+        }
+
+        // 5 Buttons on the bottom right
+        loadDoc.words.add(new GameShopWord("NEXT10", loadDoc.cursorIndex, new Vector3f(4.0f, -0.5f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                App.saveLoadManager.next10();
+                refreshLoadDoc();
+            }
+        });
+        loadDoc.registerWord("NEXT10");
+
+        loadDoc.words.add(new GameShopWord("PREVIOUS10", loadDoc.cursorIndex, new Vector3f(4.0f, -1.1f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                App.saveLoadManager.previous10();
+                refreshLoadDoc();
+            }
+        });
+        loadDoc.registerWord("PREVIOUS10");
+
+        loadDoc.words.add(new GameShopWord("OPENFOLDER", loadDoc.cursorIndex, new Vector3f(4.0f, -1.7f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                App.saveLoadManager.openSelectedFolder();
+                refreshLoadDoc();
+            }
+        });
+        loadDoc.registerWord("OPENFOLDER");
+
+        loadDoc.words.add(new GameShopWord("UPFOLDER", loadDoc.cursorIndex, new Vector3f(4.0f, -2.3f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                App.saveLoadManager.upFolder();
+                refreshLoadDoc();
+            }
+        });
+        loadDoc.registerWord("UPFOLDER");
+
+        loadDoc.words.add(new GameShopWord("LOADFOLDER", loadDoc.cursorIndex, new Vector3f(4.0f, -2.9f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                App.saveLoadManager.loadSelectedFolder();
+            }
+        });
+        loadDoc.registerWord("LOADFOLDER");
+
+        loadDoc.drawAllWords();
+        loadDoc.bake(true);
+        return loadDoc;
+    }
+
+    public static void refreshLoadDoc() {
+        GameShopDoc oldDoc = App.docs.get("load");
+        if (oldDoc != null && oldDoc.geom != null) {
+            App.crossHairNode.detachChild(oldDoc.geom);
+            App.surfaceCollisions.remove(oldDoc.geom);
+        }
+        ATMS baseAtms = new ATMS(App.atmsSizeGameShopPlayer);
+        GameShopDoc updated = buildLoadDoc(baseAtms);
+        App.selectors.put(Mode.LOAD, updated);
+        if (App.mode == Mode.LOAD) {
+            App.crossHairNode.attachChild(updated.geom);
+        }
     }
 }
 

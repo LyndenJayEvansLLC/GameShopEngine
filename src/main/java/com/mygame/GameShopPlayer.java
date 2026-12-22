@@ -4,6 +4,11 @@
  */
 package com.mygame;
 
+import com.jme3.export.InputCapsule;
+import com.jme3.export.JmeExporter;
+import com.jme3.export.JmeImporter;
+import com.jme3.export.OutputCapsule;
+import com.jme3.export.Savable;
 import com.jme3.material.Material;
 import com.jme3.material.RenderState;
 import com.jme3.math.Vector2f;
@@ -13,6 +18,7 @@ import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
 import com.jme3.scene.VertexBuffer;
 import com.jme3.util.BufferUtils;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -23,7 +29,7 @@ import java.util.LinkedHashMap;
  * @author lynden
  */
 
-public class GameShopPlayer{
+public class GameShopPlayer implements Savable{
 
     public LinkedHashMap<String, CurrencyMesh> meshes;
  
@@ -60,6 +66,36 @@ public class GameShopPlayer{
         initGameShopPlayer();
     }
     
+    public GameShopPlayer() {
+        // Required for jME3 BinaryImporter
+        this.meshes = new LinkedHashMap<>();
+    }
+
+    @Override
+    public void write(JmeExporter je) throws IOException {
+        OutputCapsule out = je.getCapsule(this);
+        out.write(address, "address", "");
+        out.write(atms, "atms", null);
+        out.write(new ArrayList<>(meshes.values()).toArray(new CurrencyMesh[0]), "meshes", null);
+    }
+
+    @Override
+    public void read(JmeImporter ji) throws IOException {
+        InputCapsule in = ji.getCapsule(this);
+        this.address = in.readString("address", "");
+        this.atms = (ATMS) in.readSavable("atms", null);
+        if (this.atms != null) {
+            this.atms.rebuildTexture();
+        }
+        this.meshes = new LinkedHashMap<>();
+        Savable[] loadedMeshes = in.readSavableArray("meshes", null);
+        if (loadedMeshes != null) {
+            for (int i = 0; i < loadedMeshes.length; i++) {
+                CurrencyMesh cm = (CurrencyMesh) loadedMeshes[i];
+                this.meshes.put(cm.address + "_" + i, cm);
+            }
+        }
+    }
 //    public void initGameShopPlayer(){
 //    
 //        HashMap<String, Integer> cursor = new HashMap<>();
