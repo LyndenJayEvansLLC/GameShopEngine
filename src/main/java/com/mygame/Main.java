@@ -248,6 +248,7 @@ public class Main extends SimpleApplication {
         geom.setMaterial(mat);
        
         App.crossHairNode.attachChild(geom);
+        geom.move(0, 0, -10);
         App.pivotNode.attachChild(App.crossHairNode);
         App.app.getRootNode().attachChild(App.pivotNode);
         
@@ -331,14 +332,14 @@ public class Main extends SimpleApplication {
                 //
                 
                 Vector3f[] corners = new Vector3f[8];
-                corners[CurrencyMesh.BOTTOMLEFTBACK] = App.crossHairNode.getWorldTranslation().add(new Vector3f(-1, -1, -1));
-                corners[CurrencyMesh.BOTTOMLEFTFRONT] = App.crossHairNode.getWorldTranslation().add( new Vector3f(-1, -1, 1));
-                corners[CurrencyMesh.BOTTOMRIGHTBACK] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, -1, -1));
-                corners[CurrencyMesh.BOTTOMRIGHTFRONT] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, -1, 1));
-                corners[CurrencyMesh.TOPLEFTBACK] = App.crossHairNode.getWorldTranslation().add(new Vector3f(-1, 1, -1));//
-                corners[CurrencyMesh.TOPLEFTFRONT] = App.crossHairNode.getWorldTranslation().add(new Vector3f(-1, 1, 1));
-                corners[CurrencyMesh.TOPRIGHTBACK] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, 1, -1));
-                corners[CurrencyMesh.TOPRIGHTFRONT] = App.crossHairNode.getWorldTranslation().add(new Vector3f(1, 1, 1));
+                corners[CurrencyMesh.BOTTOMLEFTBACK] = App.crossHairNode.getChild(0).getWorldTranslation().add(new Vector3f(-1, -1, -1));
+                corners[CurrencyMesh.BOTTOMLEFTFRONT] = App.crossHairNode.getChild(0).getWorldTranslation().add( new Vector3f(-1, -1, 1));
+                corners[CurrencyMesh.BOTTOMRIGHTBACK] = App.crossHairNode.getChild(0).getWorldTranslation().add(new Vector3f(1, -1, -1));
+                corners[CurrencyMesh.BOTTOMRIGHTFRONT] = App.crossHairNode.getChild(0).getWorldTranslation().add(new Vector3f(1, -1, 1));
+                corners[CurrencyMesh.TOPLEFTBACK] = App.crossHairNode.getChild(0).getWorldTranslation().add(new Vector3f(-1, 1, -1));//
+                corners[CurrencyMesh.TOPLEFTFRONT] = App.crossHairNode.getChild(0).getWorldTranslation().add(new Vector3f(-1, 1, 1));
+                corners[CurrencyMesh.TOPRIGHTBACK] = App.crossHairNode.getChild(0).getWorldTranslation().add(new Vector3f(1, 1, -1));
+                corners[CurrencyMesh.TOPRIGHTFRONT] = App.crossHairNode.getChild(0).getWorldTranslation().add(new Vector3f(1, 1, 1));
 
                 CurrencyMesh newSuperCube = new CurrencyMesh(CurrencyMesh.genSurfaces(corners), "SuperCube_" + App.player.meshes.size()) {
 
