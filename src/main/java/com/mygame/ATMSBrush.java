@@ -11,6 +11,7 @@ package com.mygame;
 //package com.mygame;
 
 import com.jme3.math.Vector2f;
+import com.jme3.math.Vector3f;
 
 public class ATMSBrush {
 
@@ -80,8 +81,17 @@ public class ATMSBrush {
             strip.setPixel(x, 0, r, g, b, a);
         }
         strip.update();
+        rebuildBrushPreview();
     }
     public ATMSBrush() {
+//        // --- PivotNode ATMS UI (Left: Brush + RGBA sliders, Right: 6 Mesh Sides) ---
+//        App.brushPreviewPanel = new CurrencySurface(
+//                CurrencySurface.genSurfaceVectors(new Vector3f(-4.5f, 2.2f, 0f), new Vector3f(-3.3f, 3.4f, 0f)),
+//                App.atmsBrush.brushPreview,
+//                "ATMS Brush Preview");
+//        App.brushPreviewPanel.bake(true);
+//        App.atmsPivotNode.attachChild(App.brushPreviewPanel.geom);
+
         rebuildAll();
     }
 
@@ -148,7 +158,26 @@ public class ATMSBrush {
             strip.setPixel(x, 0, r, g, b, a);
         }
         strip.update();
+//        App.brushPreviewPanel.bake(true);
     }
+
+//    public void rebuildBrushPreview() {
+//        brushPreview.clear((byte) 20, (byte) 20, (byte) 20, (byte) 255);
+//        byte r = (byte) red;
+//        byte g = (byte) green;
+//        byte b = (byte) blue;
+//        byte a = (byte) alpha;
+//        
+//        int radius = radiusOrSize;//Math.max(1, Math.min(getMaxBrushSize(), radiusOrSize));
+//
+//        if (shape == Shape.CIRCLE) {
+//            brushPreview.drawCircle((int)App.atmsSizeCurrencySurface.x / 2, (int) App.atmsSizeCurrencySurface.y / 2, radius, r, g, b, a);
+//        } else {
+//            int start = 8 - (radiusOrSize / 2);
+//            brushPreview.drawSquare(start, start, radius, r, g, b, a);
+//        }
+//        brushPreview.update();
+//    }
 
     public void rebuildBrushPreview() {
         brushPreview.clear((byte) 20, (byte) 20, (byte) 20, (byte) 255);
@@ -156,18 +185,26 @@ public class ATMSBrush {
         byte g = (byte) green;
         byte b = (byte) blue;
         byte a = (byte) alpha;
-        
-        int radius = Math.max(1, Math.min(getMaxBrushSize(), radiusOrSize));
+
+        int maxSize = getMaxBrushSize();
+        int size = Math.max(1, Math.min(maxSize, radiusOrSize));
+        int half = Math.max(1, size / 2);
+
+        int cx = brushPreview.width / 2;
+        int cy = brushPreview.height / 2;
 
         if (shape == Shape.CIRCLE) {
-            brushPreview.drawCircle((int)App.atmsSizeCurrencySurface.x / 2, (int) App.atmsSizeCurrencySurface.y / 2, radius, r, g, b, a);
+            brushPreview.drawCircle(cx, cy, half, r, g, b, a);
         } else {
-            int start = 8 - (radiusOrSize / 2);
-            brushPreview.drawSquare(start, start, radius, r, g, b, a);
+            int sideLen = Math.min(brushPreview.width, half * 2);
+            int startX = cx - (sideLen / 2);
+            int startY = cy - (sideLen / 2);
+            brushPreview.drawSquare(startX, startY, sideLen, r, g, b, a);
         }
         brushPreview.update();
+        
+//        App.brushPreviewPanel.bake(true);
     }
-
     public void paintMeshSide(CurrencyMesh targetMesh, int side, Vector2f uv) {
         if (targetMesh == null || targetMesh.surfaces == null) {
             return;

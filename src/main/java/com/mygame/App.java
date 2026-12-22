@@ -6,6 +6,7 @@ package com.mygame;
 
 import com.jme3.app.SimpleApplication;
 import com.jme3.math.Vector2f;
+import com.jme3.math.Vector3f;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Node;
 import java.util.HashMap;
@@ -55,6 +56,7 @@ public class App {
     
     public static SaveLoadManager saveLoadManager;
     
+    public static CurrencySurface brushPreviewPanel;
     public App(SimpleApplication app){
         
         App.app = app;
@@ -91,7 +93,10 @@ public class App {
         App.selectedMarkerGeometries = new HashSet<>();
         
         App.atmsPivotNode = new Node("ATMSPivotNode");
-        App.atmsBrush = new ATMSBrush();
+     
+//        App.atmsBrush = new ATMSBrush();
+//        
+
         App.saveLoadManager = new SaveLoadManager();
       
 //        App.selectMode(Mode.CREATE);
@@ -315,4 +320,20 @@ if (mode == Mode.ATMS) {
         }
         App.currentMarkerGeometry = null;
     }
+    
+//    public static CurrencySurface atmsBrushPreviewSurface;
+//
+//    public static void syncATMSBrushPreview() {
+//        if (App.atmsBrush == null) {
+//            return;
+//        }
+//        App.atmsBrush.rebuildBrushPreview();
+////        if (atmsBrushPreviewSurface != null
+////                && atmsBrushPreviewSurface.geom != null
+////                && atmsBrushPreviewSurface.geom.getMaterial() != null) {
+////            atmsBrushPreviewSurface.geom.getMaterial()
+////                    .setTexture("ColorMap", App.atmsBrush.brushPreview.getTexture());
+////        }
+////    }
+//}
 }

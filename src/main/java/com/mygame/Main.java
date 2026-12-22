@@ -758,13 +758,14 @@ public class Main extends SimpleApplication {
         atmsDoc.drawAllWords();
         atmsDoc.bake(true);
 
-// --- PivotNode ATMS UI (Left: Brush + RGBA sliders, Right: 6 Mesh Sides) ---
-        CurrencySurface brushPreviewPanel = new CurrencySurface(
+       App.atmsBrush = new ATMSBrush();
+        // --- PivotNode ATMS UI (Left: Brush + RGBA sliders, Right: 6 Mesh Sides) ---
+        App.brushPreviewPanel = new CurrencySurface(
                 CurrencySurface.genSurfaceVectors(new Vector3f(-4.5f, 2.2f, 0f), new Vector3f(-3.3f, 3.4f, 0f)),
                 App.atmsBrush.brushPreview,
                 "ATMS Brush Preview");
-        brushPreviewPanel.bake(true);
-        App.atmsPivotNode.attachChild(brushPreviewPanel.geom);
+        App.brushPreviewPanel.bake(true);
+        App.atmsPivotNode.attachChild(App.brushPreviewPanel.geom);
 
         App.atmsPivotNode.attachChild(createSizeSliderSurface(-4.8f, 1.05f, -2.8f, 1.35f, App.atmsBrush.sizeSlider));
         App.atmsPivotNode.attachChild(createSliderSurface("RED", -4.8f, 0.55f, -2.8f, 0.85f, App.atmsBrush.redSlider));
@@ -778,15 +779,26 @@ public class Main extends SimpleApplication {
             CurrencyMesh.RIGHT, CurrencyMesh.TOP, CurrencyMesh.BOTTOM
         };
 
+        float panelSize = 1.70f; // 2x width & 2x height (4x area vs. 0.85f)
+        float colGap = 0.35f;
+        float rowGap = 0.30f;
+        float col0X = 2.1f;
+        float col1X = col0X + panelSize + colGap;
+        float topStartY = 3.1f;
+
         for (int i = 0; i < sideNames.length; i++) {
             final int side = sideIds[i];
-            float yTop = 3.1f - (i * 1.05f);
-            float yBot = yTop - 0.85f;
-            CurrencyMesh activeMesh = (App.selectedMesh != null) ? App.selectedMesh : superCube;
-            ATMS initialSideAtms = activeMesh.surfaces[side].atms;
+            int col = i / 3; // 0: FRONT, BACK, LEFT | 1: RIGHT, TOP, BOTTOM
+            int row = i % 3; // 0, 1, 2 (top to bottom)
+
+            float xMin = (col == 0) ? col0X : col1X;
+            float xMax = xMin + panelSize;
+            float yTop = topStartY - (row * (panelSize + rowGap));
+            float yBot = yTop - panelSize;
+
             ATMS panelCanvas = new ATMS(App.atmsSizeCurrencySurface);
             CurrencySurface sidePanel = new CurrencySurface(
-                    CurrencySurface.genSurfaceVectors(new Vector3f(3.0f, yBot, 0f), new Vector3f(3.85f, yTop, 0f)),
+                    CurrencySurface.genSurfaceVectors(new Vector3f(xMin, yBot, 0f), new Vector3f(xMax, yTop, 0f)),
                     panelCanvas,
                     "ATMS Side " + sideNames[i]) {
                 @Override
@@ -802,6 +814,37 @@ public class Main extends SimpleApplication {
             sidePanel.bake(true);
             App.atmsSidePanels[side] = sidePanel;
             App.atmsPivotNode.attachChild(sidePanel.geom);
+        }
+//        String[] sideNames = {"FRONT", "BACK", "LEFT", "RIGHT", "TOP", "BOTTOM"};
+//        int[] sideIds = {
+//            CurrencyMesh.FRONT, CurrencyMesh.BACK, CurrencyMesh.LEFT,
+//            CurrencyMesh.RIGHT, CurrencyMesh.TOP, CurrencyMesh.BOTTOM
+//        };
+//
+//        for (int i = 0; i < sideNames.length; i++) {
+//            final int side = sideIds[i];
+//            float yTop = 3.1f - (i * 1.05f);
+//            float yBot = yTop - 0.85f;
+//            CurrencyMesh activeMesh = (App.selectedMesh != null) ? App.selectedMesh : superCube;
+//            ATMS initialSideAtms = activeMesh.surfaces[side].atms;
+//            ATMS panelCanvas = new ATMS(App.atmsSizeCurrencySurface);
+//            CurrencySurface sidePanel = new CurrencySurface(
+//                    CurrencySurface.genSurfaceVectors(new Vector3f(3.0f, yBot, 0f), new Vector3f(3.85f, yTop, 0f)),
+//                    panelCanvas,
+//                    "ATMS Side " + sideNames[i]) {
+//                @Override
+//                public void onClick(Vector2f uv) {
+//                    paintSidePanel(side, uv);
+//                }
+//
+//                @Override
+//                public void onDrag(Vector2f uv) {
+//                    paintSidePanel(side, uv);
+//                }
+//            };
+//            sidePanel.bake(true);
+//            App.atmsSidePanels[side] = sidePanel;
+//            App.atmsPivotNode.attachChild(sidePanel.geom);
 //            CurrencySurface sidePanel = new CurrencySurface(
 //                    CurrencySurface.genSurfaceVectors(new Vector3f(3.0f, yBot, 0f), new Vector3f(3.85f, yTop, 0f)),
 //                    initialSideAtms,
@@ -821,8 +864,8 @@ public class Main extends SimpleApplication {
 //                }
 //            };
 //            sidePanel.bake(true);
-            App.atmsPivotNode.attachChild(sidePanel.geom);
-        }
+//            App.atmsPivotNode.attachChild(sidePanel.geom);
+//        }
           App.docs.put("animate", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Animate"));
  
         App.docs.get("animate").words.add(new GameShopWord("ANIMATESTUFFHERE", App.docs.get("animate").cursorIndex, new Vector3f(-7f, 3.0f, 0f)){
@@ -1718,14 +1761,26 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
     mainApp.addDocWord(doc, "ALPHA", new Vector3f(-7.0f, -1.1f, 0f), null);
     mainApp.addDocWord(doc, String.valueOf(App.atmsBrush.alpha), new Vector3f(-2.5f, -1.1f, 0f), null);
 
-    mainApp.addDocWord(doc, "RIGHTSIDES", new Vector3f(4.2f, 3.1f, 0f), null);
-    mainApp.addDocWord(doc, "FRONT", new Vector3f(4.2f, 2.5f, 0f), null);
-    mainApp.addDocWord(doc, "BACK", new Vector3f(4.2f, 1.5f, 0f), null);
-    mainApp.addDocWord(doc, "LEFT", new Vector3f(4.2f, 0.5f, 0f), null);
-    mainApp.addDocWord(doc, "RIGHT", new Vector3f(4.2f, -0.5f, 0f), null);
-    mainApp.addDocWord(doc, "TOP", new Vector3f(4.2f, -1.5f, 0f), null);
-    mainApp.addDocWord(doc, "BOTTOM", new Vector3f(4.2f, -2.5f, 0f), null);
+//    mainApp.addDocWord(doc, "RIGHTSIDES", new Vector3f(4.2f, 3.1f, 0f), null);
+//    mainApp.addDocWord(doc, "FRONT", new Vector3f(4.2f, 2.5f, 0f), null);
+//    mainApp.addDocWord(doc, "BACK", new Vector3f(4.2f, 1.5f, 0f), null);
+//    mainApp.addDocWord(doc, "LEFT", new Vector3f(4.2f, 0.5f, 0f), null);
+//    mainApp.addDocWord(doc, "RIGHT", new Vector3f(4.2f, -0.5f, 0f), null);
+//    mainApp.addDocWord(doc, "TOP", new Vector3f(4.2f, -1.5f, 0f), null);
+//    mainApp.addDocWord(doc, "BOTTOM", new Vector3f(4.2f, -2.5f, 0f), null);
 
+        mainApp.addDocWord(doc, "RIGHTSIDES", new Vector3f(2.1f, 3.35f, 0f), null);
+
+// Column 1: FRONT, BACK, LEFT
+        mainApp.addDocWord(doc, "FRONT", new Vector3f(2.1f, 2.85f, 0f), null);
+       mainApp.addDocWord(doc, "BACK", new Vector3f(2.1f, 0.85f, 0f), null);
+        mainApp.addDocWord(doc, "LEFT", new Vector3f(2.1f, -1.15f, 0f), null);
+
+// Column 2: RIGHT, TOP, BOTTOM
+        mainApp.addDocWord(doc, "RIGHT", new Vector3f(4.15f, 2.85f, 0f), null);
+        mainApp.addDocWord(doc, "TOP", new Vector3f(4.15f, 0.85f, 0f), null);
+        mainApp.addDocWord(doc, "BOTTOM", new Vector3f(4.15f, -1.15f, 0f), null);
+        
     doc.drawAllWords();
     doc.bake(true);
 
@@ -1733,6 +1788,16 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
     if (App.mode == Mode.ATMS) {
         App.crossHairNode.attachChild(doc.geom);
     }
+    
+//        if (App.atmsBrushPreviewSurface != null
+//                && App.atmsBrushPreviewSurface.geom != null
+//                && App.atmsBrushPreviewSurface.geom.getMaterial() != null) {
+//            App.atmsBrush.rebuildBrushPreview();
+//            App.atmsBrushPreviewSurface.geom.getMaterial()
+//                    .setTexture("ColorMap", App.atmsBrush.brushPreview.getTexture());
+//        }
+App.brushPreviewPanel.atms.update();
+App.brushPreviewPanel.bake(false);
 }
 }
 
