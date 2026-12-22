@@ -1263,7 +1263,7 @@ public static class SideCompletion {
                 App.currentMarkerGeometry = null;
             }
             // Optional: if MarkerGeometry has a visual deselect/unhighlight method, call it here
-            // e.g. mg.deselect();
+            mg.deselect();
         }
     }
 }
