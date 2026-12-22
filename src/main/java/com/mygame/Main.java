@@ -45,7 +45,7 @@ public class Main extends SimpleApplication {
     // Define the offset relative to the camera (X = right, Y = up, Z = forward in jME3)
 //private final Vector3f localOffset = new Vector3f(0.5f, -0.3f, 5.5f);
 //private final Vector3f worldPos = new Vector3f(1,0,-1);
-//public CameraNode camNode;
+public CameraNode camNode;
 //public CurrencySurface surface;
     
     
@@ -253,7 +253,7 @@ public class Main extends SimpleApplication {
         App.pivotNode.attachChild(App.crossHairNode);
         App.app.getRootNode().attachChild(App.pivotNode);
         
-        CameraNode camNode = new CameraNode("Aim", cam);
+         camNode = new CameraNode("Aim", cam);
 
         camNode.setControlDir(ControlDirection.SpatialToCamera);
 
@@ -326,6 +326,22 @@ public class Main extends SimpleApplication {
             }
         });
         App.docs.get("doc").registerWord("LOAD");
+        
+        App.docs.get("doc").words.add(new GameShopWord("LOOKAT", App.docs.get("doc").cursorIndex, new Vector3f(-6.5f, -3.1f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                lookAtCurrentCurrencyMesh();
+            }
+        });
+        App.docs.get("doc").registerWord("LOOKAT");
+
+        App.docs.get("doc").words.add(new GameShopWord("FLATTEN", App.docs.get("doc").cursorIndex, new Vector3f(4.3f, -3.1f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                flattenCameraRotation();
+            }
+        });
+        App.docs.get("doc").registerWord("FLATTEN");
         App.docs.get("doc").drawAllWords();
 
         App.docs.get("doc").bake(true);
@@ -765,6 +781,7 @@ public class Main extends SimpleApplication {
                 App.atmsBrush.brushPreview,
                 "ATMS Brush Preview");
         App.brushPreviewPanel.bake(true);
+        App.atmsBrushPreviewSurface = App.brushPreviewPanel;
         App.atmsPivotNode.attachChild(App.brushPreviewPanel.geom);
 
         App.atmsPivotNode.attachChild(createSizeSliderSurface(-4.8f, 1.05f, -2.8f, 1.35f, App.atmsBrush.sizeSlider));
@@ -1798,6 +1815,81 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
 //        }
 App.brushPreviewPanel.atms.update();
 App.brushPreviewPanel.bake(false);
+App.syncATMSBrushPreview();
+}
+    
+//    private void lookAtCurrentCurrencyMesh() {
+//    CurrencyMesh target = App.selectedMesh;
+//    if (target == null && App.player != null && !App.player.meshes.isEmpty()) {
+//        target = App.player.meshes.sequencedValues().iterator().next();
+//    }
+//    if (target == null) {
+//        target = superCube;
+//    }
+//    if (target == null || target.geom == null) {
+//        return;
+//    }
+//
+//    Vector3f targetPos = (target.geom.getWorldBound() != null)
+//            ? target.geom.getWorldBound().getCenter().clone()
+//            : target.geom.getWorldTranslation().clone();
+//
+//    App.pivotNode.lookAt(targetPos, Vector3f.UNIT_Y);
+//
+//    // Keep camNode aligned if SpatialToCamera is driving cam each frame
+////    Node parent = App.pivotNode.getParent();
+////    if (parent != null) {
+////        Quaternion localRot = parent.getWorldRotation().inverse().mult(App.pivotNode.getLocalRotation().);
+////        App.pivotNode.setLocalRotation(localRot);
+////    }
+//}
+
+    private void lookAtCurrentCurrencyMesh() {
+        CurrencyMesh target = App.selectedMesh;
+        if (target == null && App.player != null && !App.player.meshes.isEmpty()) {
+            target = App.player.meshes.sequencedValues().iterator().next();
+        }
+        if (target == null) {
+            target = superCube;
+        }
+        if (target == null || target.geom == null) {
+            return;
+        }
+
+        Vector3f targetPos = (target.geom.getWorldBound() != null)
+                ? target.geom.getWorldBound().getCenter().clone()
+                : target.geom.getWorldTranslation().clone();
+
+        Vector3f pivotPos = App.pivotNode.getWorldTranslation();
+        Vector3f toTarget = targetPos.subtract(pivotPos);
+        if (toTarget.lengthSquared() < FastMath.FLT_EPSILON) {
+            return;
+        }
+
+        // Camera looks along -Z, so aim -Z toward targetPos (opposite of lookAt's +Z)
+        Vector3f oppositeTarget = pivotPos.subtract(toTarget);
+        App.pivotNode.lookAt(oppositeTarget, Vector3f.UNIT_Y);
+
+        // Convert world lookAt rotation into parent-local space if pivotNode has a rotated parent
+        Node parent = App.pivotNode.getParent();
+        if (parent != null) {
+            Quaternion localRot = parent.getWorldRotation().inverse().mult(App.pivotNode.getWorldRotation());
+            App.pivotNode.setLocalRotation(localRot);
+        }
+    }
+    
+private void flattenCameraRotation() {
+    // Green analog hub rotates App.pivotNode, and camNode uses ControlDirection.SpatialToCamera
+    if (App.pivotNode != null) {
+        App.pivotNode.setLocalRotation(new Quaternion());
+    }
+//    if (App.crossHairNode != null) {
+//        App.crossHairNode.setLocalRotation(new Quaternion());
+//    }
+//    if (camNode != null) {
+//        camNode.setLocalRotation(new Quaternion());
+   // }
+    //pivotNode.setRotation(new Quaternion());
 }
 }
 

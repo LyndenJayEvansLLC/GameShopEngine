@@ -321,19 +321,19 @@ if (mode == Mode.ATMS) {
         App.currentMarkerGeometry = null;
     }
     
-//    public static CurrencySurface atmsBrushPreviewSurface;
-//
-//    public static void syncATMSBrushPreview() {
-//        if (App.atmsBrush == null) {
-//            return;
+    public static CurrencySurface atmsBrushPreviewSurface;
+
+    public static void syncATMSBrushPreview() {
+        if (App.atmsBrush == null) {
+            return;
+        }
+        App.atmsBrush.rebuildBrushPreview();
+//        if (atmsBrushPreviewSurface != null
+//                && atmsBrushPreviewSurface.geom != null
+//                && atmsBrushPreviewSurface.geom.getMaterial() != null) {
+//            atmsBrushPreviewSurface.geom.getMaterial()
+//                    .setTexture("ColorMap", App.atmsBrush.brushPreview.getTexture());
 //        }
-//        App.atmsBrush.rebuildBrushPreview();
-////        if (atmsBrushPreviewSurface != null
-////                && atmsBrushPreviewSurface.geom != null
-////                && atmsBrushPreviewSurface.geom.getMaterial() != null) {
-////            atmsBrushPreviewSurface.geom.getMaterial()
-////                    .setTexture("ColorMap", App.atmsBrush.brushPreview.getTexture());
-////        }
-////    }
-//}
+//    }
+}
 }
