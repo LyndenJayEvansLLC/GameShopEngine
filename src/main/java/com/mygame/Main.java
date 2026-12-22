@@ -69,7 +69,9 @@ public CameraNode camNode;
     
     public boolean isHoldingClick;
     
+    public Main(){
     
+    }
     
     
     public static void main(String[] args) {
@@ -187,15 +189,16 @@ public CameraNode camNode;
                 corners[CurrencyMesh.TOPRIGHTBACK] = new Vector3f(1,1,-1);
                 corners[CurrencyMesh.TOPRIGHTFRONT] = new Vector3f(1,1,1);
                 
-                superCube = new CurrencyMesh(CurrencyMesh.genSurfaces(corners), "SuperCube"){
-                
-                    @Override
-                    public void onClick(Vector2f uv){
-                    
-                        super.onClick(uv);
-                        System.out.println("Click");
-                    }
-                };
+                superCube = new CurrencyMesh(CurrencyMesh.genSurfaces(corners), "SuperCube");
+//                {
+//                
+//                    @Override
+//                    public void onClick(Vector2f uv){
+//                    
+//                        super.onClick(uv);
+//                        System.out.println("Click");
+//                    }
+//                };
                 //superCube.bake(true, false);
  
 //<<<<<<< HEAD
@@ -367,15 +370,17 @@ public CameraNode camNode;
                 corners[CurrencyMesh.TOPRIGHTBACK] = App.crossHairNode.getChild(0).getWorldTranslation().add(new Vector3f(1, 1, -1));
                 corners[CurrencyMesh.TOPRIGHTFRONT] = App.crossHairNode.getChild(0).getWorldTranslation().add(new Vector3f(1, 1, 1));
 
-                CurrencyMesh newSuperCube = new CurrencyMesh(CurrencyMesh.genSurfaces(corners), "SuperCube_" + App.player.meshes.size()) {
-
-                    @Override
-                    public void onClick(Vector2f uv) {
-
-                        super.onClick(uv);
-                        System.out.println("Click");
-                    }
-                };
+                CurrencyMesh newSuperCube = new CurrencyMesh(CurrencyMesh.genSurfaces(corners), "SuperCube_" + App.player.meshes.size());
+                
+//                {
+//
+//                    @Override
+//                    public void onClick(Vector2f uv) {
+//
+//                        super.onClick(uv);
+//                        System.out.println("Click");
+//                    }
+//                };
                 
                 App.player.addCurrencyMesh(newSuperCube);
                 for (CurrencyMesh c : App.player.meshes.sequencedValues()) {
@@ -711,9 +716,12 @@ public CameraNode camNode;
         
             @Override
             public void onClick(Vector2f uv){
-            
                 App.scaleMode = !App.scaleMode;
-                System.out.println("Scale Mode: " + App.scaleMode);
+                if (App.scaleMode) {
+                    App.moveMode = null;
+                }
+//                App.scaleMode = !App.scaleMode;
+//                System.out.println("Scale Mode: " + App.scaleMode);
                 //App.selectMode(Mode.MESH);
                 //System.out.println("Scale");
             }
@@ -1495,9 +1503,11 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
         if (App.clickNames.contains("ClickMesh") && App.clickNames.contains("Shift")) {
 
             System.out.println("Pressing Shift");
-            shiftClick();
+            
             if (App.scaleMode) {
                 scale();
+            } else {
+                shiftClick();
             }
            // pickMeshAtCursor(true);
         }

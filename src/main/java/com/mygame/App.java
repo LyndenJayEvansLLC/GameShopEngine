@@ -149,15 +149,15 @@ public class App {
 //            App.pivotNode.detachChild(App.atmsPivotNode);
 //        }
         
-//        if (mode == Mode.ATMS) {
-//            if (App.atmsPivotNode.getParent() != App.pivotNode) {
-//                App.pivotNode.attachChild(App.atmsPivotNode);
-//            }
-//            CurrencyMesh active = (App.selectedMesh != null) ? App.selectedMesh : App.player.meshes.sequencedValues().iterator().next();
-//            App.syncATMSSidePanels(active);
-//        } else {
-//            App.pivotNode.detachChild(App.atmsPivotNode);
-//        }
+        if (mode == Mode.ATMS) {
+            if (App.atmsPivotNode.getParent() != App.pivotNode) {
+                App.pivotNode.attachChild(App.atmsPivotNode);
+            }
+            CurrencyMesh active = (App.selectedMesh != null) ? App.selectedMesh : App.player.meshes.sequencedValues().iterator().next();
+            App.syncATMSSidePanels(active);
+        } else {
+            App.pivotNode.detachChild(App.atmsPivotNode);
+        }
 if (mode == Mode.ATMS) {
             if (App.atmsPivotNode.getParent() != App.pivotNode) {
                 App.pivotNode.attachChild(App.atmsPivotNode);

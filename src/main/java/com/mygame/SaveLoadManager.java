@@ -231,11 +231,76 @@ public class SaveLoadManager {
         }
     }
 
+//    public void loadSelectedFolder() {
+//        File target = (selectedEntry != null && selectedEntry.isDirectory())
+//                ? selectedEntry
+//                : currentDirectory;
+//        if (target == null || !target.exists() || !target.isDirectory()) {
+//            return;
+//        }
+//
+//        File[] files = target.listFiles((dir, name) -> name.endsWith(".GameShop"));
+//        if (files == null || files.length == 0) {
+//            System.out.println("No .GameShop files found in " + target.getPath());
+//            return;
+//        }
+//
+//        Arrays.sort(files, Comparator.comparing(File::getName));
+//        BinaryImporter importer = BinaryImporter.getInstance();
+//        importer.setAssetManager(App.app.getAssetManager());
+//
+//        List<CurrencyMesh> loadedMeshes = new ArrayList<>();
+//        List<CurrencySurface> loadedSurfaces = new ArrayList<>();
+//        GameShopPlayer loadedPlayer = null;
+//
+//        for (File f : files) {
+//            try {
+//                Savable s = importer.load(f);
+//                if (s instanceof GameShopPlayer p) {
+//                    loadedPlayer = p;
+//                } else if (s instanceof CurrencyMesh cm) {
+//                    loadedMeshes.add(cm);
+//                } else if (s instanceof CurrencySurface cs) {
+//                    loadedSurfaces.add(cs);
+//                } else if (s instanceof ATMS a && App.selectedSurface != null) {
+//                    App.selectedSurface.atms = a;
+//                    App.selectedSurface.atms.rebuildTexture();
+//                }
+//            } catch (IOException ex) {
+//                ex.printStackTrace();
+//            }
+//        }
+//
+//        if (loadedPlayer != null) {
+//            if (App.player != null && App.player.geom != null) {
+//                App.app.getRootNode().detachChild(App.player.geom);
+//                App.playerCollisions.remove(App.player.geom);
+//            }
+//            App.player = loadedPlayer;
+//            App.player.bake();
+//            App.player.genMarkerGeometries();
+//        } else if (!loadedMeshes.isEmpty()) {
+//            for (CurrencyMesh cm : loadedMeshes) {
+//                App.player.addCurrencyMesh(cm);
+//            }
+//            App.player.bake();
+//            App.player.genMarkerGeometries();
+//        } else if (!loadedSurfaces.isEmpty() && App.selectedMesh != null) {
+//            for (int i = 0; i < Math.min(6, loadedSurfaces.size()); i++) {
+//                App.selectedMesh.surfaces[i] = loadedSurfaces.get(i);
+//            }
+//            App.player.bake();
+//        }
+//
+//        System.out.println("Loaded folder: " + target.getPath());
+//    }
+    
     public void loadSelectedFolder() {
         File target = (selectedEntry != null && selectedEntry.isDirectory())
                 ? selectedEntry
                 : currentDirectory;
         if (target == null || !target.exists() || !target.isDirectory()) {
+            System.out.println("Load target is not a valid folder: " + target);
             return;
         }
 
@@ -249,9 +314,10 @@ public class SaveLoadManager {
         BinaryImporter importer = BinaryImporter.getInstance();
         importer.setAssetManager(App.app.getAssetManager());
 
+        GameShopPlayer loadedPlayer = null;
         List<CurrencyMesh> loadedMeshes = new ArrayList<>();
         List<CurrencySurface> loadedSurfaces = new ArrayList<>();
-        GameShopPlayer loadedPlayer = null;
+        List<ATMS> loadedAtms = new ArrayList<>();
 
         for (File f : files) {
             try {
@@ -262,36 +328,121 @@ public class SaveLoadManager {
                     loadedMeshes.add(cm);
                 } else if (s instanceof CurrencySurface cs) {
                     loadedSurfaces.add(cs);
-                } else if (s instanceof ATMS a && App.selectedSurface != null) {
-                    App.selectedSurface.atms = a;
-                    App.selectedSurface.atms.rebuildTexture();
+                } else if (s instanceof ATMS a) {
+                    a.rebuildTexture();
+                    loadedAtms.add(a);
                 }
-            } catch (IOException ex) {
+            } catch (Exception ex) {
+                System.err.println("Failed to load " + f.getName() + ": " + ex.getMessage());
                 ex.printStackTrace();
             }
         }
 
-        if (loadedPlayer != null) {
-            if (App.player != null && App.player.geom != null) {
+        final GameShopPlayer finalPlayer = loadedPlayer;
+//        App.app.enqueue(() -> {
+            if (finalPlayer != null) {
+                clearExistingPlayerScene();
+                App.player = finalPlayer;
+                finalizeLoadedPlayer();
+            } else if (!loadedMeshes.isEmpty()) {
+                if (App.player == null) {
+                    App.player = new GameShopPlayer(loadedMeshes.toArray(new CurrencyMesh[0]), target.getName());
+                } else {
+                    clearExistingPlayerScene();
+                    App.player.meshes.clear();
+                    for (CurrencyMesh cm : loadedMeshes) {
+                        App.player.addCurrencyMesh(cm);
+                    }
+                }
+                finalizeLoadedPlayer();
+            } else if (!loadedSurfaces.isEmpty() && App.selectedMesh != null) {
+                for (int i = 0; i < Math.min(6, loadedSurfaces.size()); i++) {
+                    CurrencySurface surf = loadedSurfaces.get(i);
+                    if (surf.atms != null) {
+                        surf.atms.rebuildTexture();
+                    }
+                    surf.initMeshBuffers();
+                    App.selectedMesh.surfaces[i] = surf;
+                }
+                App.selectedMesh.bake(true, true);
+                if (App.player != null) {
+                    App.player.bake();
+                }
+                App.syncATMSSidePanels(App.selectedMesh);
+            } else if (!loadedAtms.isEmpty() && App.selectedSurface != null) {
+                App.selectedSurface.atms = loadedAtms.get(0);
+                App.selectedSurface.atms.rebuildTexture();
+                App.selectedSurface.bake(false);
+                if (App.selectedMesh != null) {
+                    App.selectedMesh.bake(true, true);
+                    App.syncATMSSidePanels(App.selectedMesh);
+                }
+                if (App.player != null) {
+                    App.player.bake();
+                }
+            } else {
+                System.out.println("Nothing applicable to load in " + target.getPath());
+                return;
+            }
+
+            Main.refreshLoadDoc();
+            System.out.println("Loaded folder: " + target.getPath());
+//        });
+    }
+
+    private void clearExistingPlayerScene() {
+        App.deselectAllMarkerGeometries();
+        if (App.player != null) {
+            if (App.player.meshes != null) {
+                for (CurrencyMesh cm : App.player.meshes.sequencedValues()) {
+                    cm.hideMarkerGeometries();
+                    if (cm.geom != null) {
+                        App.app.getRootNode().detachChild(cm.geom);
+                        App.meshCollisions.remove(cm.geom);
+                    }
+                }
+            }
+            if (App.player.geom != null) {
                 App.app.getRootNode().detachChild(App.player.geom);
                 App.playerCollisions.remove(App.player.geom);
             }
-            App.player = loadedPlayer;
-            App.player.bake();
-            App.player.genMarkerGeometries();
-        } else if (!loadedMeshes.isEmpty()) {
-            for (CurrencyMesh cm : loadedMeshes) {
-                App.player.addCurrencyMesh(cm);
-            }
-            App.player.bake();
-            App.player.genMarkerGeometries();
-        } else if (!loadedSurfaces.isEmpty() && App.selectedMesh != null) {
-            for (int i = 0; i < Math.min(6, loadedSurfaces.size()); i++) {
-                App.selectedMesh.surfaces[i] = loadedSurfaces.get(i);
-            }
-            App.player.bake();
         }
+        App.markerCollisions.clear();
+    }
 
-        System.out.println("Loaded folder: " + target.getPath());
+    private void finalizeLoadedPlayer() {
+        if (App.player == null) {
+            return;
+        }
+        if (App.player.atms != null) {
+            App.player.atms.rebuildTexture();
+        }
+        if (App.player.meshes != null) {
+            for (CurrencyMesh cm : App.player.meshes.sequencedValues()) {
+                if (cm.atms != null) {
+                    cm.atms.rebuildTexture();
+                }
+                if (cm.surfaces != null) {
+                    for (CurrencySurface s : cm.surfaces) {
+                        if (s != null) {
+                            if (s.atms != null) {
+                                s.atms.rebuildTexture();
+                            }
+                            s.initMeshBuffers();
+                        }
+                    }
+                }
+            }
+        }
+        App.player.bake();
+        App.player.genMarkerGeometries();
+
+        if (App.player.meshes != null && !App.player.meshes.isEmpty()) {
+            CurrencyMesh first = App.player.meshes.sequencedValues().iterator().next();
+            App.selectMesh(first);
+            if (first.surfaces != null && first.surfaces.length > 0) {
+                App.selectedSurface = first.surfaces[0];
+            }
+        }
     }
 }

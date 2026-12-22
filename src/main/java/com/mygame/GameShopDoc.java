@@ -270,6 +270,7 @@ if (iChar < allWordsLength){
 // System.out.println(i);
             Vector4f store = this.characterTexCoordMap.get(c.character);
             
+            if (store != null){
           //  System.out.println(i);
             temp[i] = new Vector2f(store.x, store.y);
             temp[i + 1] =  new Vector2f(store.z, store.y);
@@ -279,6 +280,7 @@ if (iChar < allWordsLength){
             //if (i < charPool.length - 31){
             temp[i + 31] =  new Vector2f(store.z, store.w);
            // }
+            }
             i+=2;
            }
            iChar++;
