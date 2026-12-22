@@ -75,9 +75,25 @@ public class App {
     
     public static void selectMode(Mode mode){
         App.mode = mode;
+        
+        if (mode == Mode.ATMS && App.selectedMarkerGeometries != null) {
+            App.selectedMarkerGeometries.removeIf(mg -> mg == null || mg.cMesh != App.selectedMesh);
+        }
         for (GameShopDoc s : selectors.values()) {
             App.crossHairNode.detachChild(s.geom);
+            if (s.highlightGeom != null) {
+                App.crossHairNode.detachChild(s.highlightGeom);
+            }
         }
+
+        GameShopDoc activeDoc = selectors.get(mode);
+        App.crossHairNode.attachChild(activeDoc.geom);
+        if (activeDoc.highlightGeom != null) {
+            App.crossHairNode.attachChild(activeDoc.highlightGeom);
+        }
+//        for (GameShopDoc s : selectors.values()) {
+//            App.crossHairNode.detachChild(s.geom);
+//        }
         for (GameShopDoc b : buttons.values()) {
             App.crossHairNode.detachChild(b.geom);
         }
@@ -150,20 +166,46 @@ public class App {
 ////        }  
         
     }
-    
-    public static void selectMesh(CurrencyMesh mesh){
-    
-        for (CurrencyMesh c: App.player.meshes.sequencedValues()){
-        
-            c.hideMarkerGeometries();
+    public static void selectMesh(CurrencyMesh mesh) {
+        if (App.player != null && App.player.meshes != null) {
+            for (CurrencyMesh c : App.player.meshes.sequencedValues()) {
+                c.hideMarkerGeometries();
+                if (c != mesh) {
+                    c.deselectMarkerGeometries();
+                }
+            }
         }
-        
+
+        // Extra safety: drop any lingering marker in selectedMarkerGeometries
+        // whose cMesh is no longer the selected mesh (handles hidden/orphaned markers)
+        if (App.selectedMarkerGeometries != null) {
+            App.selectedMarkerGeometries.removeIf(mg -> mg == null || mg.cMesh != mesh);
+        }
+        if (App.currentMarkerGeometry != null && App.currentMarkerGeometry.cMesh != mesh) {
+            App.currentMarkerGeometry = null;
+        }
+
         App.selectedMesh = mesh;
-        App.selectedMesh.showMarkerGeometries();
-        App.syncATMSSidePanels(App.selectedMesh);
-        
-        
+        if (App.selectedMesh != null) {
+            if (App.mode == Mode.CREATE || App.mode == Mode.MESH) {
+                App.selectedMesh.showMarkerGeometries();
+            }
+            App.syncATMSSidePanels(App.selectedMesh);
+        }
     }
+//    public static void selectMesh(CurrencyMesh mesh){
+//    
+//        for (CurrencyMesh c: App.player.meshes.sequencedValues()){
+//        
+//            c.hideMarkerGeometries();
+//        }
+//        
+//        App.selectedMesh = mesh;
+//        App.selectedMesh.showMarkerGeometries();
+//        App.syncATMSSidePanels(App.selectedMesh);
+//        
+//        
+//    }
     
     public static void selectSurface(CurrencySurface surface){
     
@@ -225,4 +267,15 @@ public class App {
         }
     }
     
+    public static void deselectAllMarkerGeometries() {
+        if (App.player != null && App.player.meshes != null) {
+            for (CurrencyMesh c : App.player.meshes.sequencedValues()) {
+                c.deselectMarkerGeometries();
+            }
+        }
+        if (App.selectedMarkerGeometries != null) {
+            App.selectedMarkerGeometries.clear();
+        }
+        App.currentMarkerGeometry = null;
+    }
 }

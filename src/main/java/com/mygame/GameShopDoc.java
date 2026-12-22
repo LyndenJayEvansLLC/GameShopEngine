@@ -37,6 +37,7 @@ public class GameShopDoc extends CurrencySurface {
     
     int cursorIndex = 0;
     
+    public Geometry highlightGeom;
     
     
     public GameShopDoc(Vector3f[] vectors, ATMS atms, String address){
@@ -453,6 +454,7 @@ if (i % 30 == 0 && i > 0) {
                      
                    charPool[i].onClick(uv);
                    word.onClick(uv);
+                   showHighlightBehind(word);
                    isBreak = true;
                    break;
                     
@@ -707,6 +709,81 @@ if (i % 30 == 0 && i > 0) {
        // System.out.println(geom.getLocalTranslation());
        //  App.app.getCamera().lookAt(new Vector3f(), Vector3f.UNIT_Y);
     
+    }
+    
+    private void showHighlightBehind(GameShopWord word) {
+        if (word == null || charPool == null || vertices == null || geom == null) {
+            return;
+        }
+
+        int startIdx = word.startIndex;
+        int endIdx = word.endIndex;
+        if (startIdx < 0 || endIdx >= charPool.length || startIdx > endIdx) {
+            return;
+        }
+
+        // Compute the world/local bounding box of the clicked word's quads
+        float minX = Float.POSITIVE_INFINITY;
+        float minY = Float.POSITIVE_INFINITY;
+        float maxX = Float.NEGATIVE_INFINITY;
+        float maxY = Float.NEGATIVE_INFINITY;
+
+        Vector3f[] movedVerts = moveAllWords();
+        for (int i = startIdx; i <= endIdx; i++) {
+            GameShopChar ch = charPool[i];
+            if (ch == null || ch.indexes == null) {
+                continue;
+            }
+            for (int vIdx : ch.indexes) {
+                Vector3f v = movedVerts[vIdx];
+                if (v == null) {
+                    continue;
+                }
+                if (v.x < minX) {
+                    minX = v.x;
+                }
+                if (v.y < minY) {
+                    minY = v.y;
+                }
+                if (v.x > maxX) {
+                    maxX = v.x;
+                }
+                if (v.y > maxY) {
+                    maxY = v.y;
+                }
+            }
+        }
+
+        if (minX == Float.POSITIVE_INFINITY) {
+            return;
+        }
+
+        float padX = 0.08f;
+        float padY = 0.05f;
+        float width = (maxX - minX) + (padX * 2f);
+        float height = (maxY - minY) + (padY * 2f);
+        float centerX = (minX + maxX) * 0.5f;
+        float centerY = (minY + maxY) * 0.5f;
+
+        // Remove previous highlight before placing the new one
+        if (highlightGeom != null && highlightGeom.getParent() != null) {
+            highlightGeom.getParent().detachChild(highlightGeom);
+        }
+
+        com.jme3.scene.shape.Quad quad = new com.jme3.scene.shape.Quad(width, height);
+        highlightGeom = new Geometry(address + "_Highlight", quad);
+
+        Material mat = new Material(App.app.getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
+        mat.setColor("Color", ColorRGBA.Yellow);
+        mat.getAdditionalRenderState().setFaceCullMode(RenderState.FaceCullMode.Off);
+        highlightGeom.setMaterial(mat);
+
+        // Place slightly behind the text mesh so letters stay visible on top
+        highlightGeom.setLocalTranslation(centerX - width * 0.5f, centerY - height * 0.5f, -0.02f);
+
+        if (geom.getParent() != null) {
+            geom.getParent().attachChild(highlightGeom);
+        }
     }
 }
 //public class GameShopDoc {

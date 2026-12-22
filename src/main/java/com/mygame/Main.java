@@ -369,6 +369,14 @@ public class Main extends SimpleApplication {
         
         //  
         
+        App.docs.get("create").words.add(new GameShopWord("DESELECT", App.docs.get("create").cursorIndex, new Vector3f(-7f, 0.5f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                App.deselectAllMarkerGeometries();
+            }
+        });
+        App.docs.get("create").registerWord("DESELECT");
+        
         App.docs.get("create").words.add(new GameShopWord("NEWPLANE", App.docs.get("create").cursorIndex, new Vector3f(-7f, 2.5f, 0f)){
         
             @Override

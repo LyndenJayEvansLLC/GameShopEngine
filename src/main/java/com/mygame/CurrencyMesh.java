@@ -1248,4 +1248,22 @@ public static class SideCompletion {
                 | ((long) col & 0xFFFFL);
     }
 
+    public void deselectMarkerGeometries() {
+        if (markerGeometries == null) {
+            return;
+        }
+        for (MarkerGeometry mg : markerGeometries) {
+            if (mg == null) {
+                continue;
+            }
+            if (App.selectedMarkerGeometries != null) {
+                App.selectedMarkerGeometries.remove(mg);
+            }
+            if (App.currentMarkerGeometry == mg) {
+                App.currentMarkerGeometry = null;
+            }
+            // Optional: if MarkerGeometry has a visual deselect/unhighlight method, call it here
+            // e.g. mg.deselect();
+        }
+    }
 }
