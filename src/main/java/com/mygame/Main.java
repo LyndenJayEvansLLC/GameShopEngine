@@ -763,10 +763,10 @@ public class Main extends SimpleApplication {
             float yBot = yTop - 0.85f;
             CurrencyMesh activeMesh = (App.selectedMesh != null) ? App.selectedMesh : superCube;
             ATMS initialSideAtms = activeMesh.surfaces[side].atms;
-
+            ATMS panelCanvas = new ATMS(16, 16);
             CurrencySurface sidePanel = new CurrencySurface(
                     CurrencySurface.genSurfaceVectors(new Vector3f(3.0f, yBot, 0f), new Vector3f(3.85f, yTop, 0f)),
-                    initialSideAtms,
+                    panelCanvas,
                     "ATMS Side " + sideNames[i]) {
                 @Override
                 public void onClick(Vector2f uv) {
@@ -779,6 +779,27 @@ public class Main extends SimpleApplication {
                 }
             };
             sidePanel.bake(true);
+            App.atmsSidePanels[side] = sidePanel;
+            App.atmsPivotNode.attachChild(sidePanel.geom);
+//            CurrencySurface sidePanel = new CurrencySurface(
+//                    CurrencySurface.genSurfaceVectors(new Vector3f(3.0f, yBot, 0f), new Vector3f(3.85f, yTop, 0f)),
+//                    initialSideAtms,
+//                    "ATMS Side " + sideNames[i]) {
+//                @Override
+//                public void onClick(Vector2f uv) {
+//                    paintSidePanel(side, uv);
+////                    this.atms.update();
+////                    this.bake(false);
+//                }
+//
+//                @Override
+//                public void onDrag(Vector2f uv) {
+//                    paintSidePanel(side, uv);
+////                    this.atms.update();
+////                    this.bake(false);
+//                }
+//            };
+//            sidePanel.bake(true);
             App.atmsPivotNode.attachChild(sidePanel.geom);
         }
           App.docs.put("animate", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Animate"));

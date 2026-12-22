@@ -1580,6 +1580,44 @@ public class CurrencySurface {
 //        }
 //        return spherical;
 //    }
+    
+//    public static CurrencySurface[] atmsSidePanels = new CurrencySurface[6];
+//
+//    public static void syncATMSSidePanels(CurrencyMesh targetMesh) {
+//        if (targetMesh == null || targetMesh.surfaces == null || atmsSidePanels == null) {
+//            return;
+//        }
+//
+//        int tileSize = 16; // matches CurrencyMesh.atms slice width (16 * 6)
+//        for (int side = 0; side < 6; side++) {
+//            CurrencySurface panel = atmsSidePanels[side];
+//            CurrencySurface meshSurface = targetMesh.surfaces[side];
+//            if (panel == null || panel.atms == null || meshSurface == null) {
+//                continue;
+//            }
+//
+//            panel.atms.clear((byte) 0, (byte) 0, (byte) 0, (byte) 0);
+//
+//            // Prefer the baked atlas slice if available; fall back to the surface's ATMS
+//            if (targetMesh.atms != null && targetMesh.atms.width >= (side + 1) * tileSize) {
+//                panel.atms.snapshotATMS(
+//                        targetMesh.atms,
+//                        side * tileSize, 0,
+//                        tileSize, targetMesh.atms.height,
+//                        0, 0,
+//                        panel.atms.width, panel.atms.height);
+//            } else if (meshSurface.atms != null) {
+//                panel.atms.drawATMS(meshSurface.atms, 0, 0, panel.atms.width, panel.atms.height);
+//            }
+//
+//            panel.atms.update();
+//
+//            // Re-bind in case the material lost or cached an earlier Texture2D reference
+//            if (panel.geom != null && panel.geom.getMaterial() != null) {
+//                panel.geom.getMaterial().setTexture("ColorMap", panel.atms.getTexture());
+//            }
+//        }
+//    }
 }
 
 

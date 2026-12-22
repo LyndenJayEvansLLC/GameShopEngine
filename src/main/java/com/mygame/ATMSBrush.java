@@ -154,5 +154,8 @@ public class ATMSBrush {
         if (App.player != null) {
             App.player.bake();
         }
+        
+       
+        App.syncATMSSidePanels(targetMesh);
     }
 }
