@@ -42,6 +42,10 @@ public class GameShopPlayer implements Savable{
     public int[] indexes;
     public Geometry geom;
     
+//    public GameShopPlayer(){
+//    
+//    }
+    
     public GameShopPlayer(CurrencyMesh[] cMeshes, String address){
         
         this.address = address;

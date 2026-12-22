@@ -93,6 +93,9 @@ public class CurrencyMesh implements Savable {
     
     public MarkerGeometrySelectionMode selectionMode;
     
+    public CurrencyMesh(){
+    
+    }
     public CurrencyMesh(CurrencySurface[] surfaces, String address){
         
         this.surfaces = surfaces;

@@ -740,7 +740,8 @@ public class Main extends SimpleApplication {
         addDocWord(atmsDoc, "LEFTBRUSH", new Vector3f(-7.0f, 3.1f, 0f), null);
         addDocWord(atmsDoc, "CIRCLE", new Vector3f(-7.0f, 2.2f, 0f), uv -> App.atmsBrush.setShape(ATMSBrush.Shape.CIRCLE));
         addDocWord(atmsDoc, "SQUARE", new Vector3f(-7.0f, 1.7f, 0f), uv -> App.atmsBrush.setShape(ATMSBrush.Shape.SQUARE));
-        addDocWord(atmsDoc, "COLOR", new Vector3f(-7.0f, 1.2f, 0f), null);
+      //  addDocWord(atmsDoc, "COLOR", new Vector3f(-7.0f, 1.2f, 0f), null);
+        addDocWord(atmsDoc, "SIZE", new Vector3f(-7.0f, 1.2f, 0f), null);
         addDocWord(atmsDoc, "RED", new Vector3f(-7.0f, 0.7f, 0f), null);
         addDocWord(atmsDoc, "GREEN", new Vector3f(-7.0f, 0.1f, 0f), null);
         addDocWord(atmsDoc, "BLUE", new Vector3f(-7.0f, -0.5f, 0f), null);
@@ -765,6 +766,7 @@ public class Main extends SimpleApplication {
         brushPreviewPanel.bake(true);
         App.atmsPivotNode.attachChild(brushPreviewPanel.geom);
 
+        App.atmsPivotNode.attachChild(createSizeSliderSurface(-4.8f, 1.05f, -2.8f, 1.35f, App.atmsBrush.sizeSlider));
         App.atmsPivotNode.attachChild(createSliderSurface("RED", -4.8f, 0.55f, -2.8f, 0.85f, App.atmsBrush.redSlider));
         App.atmsPivotNode.attachChild(createSliderSurface("GREEN", -4.8f, -0.05f, -2.8f, 0.25f, App.atmsBrush.greenSlider));
         App.atmsPivotNode.attachChild(createSliderSurface("BLUE", -4.8f, -0.65f, -2.8f, -0.35f, App.atmsBrush.blueSlider));
@@ -1550,11 +1552,13 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
             @Override
             public void onClick(Vector2f uv) {
                 App.atmsBrush.setChannelFromUv(channel, uv);
+                refreshATMSValueLabels();
             }
 
             @Override
             public void onDrag(Vector2f uv) {
                 App.atmsBrush.setChannelFromUv(channel, uv);
+                refreshATMSValueLabels();
             }
         };
         slider.bake(true);
@@ -1654,5 +1658,81 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
             App.crossHairNode.attachChild(updated.geom);
         }
     }
+    
+    private com.jme3.scene.Geometry createSizeSliderSurface(
+            float x0, float y0, float x1, float y1, ATMS sliderAtms) {
+        CurrencySurface slider = new CurrencySurface(
+                CurrencySurface.genSurfaceVectors(new Vector3f(x0, y0, 0f), new Vector3f(x1, y1, 0f)),
+                sliderAtms,
+                "ATMS Slider SIZE") {
+            @Override
+            public void onClick(Vector2f uv) {
+                App.atmsBrush.setSizeFromUv(uv);
+                refreshATMSValueLabels();
+            }
+
+            @Override
+            public void onDrag(Vector2f uv) {
+                App.atmsBrush.setSizeFromUv(uv);
+                refreshATMSValueLabels();
+            }
+        };
+        slider.bake(true);
+        return slider.geom;
+    }
+    
+    public static void refreshATMSValueLabels() {
+    if (App.app == null || App.atmsBrush == null) {
+        return;
+    }
+    Main mainApp = (Main) App.app;
+    GameShopDoc oldDoc = App.docs.get("atms");
+    if (oldDoc != null && oldDoc.geom != null) {
+        App.crossHairNode.detachChild(oldDoc.geom);
+        App.surfaceCollisions.remove(oldDoc.geom);
+    }
+
+    ATMS baseAtms = new ATMS(App.atmsSizeGameShopPlayer);
+    GameShopDoc doc = new GameShopDoc(
+            CurrencySurface.genSurfaceVectors(new Vector3f(0, 0, 0), new Vector3f(4, 4, 0)),
+            baseAtms,
+            "ATMS");
+    App.docs.put("atms", doc);
+
+    mainApp.addDocWord(doc, "LEFTBRUSH", new Vector3f(-7.0f, 3.1f, 0f), null);
+    mainApp.addDocWord(doc, "CIRCLE", new Vector3f(-7.0f, 2.2f, 0f), uv -> App.atmsBrush.setShape(ATMSBrush.Shape.CIRCLE));
+    mainApp.addDocWord(doc, "SQUARE", new Vector3f(-7.0f, 1.7f, 0f), uv -> App.atmsBrush.setShape(ATMSBrush.Shape.SQUARE));
+
+    mainApp.addDocWord(doc, "SIZE", new Vector3f(-7.0f, 1.2f, 0f), null);
+    mainApp.addDocWord(doc, String.valueOf(App.atmsBrush.radiusOrSize), new Vector3f(-2.5f, 1.2f, 0f), null);
+
+    mainApp.addDocWord(doc, "RED", new Vector3f(-7.0f, 0.7f, 0f), null);
+    mainApp.addDocWord(doc, String.valueOf(App.atmsBrush.red), new Vector3f(-2.5f, 0.7f, 0f), null);
+
+    mainApp.addDocWord(doc, "GREEN", new Vector3f(-7.0f, 0.1f, 0f), null);
+    mainApp.addDocWord(doc, String.valueOf(App.atmsBrush.green), new Vector3f(-2.5f, 0.1f, 0f), null);
+
+    mainApp.addDocWord(doc, "BLUE", new Vector3f(-7.0f, -0.5f, 0f), null);
+    mainApp.addDocWord(doc, String.valueOf(App.atmsBrush.blue), new Vector3f(-2.5f, -0.5f, 0f), null);
+
+    mainApp.addDocWord(doc, "ALPHA", new Vector3f(-7.0f, -1.1f, 0f), null);
+    mainApp.addDocWord(doc, String.valueOf(App.atmsBrush.alpha), new Vector3f(-2.5f, -1.1f, 0f), null);
+
+    mainApp.addDocWord(doc, "RIGHTSIDES", new Vector3f(4.2f, 3.1f, 0f), null);
+    mainApp.addDocWord(doc, "FRONT", new Vector3f(4.2f, 2.5f, 0f), null);
+    mainApp.addDocWord(doc, "BACK", new Vector3f(4.2f, 1.5f, 0f), null);
+    mainApp.addDocWord(doc, "LEFT", new Vector3f(4.2f, 0.5f, 0f), null);
+    mainApp.addDocWord(doc, "RIGHT", new Vector3f(4.2f, -0.5f, 0f), null);
+    mainApp.addDocWord(doc, "TOP", new Vector3f(4.2f, -1.5f, 0f), null);
+    mainApp.addDocWord(doc, "BOTTOM", new Vector3f(4.2f, -2.5f, 0f), null);
+
+    doc.drawAllWords();
+    doc.bake(true);
+
+    App.selectors.put(Mode.ATMS, doc);
+    if (App.mode == Mode.ATMS) {
+        App.crossHairNode.attachChild(doc.geom);
+    }
+}
 }
 

@@ -32,6 +32,55 @@ public class ATMSBrush {
     public final ATMS blueSlider = new ATMS(256, 1);
     public final ATMS alphaSlider = new ATMS(256, 1);
 
+    
+//    public final ATMS brushPreview = new ATMS(App.atmsSizeCurrencySurface);
+//    public final ATMS redSlider = new ATMS(256, 1);
+//    public final ATMS greenSlider = new ATMS(256, 1);
+//    public final ATMS blueSlider = new ATMS(256, 1);
+//    public final ATMS alphaSlider = new ATMS(256, 1);
+    public final ATMS sizeSlider = new ATMS(256, 1);
+
+    public int getMaxBrushSize() {
+        // Replace with atmsSizeCurrencyMesh.x if you have that field in App/Main
+        int max = (App.atmsSizeCurrencySurface != null) ? (int) App.atmsSizeCurrencySurface.x : 256;
+        return Math.max(1, max);
+    }
+
+    public void setSizeFromUv(Vector2f uv) {
+        int maxSize = getMaxBrushSize();
+        float clampedU = Math.max(0f, Math.min(1f, uv.x));
+        int value = 1 + Math.round(clampedU * (maxSize - 1));
+        radiusOrSize = Math.max(1, Math.min(maxSize, value));
+        rebuildSliders();
+        rebuildBrushPreview();
+    }
+
+   // @Override
+    public void rebuildSliders() {
+        fillChannelStrip(redSlider, "RED", red);
+        fillChannelStrip(greenSlider, "GREEN", green);
+        fillChannelStrip(blueSlider, "BLUE", blue);
+        fillChannelStrip(alphaSlider, "ALPHA", alpha);
+        fillSizeStrip(sizeSlider, radiusOrSize, getMaxBrushSize());
+    }
+
+    private void fillSizeStrip(ATMS strip, int activeValue, int maxValue) {
+        int clampedActive = Math.max(1, Math.min(maxValue, activeValue));
+        int markerX = (maxValue <= 1)
+                ? 0
+                : Math.round(((clampedActive - 1f) / (maxValue - 1f)) * (strip.width - 1));
+
+        for (int x = 0; x < strip.width; x++) {
+            byte r = 90, g = 90, b = 90, a = (byte) 255;
+            if (Math.abs(x - markerX) <= 2) {
+                r = (byte) 255;
+                g = (byte) 255;
+                b = (byte) 255;
+            }
+            strip.setPixel(x, 0, r, g, b, a);
+        }
+        strip.update();
+    }
     public ATMSBrush() {
         rebuildAll();
     }
@@ -64,12 +113,12 @@ public class ATMSBrush {
         rebuildBrushPreview();
     }
 
-    public void rebuildSliders() {
-        fillChannelStrip(redSlider, "RED", red);
-        fillChannelStrip(greenSlider, "GREEN", green);
-        fillChannelStrip(blueSlider, "BLUE", blue);
-        fillChannelStrip(alphaSlider, "ALPHA", alpha);
-    }
+//    public void rebuildSliders() {
+//        fillChannelStrip(redSlider, "RED", red);
+//        fillChannelStrip(greenSlider, "GREEN", green);
+//        fillChannelStrip(blueSlider, "BLUE", blue);
+//        fillChannelStrip(alphaSlider, "ALPHA", alpha);
+//    }
 
     private void fillChannelStrip(ATMS strip, String channel, int activeValue) {
         for (int x = 0; x < strip.width; x++) {
@@ -107,12 +156,14 @@ public class ATMSBrush {
         byte g = (byte) green;
         byte b = (byte) blue;
         byte a = (byte) alpha;
+        
+        int radius = Math.max(1, Math.min(getMaxBrushSize(), radiusOrSize));
 
         if (shape == Shape.CIRCLE) {
-            brushPreview.drawCircle((int)App.atmsSizeCurrencySurface.x / 2, (int) App.atmsSizeCurrencySurface.y / 2, radiusOrSize, r, g, b, a);
+            brushPreview.drawCircle((int)App.atmsSizeCurrencySurface.x / 2, (int) App.atmsSizeCurrencySurface.y / 2, radius, r, g, b, a);
         } else {
             int start = 8 - (radiusOrSize / 2);
-            brushPreview.drawSquare(start, start, radiusOrSize, r, g, b, a);
+            brushPreview.drawSquare(start, start, radius, r, g, b, a);
         }
         brushPreview.update();
     }
@@ -158,4 +209,6 @@ public class ATMSBrush {
        
         App.syncATMSSidePanels(targetMesh);
     }
+    
+   
 }

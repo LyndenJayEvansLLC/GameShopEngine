@@ -47,6 +47,9 @@ public class CurrencySurface implements Savable {
     
     public static final int LENGTH = 7;
     
+    public CurrencySurface(){
+    
+    }
     
     public CurrencySurface(Vector3f[] controlPoints, ATMS atms, String address){
         //super(vectors, atms, address);
