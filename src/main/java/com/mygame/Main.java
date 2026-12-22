@@ -692,24 +692,95 @@ public class Main extends SimpleApplication {
  
         App.docs.get("mesh").bake(true);
         
-          App.docs.put("atms", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "ATMS"));
- 
-        App.docs.get("atms").words.add(new GameShopWord("ATMSSTUFFHERE", App.docs.get("atms").cursorIndex, new Vector3f(-7f, 3.0f, 0f)){
+//          App.docs.put("atms", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "ATMS"));
+// 
+//        App.docs.get("atms").words.add(new GameShopWord("ATMSSTUFFHERE", App.docs.get("atms").cursorIndex, new Vector3f(-7f, 3.0f, 0f)){
+//        
+//            @Override
+//            public void onClick(Vector2f uv){
+//            
+//                //App.selectMode(Mode.ATMS);
+//                System.out.println("ATMS Stuff");
+//            }
+//        });
+//        App.docs.get("atms").registerWord("ATMSSTUFFHERE");
         
-            @Override
-            public void onClick(Vector2f uv){
-            
-                //App.selectMode(Mode.ATMS);
-                System.out.println("ATMS Stuff");
-            }
-        });
-        App.docs.get("atms").registerWord("ATMSSTUFFHERE");
         
-        
-         App.docs.get("atms").drawAllWords();
+       //  App.docs.get("atms").drawAllWords();
    
-        App.docs.get("atms").bake(true);
+       
+       // App.docs.get("atms").bake(true);
         
+        // --- GameShopDoc section labels for ATMS Mode ---
+        App.docs.put("atms", new GameShopDoc(
+                CurrencySurface.genSurfaceVectors(new Vector3f(0, 0, 0), new Vector3f(4, 4, 0)),
+                atms,
+                "ATMS"));
+
+        GameShopDoc atmsDoc = App.docs.get("atms");
+        addDocWord(atmsDoc, "LEFTBRUSH", new Vector3f(-7.0f, 3.1f, 0f), null);
+        addDocWord(atmsDoc, "CIRCLE", new Vector3f(-7.0f, 2.2f, 0f), uv -> App.atmsBrush.setShape(ATMSBrush.Shape.CIRCLE));
+        addDocWord(atmsDoc, "SQUARE", new Vector3f(-7.0f, 1.7f, 0f), uv -> App.atmsBrush.setShape(ATMSBrush.Shape.SQUARE));
+        addDocWord(atmsDoc, "COLOR", new Vector3f(-7.0f, 1.2f, 0f), null);
+        addDocWord(atmsDoc, "RED", new Vector3f(-7.0f, 0.7f, 0f), null);
+        addDocWord(atmsDoc, "GREEN", new Vector3f(-7.0f, 0.1f, 0f), null);
+        addDocWord(atmsDoc, "BLUE", new Vector3f(-7.0f, -0.5f, 0f), null);
+        addDocWord(atmsDoc, "ALPHA", new Vector3f(-7.0f, -1.1f, 0f), null);
+
+        addDocWord(atmsDoc, "RIGHTSIDES", new Vector3f(4.2f, 3.1f, 0f), null);
+        addDocWord(atmsDoc, "FRONT", new Vector3f(4.2f, 2.5f, 0f), null);
+        addDocWord(atmsDoc, "BACK", new Vector3f(4.2f, 1.5f, 0f), null);
+        addDocWord(atmsDoc, "LEFT", new Vector3f(4.2f, 0.5f, 0f), null);
+        addDocWord(atmsDoc, "RIGHT", new Vector3f(4.2f, -0.5f, 0f), null);
+        addDocWord(atmsDoc, "TOP", new Vector3f(4.2f, -1.5f, 0f), null);
+        addDocWord(atmsDoc, "BOTTOM", new Vector3f(4.2f, -2.5f, 0f), null);
+
+        atmsDoc.drawAllWords();
+        atmsDoc.bake(true);
+
+// --- PivotNode ATMS UI (Left: Brush + RGBA sliders, Right: 6 Mesh Sides) ---
+        CurrencySurface brushPreviewPanel = new CurrencySurface(
+                CurrencySurface.genSurfaceVectors(new Vector3f(-4.5f, 2.2f, 0f), new Vector3f(-3.3f, 3.4f, 0f)),
+                App.atmsBrush.brushPreview,
+                "ATMS Brush Preview");
+        brushPreviewPanel.bake(true);
+        App.atmsPivotNode.attachChild(brushPreviewPanel.geom);
+
+        App.atmsPivotNode.attachChild(createSliderSurface("RED", -4.8f, 0.55f, -2.8f, 0.85f, App.atmsBrush.redSlider));
+        App.atmsPivotNode.attachChild(createSliderSurface("GREEN", -4.8f, -0.05f, -2.8f, 0.25f, App.atmsBrush.greenSlider));
+        App.atmsPivotNode.attachChild(createSliderSurface("BLUE", -4.8f, -0.65f, -2.8f, -0.35f, App.atmsBrush.blueSlider));
+        App.atmsPivotNode.attachChild(createSliderSurface("ALPHA", -4.8f, -1.25f, -2.8f, -0.95f, App.atmsBrush.alphaSlider));
+
+        String[] sideNames = {"FRONT", "BACK", "LEFT", "RIGHT", "TOP", "BOTTOM"};
+        int[] sideIds = {
+            CurrencyMesh.FRONT, CurrencyMesh.BACK, CurrencyMesh.LEFT,
+            CurrencyMesh.RIGHT, CurrencyMesh.TOP, CurrencyMesh.BOTTOM
+        };
+
+        for (int i = 0; i < sideNames.length; i++) {
+            final int side = sideIds[i];
+            float yTop = 3.1f - (i * 1.05f);
+            float yBot = yTop - 0.85f;
+            CurrencyMesh activeMesh = (App.selectedMesh != null) ? App.selectedMesh : superCube;
+            ATMS initialSideAtms = activeMesh.surfaces[side].atms;
+
+            CurrencySurface sidePanel = new CurrencySurface(
+                    CurrencySurface.genSurfaceVectors(new Vector3f(3.0f, yBot, 0f), new Vector3f(3.85f, yTop, 0f)),
+                    initialSideAtms,
+                    "ATMS Side " + sideNames[i]) {
+                @Override
+                public void onClick(Vector2f uv) {
+                    paintSidePanel(side, uv);
+                }
+
+                @Override
+                public void onDrag(Vector2f uv) {
+                    paintSidePanel(side, uv);
+                }
+            };
+            sidePanel.bake(true);
+            App.atmsPivotNode.attachChild(sidePanel.geom);
+        }
           App.docs.put("animate", new GameShopDoc(CurrencySurface.genSurfaceVectors(new Vector3f(0,0,0), new Vector3f(4,4,0)), atms, "Animate"));
  
         App.docs.get("animate").words.add(new GameShopWord("ANIMATESTUFFHERE", App.docs.get("animate").cursorIndex, new Vector3f(-7f, 3.0f, 0f)){
@@ -1402,6 +1473,48 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
             App.player.initGameShopPlayer();
             App.player.bake();
         }
+    }
+    
+    private void addDocWord(GameShopDoc doc, String word, Vector3f pos, java.util.function.Consumer<Vector2f> action) {
+        doc.words.add(new GameShopWord(word, doc.cursorIndex, pos) {
+            @Override
+            public void onClick(Vector2f uv) {
+                if (action != null) {
+                    action.accept(uv);
+                }
+            }
+        });
+        doc.registerWord(word);
+    }
+
+    private com.jme3.scene.Geometry createSliderSurface(
+            String channel, float x0, float y0, float x1, float y1, ATMS sliderAtms) {
+        CurrencySurface slider = new CurrencySurface(
+                CurrencySurface.genSurfaceVectors(new Vector3f(x0, y0, 0f), new Vector3f(x1, y1, 0f)),
+                sliderAtms,
+                "ATMS Slider " + channel) {
+            @Override
+            public void onClick(Vector2f uv) {
+                App.atmsBrush.setChannelFromUv(channel, uv);
+            }
+
+            @Override
+            public void onDrag(Vector2f uv) {
+                App.atmsBrush.setChannelFromUv(channel, uv);
+            }
+        };
+        slider.bake(true);
+        return slider.geom;
+    }
+
+    private void paintSidePanel(int side, Vector2f uv) {
+        if (App.selectedMesh == null && App.player != null && !App.player.meshes.isEmpty()) {
+            App.selectedMesh = App.player.meshes.sequencedValues().iterator().next();
+        }
+        if (App.selectedMesh == null) {
+            return;
+        }
+        App.atmsBrush.paintMeshSide(App.selectedMesh, side, uv);
     }
 }
 

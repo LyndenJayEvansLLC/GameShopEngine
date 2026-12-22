@@ -43,6 +43,9 @@ public class App {
     //public static FontMaker fontMaker;
     public static MarkerGeometry currentMarkerGeometry;
     
+    public static Node atmsPivotNode;
+    public static ATMSBrush atmsBrush;
+    
     public App(SimpleApplication app){
         
         App.app = app;
@@ -62,48 +65,77 @@ public class App {
         
         App.clickNames = new HashSet<>();
         App.selectedMarkerGeometries = new HashSet<>();
+        
+        App.atmsPivotNode = new Node("ATMSPivotNode");
+        App.atmsBrush = new ATMSBrush();
 //        App.selectMode(Mode.CREATE);
        // App.docs = new HashMap<>();
       //  App.fontMaker = new FontMaker();
     }
     
     public static void selectMode(Mode mode){
-        
         App.mode = mode;
-        for (GameShopDoc s: selectors.values()){
-            
-           // System.out.println(s.geom.getParent().getName());
-        
+        for (GameShopDoc s : selectors.values()) {
             App.crossHairNode.detachChild(s.geom);
         }
-        
-         for (GameShopDoc b: buttons.values()){
-        
+        for (GameShopDoc b : buttons.values()) {
             App.crossHairNode.detachChild(b.geom);
         }
-    
-         App.crossHairNode.attachChild(selectors.get(mode).geom);
-//         App.app.getRootNode().attachChild(buttons.get(mode).geom);
-              
-//        if(null != mode)switch (mode) {
+        App.crossHairNode.attachChild(selectors.get(mode).geom);
+
+// MarkerGeometries: hidden in ATMS mode, visible in CREATE and MESH modes for selectedMesh
+        if (App.player != null) {
+            for (CurrencyMesh c : App.player.meshes.sequencedValues()) {
+                c.hideMarkerGeometries();
+            }
+        }
+        if ((mode == Mode.CREATE || mode == Mode.MESH) && App.selectedMesh != null) {
+            App.selectedMesh.showMarkerGeometries();
+        }
+
+// PivotNode ATMS panels: only attached in ATMS mode
+        if (mode == Mode.ATMS) {
+            if (App.atmsPivotNode.getParent() != App.pivotNode) {
+                App.pivotNode.attachChild(App.atmsPivotNode);
+            }
+        } else {
+            App.pivotNode.detachChild(App.atmsPivotNode);
+        }
+//        App.mode = mode;
+//        for (GameShopDoc s: selectors.values()){
 //            
-//            case CREATE -> {
-//                
-//               // App.app.getRootNode().attachChild(buttons.get(mode).geom);
-//               System.out.println("CREATE");
-//            }
-//            case MESH -> {
-//                System.out.println("MESH");
-//            }
-//            case ATMS -> {
-//            }
-//            case ANIMATE -> {
-//            }
-//            case SAVE -> {
-//            }
-//            default -> {
-//            }
-//        }  
+//           // System.out.println(s.geom.getParent().getName());
+//        
+//            App.crossHairNode.detachChild(s.geom);
+//        }
+//        
+//         for (GameShopDoc b: buttons.values()){
+//        
+//            App.crossHairNode.detachChild(b.geom);
+//        }
+//    
+//         App.crossHairNode.attachChild(selectors.get(mode).geom);
+////         App.app.getRootNode().attachChild(buttons.get(mode).geom);
+//              
+////        if(null != mode)switch (mode) {
+////            
+////            case CREATE -> {
+////                
+////               // App.app.getRootNode().attachChild(buttons.get(mode).geom);
+////               System.out.println("CREATE");
+////            }
+////            case MESH -> {
+////                System.out.println("MESH");
+////            }
+////            case ATMS -> {
+////            }
+////            case ANIMATE -> {
+////            }
+////            case SAVE -> {
+////            }
+////            default -> {
+////            }
+////        }  
         
     }
     
