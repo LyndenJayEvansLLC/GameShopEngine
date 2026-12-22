@@ -14,19 +14,26 @@ As a condition of using the Software, Licensee grants Lynden Jay Evans a perpetu
 
 Furthermore, Licensee agrees that Lynden Jay Evans retains the unrestricted right to independently develop, create, publish, and commercialize any game, software, asset, or project that is identical or substantially similar to any Created Work made with the Software, without obligation, attribution, or compensation to Licensee.
 
-### 4. Third-Party Content
+### 4. Open-Source Requirement (GitHub Precompilation)
+All Created Works and any derivative works created using, modified from, or built with the GameShop Engine must be made open source in a publicly accessible repository on GitHub prior to compilation. Licensee must upload and maintain the complete corresponding source code, scripts, and project files on GitHub in an uncompiled state before generating, publishing, or distributing any compiled binaries or builds.
+
+### 5. Revenue Share (50%)
+As a condition of using the Software to create any Created Work or derivative work, Licensee agrees to pay Lynden Jay Evans a fifty percent (50%) revenue share of all gross revenue generated from the sale, licensing, subscriptions, in-app purchases, advertisements, sponsorships, or any other monetization of such Created Works or derivative works.
+
+Licensee shall provide accurate quarterly revenue reports and remit all owed payments to Lynden Jay Evans within thirty (30) days after the end of each calendar quarter.
+
+### 6. Third-Party Content
 This license does not grant Licensor ownership over third-party assets (such as licensed music, fonts, plugins, or artwork) that Licensee did not create and only imported into the Software. Licensee warrants that they have the legal right to use any third-party materials included in their Created Works.
 
-### 5. Disclaimer of Warranty
+### 7. Disclaimer of Warranty
 The Software is provided "AS IS", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement.
 
-### 6. Limitation of Liability
+### 8. Limitation of Liability
 In no event shall Lynden Jay Evans be liable for any claim, damages, or other liability arising from the use of the Software or the creation, distribution, or exercise of rights over any Created Works.
 
-### 7. Termination
-This Agreement is effective until terminated. Licensor may terminate this license at any time if Licensee fails to comply with any term. Upon termination, Licensee must cease using the Software, though Section 3 (Licensor’s Right to Created Works) shall survive termination.
+### 9. Termination
+This Agreement is effective until terminated. Licensor may terminate this license at any time if Licensee fails to comply with any term. Upon termination, Licensee must cease using the Software, though Section 3 (Licensor’s Right to Created Works), Section 4 (Open-Source Requirement (GitHub Precompilation)), and Section 5 (Revenue Share) shall survive termination.
 
-### 8. Governing Law
+### 10. Governing Law
 This Agreement shall be governed by and construed in accordance with the laws of the jurisdiction in which Lynden Jay Evans resides, without regard to conflict-of-law principles.
-
  
