@@ -24,7 +24,7 @@ public class ATMSBrush {
     public int green = 255;
     public int blue = 255;
     public int alpha = 255;
-    public int radiusOrSize = 4;
+    public int radiusOrSize = (int) App.atmsSizeCurrencySurface.x / 8;
 
     public final ATMS brushPreview = new ATMS(App.atmsSizeCurrencySurface);
     public final ATMS redSlider = new ATMS(256, 1);
@@ -109,7 +109,7 @@ public class ATMSBrush {
         byte a = (byte) alpha;
 
         if (shape == Shape.CIRCLE) {
-            brushPreview.drawCircle(8, 8, radiusOrSize, r, g, b, a);
+            brushPreview.drawCircle((int)App.atmsSizeCurrencySurface.x / 2, (int) App.atmsSizeCurrencySurface.y / 2, radiusOrSize, r, g, b, a);
         } else {
             int start = 8 - (radiusOrSize / 2);
             brushPreview.drawSquare(start, start, radiusOrSize, r, g, b, a);
