@@ -92,7 +92,7 @@ public class CurrencyMesh {
         this.surfaces = surfaces;
         this.address = address;
         
-        this.atms = new ATMS(16 * 6, 16);
+        this.atms = new ATMS((int)App.atmsSizeCurrencySurface.x * 6, (int)App.atmsSizeCurrencySurface.y);
         this.controlPoints = new Vector3f[surfaces[0].controlPoints.length * 6];
         this.vertices = new Vector3f[surfaces[0].vertices.length * 6];
         this.texCoords = new Vector2f[surfaces[0].texCoords.length * 6];
@@ -196,7 +196,7 @@ public void hideMarkerGeometries() {
     
         CurrencySurface[] s = new CurrencySurface[6];
               
-        ATMS atms = new ATMS(16,16);
+        ATMS atms = new ATMS(App.atmsSizeCurrencySurface);
         atms.clear((byte)0, (byte)0, (byte)255, (byte)255);
         atms.drawCircle(atms.width/2, atms.height/2, atms.width/2, (byte)0, (byte)0, (byte)127, (byte)255);
         atms.update();
@@ -429,7 +429,7 @@ public void hideMarkerGeometries() {
                 }
               
                 atms.drawATMS(s.atms, cursor.get("ATMSx"), 0 );
-                cursor.put("ATMSx", cursor.get("ATMSx") + 16);
+                cursor.put("ATMSx", cursor.get("ATMSx") + (int) App.atmsSizeCurrencySurface.x);
                 atms.update();
                 
                 for (int i = 0; i < s.texCoords.length; i++){

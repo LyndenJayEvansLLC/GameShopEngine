@@ -146,6 +146,7 @@ public class Main extends SimpleApplication {
         App app = new App(this);
         checkRAM();
         
+      
         assetManager.registerLoader(BinaryLoader.class, "atms");
         
         App.clickNames = new HashSet<>();
@@ -167,7 +168,7 @@ public class Main extends SimpleApplication {
         inputManager.addListener(clickAnalogListener, "Shift");
         //System.out.println("DeCasteljaus " + CurrencySurface.deCasteljaus(new Vector3f[]{new Vector3f(0,0,0), new Vector3f(1,0,0), new Vector3f(2,2,0), new Vector3f(3,1,0)}, 0.5f));
         
-        ATMS atms = new ATMS(256,256);
+        ATMS atms = new ATMS(App.atmsSizeGameShopPlayer);
         // Loads "assets/Data/level1.sav"
 //        ATMS loadAtms = (ATMS) assetManager.loadAsset("ATMS/Fonts/Default/L.font.atms");
 //
@@ -329,6 +330,7 @@ public class Main extends SimpleApplication {
             public void onClick(Vector2f uv){
             
                 System.out.println("Create New SuperCube");
+                checkRAM();
                 //
                 
                 Vector3f[] corners = new Vector3f[8];
@@ -772,7 +774,7 @@ public class Main extends SimpleApplication {
             float yBot = yTop - 0.85f;
             CurrencyMesh activeMesh = (App.selectedMesh != null) ? App.selectedMesh : superCube;
             ATMS initialSideAtms = activeMesh.surfaces[side].atms;
-            ATMS panelCanvas = new ATMS(16, 16);
+            ATMS panelCanvas = new ATMS(App.atmsSizeCurrencySurface);
             CurrencySurface sidePanel = new CurrencySurface(
                     CurrencySurface.genSurfaceVectors(new Vector3f(3.0f, yBot, 0f), new Vector3f(3.85f, yTop, 0f)),
                     panelCanvas,

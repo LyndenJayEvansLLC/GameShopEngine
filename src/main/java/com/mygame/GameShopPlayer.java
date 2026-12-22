@@ -48,7 +48,7 @@ public class GameShopPlayer{
             i++;
         }
         
-        this.atms = new ATMS(256,256); //256 squares
+        this.atms = new ATMS(App.atmsSizeGameShopPlayer); //256 squares
         
 //        vertices = new Vector3f[cMeshes[0].vertices.length * cMeshes.length];
 //         for (int i = 0; i < vertices.length; i++){
@@ -190,8 +190,8 @@ public class GameShopPlayer{
     public void initGameShopPlayer() {
         
         mesh = new Mesh();
-        int tileSize = 16;
-        int atlasSize = 256;
+        int tileSize = (int)App.atmsSizeCurrencySurface.x;
+        int atlasSize = (int)App.atmsSizeGameShopPlayer.x;
         int gridCount = atlasSize / tileSize; // 16 cells per row/column
         float cellUv = 1f / gridCount;
 
@@ -337,8 +337,8 @@ public class GameShopPlayer{
         //System.out.println("MarkerGeoms " + total);
     }
     
-    private static final int ATLAS_TILE_SIZE = 16;
-    private static final int ATLAS_GRID_COUNT = 256 / ATLAS_TILE_SIZE; // 16
+    private static final int ATLAS_TILE_SIZE = (int)App.atmsSizeCurrencySurface.x;
+    private static final int ATLAS_GRID_COUNT = (int)App.atmsSizeGameShopPlayer.x / ATLAS_TILE_SIZE; // 16
 
     private static class AtlasHit {
 

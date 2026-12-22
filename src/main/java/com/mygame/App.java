@@ -5,6 +5,7 @@
 package com.mygame;
 
 import com.jme3.app.SimpleApplication;
+import com.jme3.math.Vector2f;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Node;
 import java.util.HashMap;
@@ -46,9 +47,30 @@ public class App {
     public static Node atmsPivotNode;
     public static ATMSBrush atmsBrush;
     
+    public static Platform platform;
+    
+    public static Vector2f atmsSizeCurrencySurface;
+    
+    public static Vector2f atmsSizeGameShopPlayer;
+    
     public App(SimpleApplication app){
         
         App.app = app;
+        
+        App.platform = Platform.STEAM;
+
+        if (App.platform == Platform.GOOGLEPLAY) {
+
+            App.atmsSizeCurrencySurface = new Vector2f(16, 16);
+            App.atmsSizeGameShopPlayer = new Vector2f(256, 256);
+        } else if (App.platform == Platform.STEAM) {
+
+            App.atmsSizeCurrencySurface = new Vector2f(256, 256);
+            App.atmsSizeGameShopPlayer = new Vector2f(4096, 4096);
+
+        }
+        
+        
         App.surfaceCollisions = new HashMap<>();
         App.fontGeom = new Geometry();
         App.selectors = new HashMap<>();
@@ -68,6 +90,8 @@ public class App {
         
         App.atmsPivotNode = new Node("ATMSPivotNode");
         App.atmsBrush = new ATMSBrush();
+        
+      
 //        App.selectMode(Mode.CREATE);
        // App.docs = new HashMap<>();
       //  App.fontMaker = new FontMaker();
@@ -236,7 +260,7 @@ public class App {
             return;
         }
 
-        int tileSize = 16; // matches CurrencyMesh.atms slice width (16 * 6)
+        int tileSize = (int)App.atmsSizeCurrencySurface.x; // matches CurrencyMesh.atms slice width (16 * 6)
         for (int side = 0; side < 6; side++) {
             CurrencySurface panel = atmsSidePanels[side];
             CurrencySurface meshSurface = targetMesh.surfaces[side];

@@ -12,6 +12,7 @@ import com.jme3.export.OutputCapsule;
 import com.jme3.export.Savable;
 import com.jme3.export.binary.BinaryExporter;
 import com.jme3.export.binary.BinaryImporter;
+import com.jme3.math.Vector2f;
 import com.jme3.math.Vector4f;
 import com.jme3.texture.Image;
 import com.jme3.texture.Texture;
@@ -36,6 +37,12 @@ public class ATMS implements Savable {
     
     public ATMS(){
     
+    }
+    
+    public ATMS(Vector2f dim){
+    
+        this((int)dim.x, (int)dim.y);
+        
     }
     
     public ATMS(int width, int height){

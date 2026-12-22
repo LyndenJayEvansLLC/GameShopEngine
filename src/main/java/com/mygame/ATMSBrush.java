@@ -26,7 +26,7 @@ public class ATMSBrush {
     public int alpha = 255;
     public int radiusOrSize = 4;
 
-    public final ATMS brushPreview = new ATMS(16, 16);
+    public final ATMS brushPreview = new ATMS(App.atmsSizeCurrencySurface);
     public final ATMS redSlider = new ATMS(256, 1);
     public final ATMS greenSlider = new ATMS(256, 1);
     public final ATMS blueSlider = new ATMS(256, 1);
