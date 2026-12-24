@@ -420,45 +420,140 @@ public CameraNode camNode;
         
           
         //
-        
-        App.docs.get("create").words.add(new GameShopWord("NEWEYES", App.docs.get("create").cursorIndex, new Vector3f(-7f, 2.0f, 0f)){
-        
-            @Override
-            public void onClick(Vector2f uv){
-            
-                System.out.println("Create New Eyes");
-            }
-        });
-        App.docs.get("create").registerWord("NEWEYES");
-        
-           
+//        
+//        App.docs.get("create").words.add(new GameShopWord("NEWEYES", App.docs.get("create").cursorIndex, new Vector3f(-7f, 2.0f, 0f)){
+//        
+//            @Override
+//            public void onClick(Vector2f uv){
+//            
+//                System.out.println("Create New Eyes");
+//            }
+//        });
+//        App.docs.get("create").registerWord("NEWEYES");
+//        
+//           
         //
         
         
-        App.docs.get("create").words.add(new GameShopWord("DUPLICATE", App.docs.get("create").cursorIndex, new Vector3f(-7f, 1.5f, 0f)){
-        
+//        App.docs.get("create").words.add(new GameShopWord("DUPLICATE", App.docs.get("create").cursorIndex, new Vector3f(-7f, 1.5f, 0f)){
+//        
+//            @Override
+//            public void onClick(Vector2f uv){
+//            
+//                System.out.println("Duplicate");
+//            }
+//        });
+//        App.docs.get("create").registerWord("DUPLICATE");
+//        
+//        
+//        //
+//        
+//        
+//        App.docs.get("create").words.add(new GameShopWord("DELETE", App.docs.get("create").cursorIndex, new Vector3f(-7f, 1.0f, 0f)){
+//        
+//            @Override
+//            public void onClick(Vector2f uv){
+//            
+//                System.out.println("Delete");
+//            }
+//        });
+//        App.docs.get("create").registerWord("DELETE");
+//     
+        App.docs.get("create").words.add(new GameShopWord("NEWEYES", App.docs.get("create").cursorIndex, new Vector3f(-7f, 2.0f, 0f)) {
             @Override
-            public void onClick(Vector2f uv){
-            
-                System.out.println("Duplicate");
+            public void onClick(Vector2f uv) {
+                System.out.println("Create New Eyes");
+                checkRAM();
+                Vector3f center = App.crossHairNode.getChild(0).getWorldTranslation();
+                EyesMesh newEyes = new EyesMesh(center, 1.0f, "EyesMesh_" + App.player.meshes.size());
+
+                App.player.addCurrencyMesh(newEyes);
+                for (CurrencyMesh c : App.player.meshes.sequencedValues()) {
+                    c.hideMarkerGeometries();
+                }
+                App.player.bake();
+                App.player.genMarkerGeometries();
+                if (App.mode == Mode.CREATE) {
+                    App.selectMesh(newEyes);
+                }
+//                Vector3f center = App.crossHairNode.getChild(0).getWorldTranslation();
+//                Vector3f[] corners = new Vector3f[8];
+//                corners[CurrencyMesh.BOTTOMLEFTBACK] = center.add(new Vector3f(-2, -2, 0));
+//                corners[CurrencyMesh.BOTTOMLEFTFRONT] = center.add(new Vector3f(2, -2, 0));
+//                corners[CurrencyMesh.BOTTOMRIGHTBACK] = center.add(new Vector3f(-2, 2, 0));
+//                corners[CurrencyMesh.BOTTOMRIGHTFRONT] = center.add(new Vector3f(2, 2, 0));
+//                corners[CurrencyMesh.TOPLEFTBACK] = center.add(new Vector3f(4, -2, -0));
+//                corners[CurrencyMesh.TOPLEFTFRONT] = center.add(new Vector3f(6, -2, 0));
+//                corners[CurrencyMesh.TOPRIGHTBACK] = center.add(new Vector3f(4, 2, 0));
+//                corners[CurrencyMesh.TOPRIGHTFRONT] = center.add(new Vector3f(6, 2, 0));
+//
+//                CurrencySurface[] eyeSurfaces = CurrencyMesh.genEyeSurfaces(corners, 1f, -1f);
+//                CurrencyMesh newEyesCube = new CurrencyMesh(eyeSurfaces, "EyeCube_" + App.player.meshes.size());
+//
+//                App.player.addCurrencyMesh(newEyesCube);
+//                for (CurrencyMesh c : App.player.meshes.sequencedValues()) {
+//                    c.hideMarkerGeometries();
+//                }
+//                App.player.bake();
+//                App.player.genMarkerGeometries();
+//                if (App.mode == Mode.CREATE) {
+//                    App.selectMesh(newEyesCube);
+//                }
+//            }
+            }});
+        App.docs.get("create").registerWord("NEWEYES");
+        
+        App.docs.get("create").words.add(new GameShopWord("DUPLICATE", App.docs.get("create").cursorIndex, new Vector3f(-7f, 1.5f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                if (App.selectedMesh == null || App.player == null) {
+                    return;
+                }
+                System.out.println("Duplicate " + App.selectedMesh.address);
+                checkRAM();
+
+                Vector3f crosshairPos = App.crossHairNode.getChild(0).getWorldTranslation();
+                String copyName = App.selectedMesh.address + "_Copy_" + App.player.meshes.size();
+                CurrencyMesh copy = App.selectedMesh.duplicateAt(crosshairPos, copyName);
+                if (copy == null) {
+                    return;
+                }
+
+                App.player.addCurrencyMesh(copy);
+                for (CurrencyMesh c : App.player.meshes.sequencedValues()) {
+                    c.hideMarkerGeometries();
+                }
+                App.player.bake();
+                App.player.genMarkerGeometries();
+                if (App.mode == Mode.CREATE) {
+                    App.selectMesh(copy);
+                }
             }
         });
         App.docs.get("create").registerWord("DUPLICATE");
-        
-        
-        //
-        
-        
-        App.docs.get("create").words.add(new GameShopWord("DELETE", App.docs.get("create").cursorIndex, new Vector3f(-7f, 1.0f, 0f)){
-        
+
+        App.docs.get("create").words.add(new GameShopWord("DELETE", App.docs.get("create").cursorIndex, new Vector3f(-7f, 1.0f, 0f)) {
             @Override
-            public void onClick(Vector2f uv){
-            
-                System.out.println("Delete");
+            public void onClick(Vector2f uv) {
+                if (App.selectedMesh == null || App.player == null) {
+                    return;
+                }
+                CurrencyMesh toDelete = App.selectedMesh;
+                System.out.println("Delete " + toDelete.address);
+
+                App.deselectAllMarkerGeometries();
+                boolean removed = App.player.removeCurrencyMesh(toDelete);
+                if (!removed) {
+                    return;
+                }
+
+                CurrencyMesh nextSelection = App.player.meshes.isEmpty()
+                        ? null
+                        : App.player.meshes.sequencedValues().iterator().next();
+                App.selectMesh(nextSelection);
             }
         });
         App.docs.get("create").registerWord("DELETE");
-     
         
          App.docs.get("create").drawAllWords();
    

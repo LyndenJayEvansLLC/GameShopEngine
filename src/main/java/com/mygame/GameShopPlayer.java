@@ -293,6 +293,15 @@ public class GameShopPlayer implements Savable{
         }
 
         atms.update();
+        
+        if (meshes.isEmpty()) {
+            vertices = new Vector3f[0];
+            texCoords = new Vector2f[0];
+            indexes = new int[0];
+            atms.clear((byte) 0, (byte) 0, (byte) 0, (byte) 0);
+            atms.update();
+            return;
+        }
 
         int totalVerts = meshes.firstEntry().getValue().vertices.length * meshes.size();
         vertices = new Vector3f[totalVerts];
@@ -457,4 +466,42 @@ public class GameShopPlayer implements Savable{
 //    
 //        System.out.println("Hey");
 //    }
+    
+    public boolean removeCurrencyMesh(CurrencyMesh target) {
+        if (target == null || meshes == null || meshes.isEmpty()) {
+            return false;
+        }
+
+        String keyToRemove = null;
+        for (var entry : meshes.entrySet()) {
+            if (entry.getValue() == target) {
+                keyToRemove = entry.getKey();
+                break;
+            }
+        }
+
+        if (keyToRemove == null) {
+            return false;
+        }
+
+        meshes.remove(keyToRemove);
+        target.dispose();
+
+        if (meshes.isEmpty()) {
+            vertices = new Vector3f[0];
+            texCoords = new Vector2f[0];
+            indexes = new int[0];
+            atms.clear((byte) 0, (byte) 0, (byte) 0, (byte) 0);
+            atms.update();
+            if (this.geom != null) {
+                App.app.getRootNode().detachChild(this.geom);
+                App.playerCollisions.remove(this.geom);
+                this.geom = null;
+            }
+            return true;
+        }
+
+        bake();
+        return true;
+    }
 }

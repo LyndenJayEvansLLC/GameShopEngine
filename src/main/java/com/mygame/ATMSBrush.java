@@ -237,6 +237,12 @@ public class ATMSBrush {
         // Keep selectedSurface aligned with the side being painted
         App.selectedSurface = surface;
 
+//        if (targetMesh instanceof EyesMesh eyesMesh) {
+//            boolean isRightEye = (side == CurrencyMesh.FRONT
+//                    || side == CurrencyMesh.TOP
+//                    || side == CurrencyMesh.RIGHT);
+//            eyesMesh.syncEyeGroupATMS(isRightEye, side);
+//        }
         // Re-bake the mesh atlas and player atlas
         targetMesh.bake(true, true);
         if (App.player != null) {

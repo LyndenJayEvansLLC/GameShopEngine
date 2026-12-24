@@ -1280,6 +1280,122 @@ public static class SideCompletion {
         }
     }
     
+    public CurrencyMesh duplicateAt(Vector3f targetCenter, String newAddress) {
+        if (this.surfaces == null || this.surfaces.length == 0) {
+            return null;
+        }
+
+        // Compute current bounding-box center across all control points
+        Vector3f min = new Vector3f(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY);
+        Vector3f max = new Vector3f(Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY);
+        int count = 0;
+
+        for (CurrencySurface s : this.surfaces) {
+            if (s == null || s.controlPoints == null) {
+                continue;
+            }
+            for (Vector3f cp : s.controlPoints) {
+                if (cp != null) {
+                    min.minLocal(cp);
+                    max.maxLocal(cp);
+                    count++;
+                }
+            }
+        }
+
+        Vector3f currentCenter = (count > 0) ? min.add(max).multLocal(0.5f) : new Vector3f();
+        Vector3f delta = (targetCenter != null) ? targetCenter.subtract(currentCenter) : new Vector3f();
+
+        // Deep-copy every CurrencySurface (controlPoints + ATMS pixel buffer)
+        CurrencySurface[] copiedSurfaces = new CurrencySurface[this.surfaces.length];
+        for (int i = 0; i < this.surfaces.length; i++) {
+            CurrencySurface src = this.surfaces[i];
+            if (src == null) {
+                continue;
+            }
+
+            Vector3f[] copiedCps = new Vector3f[src.controlPoints.length];
+            for (int j = 0; j < src.controlPoints.length; j++) {
+                Vector3f cp = src.controlPoints[j];
+                copiedCps[j] = (cp != null) ? cp.clone().addLocal(delta) : new Vector3f();
+            }
+
+            ATMS srcAtms = src.atms;
+            ATMS copiedAtms = new ATMS(srcAtms.width, srcAtms.height);
+            copiedAtms.setByteArray(srcAtms.getByteArray());
+            copiedAtms.update();
+
+            copiedSurfaces[i] = new CurrencySurface(copiedCps, copiedAtms, src.address);
+        }
+
+        CurrencyMesh copy = new CurrencyMesh(copiedSurfaces, newAddress);
+        if (this.atms != null) {
+            copy.atms = new ATMS(this.atms.width, this.atms.height);
+            copy.atms.setByteArray(this.atms.getByteArray());
+            copy.atms.update();
+        }
+        return copy;
+    }
+
+    public void dispose() {
+        hideMarkerGeometries();
+        if (markerGeometries != null) {
+            for (MarkerGeometry mg : markerGeometries) {
+                if (mg != null && mg.markerGeom != null) {
+                    App.markerCollisions.remove(mg.markerGeom);
+                    mg.markerGeom.removeFromParent();
+                }
+            }
+            markerGeometries = null;
+        }
+
+        if (geom != null) {
+            App.meshCollisions.remove(geom);
+            geom.removeFromParent();
+            geom = null;
+        }
+
+        if (surfaces != null) {
+            for (CurrencySurface s : surfaces) {
+                if (s != null && s.geom != null) {
+                    App.surfaceCollisions.remove(s.geom);
+                    s.geom.removeFromParent();
+                }
+            }
+        }
+    }
+    
+    public static CurrencySurface[] genEyeSurfaces(
+            Vector3f[] corners,
+            float rightSideXOffset,
+            float leftSideXOffset) {
+        CurrencySurface[] s = genSurfaces(corners);
+
+        Vector3f rightShift = new Vector3f(rightSideXOffset, 0f, 0f);
+        Vector3f leftShift = new Vector3f(leftSideXOffset, 0f, 0f);
+
+        shiftSurfaceControlPoints(s[FRONT], rightShift);
+        shiftSurfaceControlPoints(s[TOP], rightShift);
+        shiftSurfaceControlPoints(s[RIGHT], rightShift);
+
+        shiftSurfaceControlPoints(s[BACK], leftShift);
+        shiftSurfaceControlPoints(s[BOTTOM], leftShift);
+        shiftSurfaceControlPoints(s[LEFT], leftShift);
+
+        return s;
+    }
+
+    private static void shiftSurfaceControlPoints(CurrencySurface surface, Vector3f delta) {
+        if (surface == null || surface.controlPoints == null || delta == null) {
+            return;
+        }
+        for (int i = 0; i < surface.controlPoints.length; i++) {
+            if (surface.controlPoints[i] != null) {
+                surface.controlPoints[i].addLocal(delta);
+            }
+        }
+    }
+    
     @Override
     public void write(JmeExporter je) throws IOException {
         OutputCapsule out = je.getCapsule(this);
