@@ -555,6 +555,43 @@ public CameraNode camNode;
         });
         App.docs.get("create").registerWord("DELETE");
         
+        App.docs.get("create").words.add(new GameShopWord("NEWPLANE", App.docs.get("create").cursorIndex, new Vector3f(-7f, 2.5f, 0f)) {
+            @Override
+            public void onClick(Vector2f uv) {
+                System.out.println("Create New Plane");
+                checkRAM();
+
+                Vector3f center = App.crossHairNode.getChild(0).getWorldTranslation();
+                PlaneMesh newPlane = new PlaneMesh(center, 2.0f, 0.0f, "PlaneMesh_" + App.player.meshes.size());
+
+                App.player.addCurrencyMesh(newPlane);
+                for (CurrencyMesh c : App.player.meshes.sequencedValues()) {
+                    c.hideMarkerGeometries();
+                }
+                App.player.bake();
+                App.player.genMarkerGeometries();
+                if (App.mode == Mode.CREATE) {
+                    App.selectMesh(newPlane);
+                }
+            }
+        });
+        App.docs.get("create").registerWord("NEWPLANE");
+//        ```[cite:
+//        3
+//        , 6, 7]
+//
+//### Key Details
+//        * **Flat XZ layout:
+//         * * Every tile uses `start.y == end.y == center.y
+//        `, keeping the 2×3 grid flat on the XZ plane without vertical walls[cite
+//        : 4, 5].
+//* **Independent ATMS & control points
+//        :** Each tile gets its own cloned `Vector3f[]` and `ATMS` copy
+//        , so all 6 slots remain separate in the ATMS tab[cite: 2, 4, 5].
+//
+//<FollowUp 
+//        label = "Want adjacent 2x3 plane tiles to share edge MarkerGeometry handles like a welded sheet?" query = "Yes, weld adjacent edge control points in PlaneMesh.genMarkerGeometries() so neighboring tiles share one MarkerGeometry along seams." /
+//                >
          App.docs.get("create").drawAllWords();
    
  
