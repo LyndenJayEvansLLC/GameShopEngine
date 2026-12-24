@@ -11,5 +11,6 @@ package com.mygame;
 public enum MoveMode {
     X,
     Y,
-    Z
+    Z,
+    NONE
 }

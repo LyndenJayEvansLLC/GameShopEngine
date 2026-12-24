@@ -153,7 +153,7 @@ public CameraNode camNode;
         
         App.clickNames = new HashSet<>();
          
-        this.viewPort.setBackgroundColor(ColorRGBA.DarkGray);
+        this.viewPort.setBackgroundColor(ColorRGBA.Green);
        // this.setDisplayStatView(false);
         flyCam.setEnabled(false);
         inputManager.setCursorVisible(true);
@@ -589,7 +589,7 @@ public CameraNode camNode;
         
             @Override
             public void onClick(Vector2f uv){
-            
+            App.scaleMode = false;
                 //App.selectMode(Mode.MESH);
                 System.out.println("Move X");
                 App.moveMode = MoveMode.X;
@@ -605,6 +605,7 @@ public CameraNode camNode;
             @Override
             public void onClick(Vector2f uv){
                 System.out.println("Move Y");
+                App.scaleMode = false;
                 //App.selectMode(Mode.MESH);
 //                System.out.println("Mesh Things");
                 App.moveMode = MoveMode.Y;
@@ -620,7 +621,7 @@ public CameraNode camNode;
             @Override
             public void onClick(Vector2f uv){
                 System.out.println("Move Z");
-
+                App.scaleMode = false;
                 //App.selectMode(Mode.MESH);
 //                System.out.println("Mesh Things");
                 App.moveMode = MoveMode.Z;
@@ -716,10 +717,8 @@ public CameraNode camNode;
         
             @Override
             public void onClick(Vector2f uv){
-                App.scaleMode = !App.scaleMode;
-                if (App.scaleMode) {
-                    App.moveMode = null;
-                }
+                App.scaleMode = true;
+                App.moveMode = MoveMode.NONE;
 //                App.scaleMode = !App.scaleMode;
 //                System.out.println("Scale Mode: " + App.scaleMode);
                 //App.selectMode(Mode.MESH);
@@ -1458,7 +1457,7 @@ System.out.println("CrossHair Node " + App.crossHairNode.getLocalTranslation());
 
         // Always clone() because jME3 may reuse the returned Vector2f instance
         
-        if (this.tpf > 0.25f){
+        if (this.tpf > 0.1f){
         if (isHoldingClick){
         
             holdClick();

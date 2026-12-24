@@ -26,7 +26,7 @@ import java.util.List;
 public class SaveLoadManager {
 
     public static final String SAVE_ROOT_NAME = "Save";
-    public static final int PAGE_SIZE = 10;
+    public static final int PAGE_SIZE = 8;
 
     private final File saveRoot;
     private File currentDirectory;
