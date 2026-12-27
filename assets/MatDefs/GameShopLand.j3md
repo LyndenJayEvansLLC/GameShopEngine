@@ -1,0 +1,15 @@
+MaterialDef GameShopLand {
+
+    MaterialParameters {
+    }
+
+    Technique {
+        VertexShader GLSL100: GameShopLand.vert
+        FragmentShader GLSL100: GameShopLand.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+        }
+    }
+
+}
