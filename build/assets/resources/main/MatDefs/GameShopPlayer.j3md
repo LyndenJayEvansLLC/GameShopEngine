@@ -1,0 +1,15 @@
+MaterialDef GameShopPlayer {
+
+    MaterialParameters {
+    }
+
+    Technique {
+        VertexShader GLSL100: GameShopPlayer.vert
+        FragmentShader GLSL100: GameShopPlayer.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+        }
+    }
+
+}

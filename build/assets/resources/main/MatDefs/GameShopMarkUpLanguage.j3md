@@ -1,0 +1,15 @@
+MaterialDef GameShopMarkUpLanguage {
+
+    MaterialParameters {
+    }
+
+    Technique {
+        VertexShader GLSL100: GameShopMarkUpLanguage.vert
+        FragmentShader GLSL100: GameShopMarkUpLanguage.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+        }
+    }
+
+}

@@ -5,6 +5,9 @@
 package com.mygame;
 
 import com.jme3.app.SimpleApplication;
+import com.jme3.input.MouseInput;
+import com.jme3.input.controls.MouseAxisTrigger;
+import com.jme3.input.controls.MouseButtonTrigger;
 import com.jme3.system.AppSettings;
 
 /**
@@ -18,14 +21,21 @@ public static void main(String[] args) {
         settings.setFullscreen(true); // false = windowed (default), true = fullscreen
         settings.setTitle("My Game");
 
-         Main app = new  Main();
+        Main app = new  Main();
+        
         app.setSettings(settings);
         app.setShowSettings(false); // skip the startup settings dialog if desired
         app.start();
     }
     @Override
     public void simpleInitApp() {
-       // throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    
+        App app = new App(this);
+        flyCam.setEnabled(false);
+        inputManager.setCursorVisible(true);
+       // inputManager.addMapping("ClickLeft", new MouseButtonTrigger(MouseInput.BUTTON_LEFT));
+    
+        inputManager.addRawInputListener(new AdaptableInputListener());
     }
     
 }
