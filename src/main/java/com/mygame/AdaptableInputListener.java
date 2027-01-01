@@ -4,6 +4,7 @@
  */
 package com.mygame;
 
+import com.jme3.collision.CollisionResults;
 import com.jme3.input.RawInputListener;
 import com.jme3.input.controls.ActionListener;
 import com.jme3.input.event.JoyAxisEvent;
@@ -12,7 +13,9 @@ import com.jme3.input.event.KeyInputEvent;
 import com.jme3.input.event.MouseButtonEvent;
 import com.jme3.input.event.MouseMotionEvent;
 import com.jme3.input.event.TouchEvent;
+import com.jme3.math.Ray;
 import com.jme3.math.Vector2f;
+import com.jme3.math.Vector3f;
 
 /**
  *
@@ -46,7 +49,19 @@ public class AdaptableInputListener implements RawInputListener{
       //  throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     
       Vector2f mouse2d = new Vector2f(mme.getX(), mme.getY());
-      System.out.println(mouse2d);
+      Vector3f origin = App.cam.getWorldCoordinates(mouse2d, 0);
+      Vector3f direction = App.cam.getWorldCoordinates(mouse2d, 1);
+      
+      Ray ray = new Ray(origin, direction);
+      
+      CollisionResults results = new CollisionResults();
+      App.app.getRootNode().collideWith(ray, results);
+      
+      if (results.size() > 0){
+      
+          System.out.println(results.getClosestCollision().getGeometry().getName());
+      }
+      //System.out.println(mouse2d);
       
     }
 

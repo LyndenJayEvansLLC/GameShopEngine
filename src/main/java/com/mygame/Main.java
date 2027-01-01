@@ -8,6 +8,10 @@ import com.jme3.app.SimpleApplication;
 import com.jme3.input.MouseInput;
 import com.jme3.input.controls.MouseAxisTrigger;
 import com.jme3.input.controls.MouseButtonTrigger;
+import com.jme3.material.Material;
+import com.jme3.math.ColorRGBA;
+import com.jme3.scene.Geometry;
+import com.jme3.scene.shape.Box;
 import com.jme3.system.AppSettings;
 
 /**
@@ -36,6 +40,18 @@ public static void main(String[] args) {
        // inputManager.addMapping("ClickLeft", new MouseButtonTrigger(MouseInput.BUTTON_LEFT));
     
         inputManager.addRawInputListener(new AdaptableInputListener());
+        
+        Box b = new Box(1,1,1);
+        
+        Geometry geom = new Geometry("Box", b);
+        
+        Material mat = new Material(getAssetManager(), "Common/MatDefs/Misc/Unshaded.j3md");
+        
+        mat.setColor("Color", ColorRGBA.Blue);
+        
+        geom.setMaterial(mat);
+        
+        rootNode.attachChild(geom);
     }
     
 }
